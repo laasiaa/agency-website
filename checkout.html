@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | LAASIAA BEAUTY</title>
+<meta name="description" content="Secure checkout for LAASIAA BEAUTY custom TikTok effects.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #111110;
+  --panel: #1b1a18;
+  --cream: #f3eee5;
+  --muted: #aaa39a;
+  --gold: #c6ad83;
+  --border: rgba(243,238,229,.13);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 28px 7%;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--gold); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 65px auto;
+  padding: 0 22px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .8fr;
+  gap: 25px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 30px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 25px;
+  margin: 0 0 25px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 9px;
+  color: var(--cream);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: #111110;
+  color: var(--cream);
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 0;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--gold);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.price {
+  color: var(--gold);
+}
+
+.total {
+  font-size: 18px;
+  font-weight: 600;
+  padding-top: 23px;
+  border-bottom: 0;
+}
+
+.pay-button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin-top: 25px;
+  background: var(--gold);
+  color: #171512;
+  border: 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+.secure {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width: 750px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .container { margin: 40px auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LAASIAA <span>BEAUTY</span></div>
+  <div class="subtitle">DIGITAL BEAUTY STUDIO</div>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <div class="eyebrow">Secure checkout</div>
+    <h1>Complete your order.</h1>
+    <p>Tell us about your custom beauty effect and review your order details.</p>
+  </section>
+
+  <div class="checkout-grid">
+
+    <section class="panel">
+      <h2>Customer details</h2>
+
+      <form id="orderForm">
+
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="tiktok">TikTok username</label>
+        <input id="tiktok" name="tiktok" type="text" placeholder="@username" required>
+
+        <label for="service">Choose your service</label>
+        <select id="service" name="service" required>
+          <option value="35">Basic Custom Effect — €35</option>
+          <option value="55">Multi-Style Custom Effect — €55</option>
+          <option value="100">Premium Custom Effect — €100 minimum</option>
+        </select>
+
+        <label for="face">Preferred Face Style</label>
+        <select id="face" name="face" required>
+          <option value="">Select a style</option>
+          <option>Doll Face</option>
+          <option>Bratz Face</option>
+          <option>Cute Face</option>
+          <option>Babe Face</option>
+          <option>Natural Face</option>
+          <option>Custom combination</option>
+        </select>
+
+        <label for="eyes">Preferred eye colour</label>
+        <input id="eyes" name="eyes" type="text" placeholder="e.g. Light blue, grey, green">
+
+        <label for="details">Describe your custom effect</label>
+        <textarea id="details" name="details" placeholder="Describe the look, details and features you would like..."></textarea>
+
+        <p class="note">
+          By submitting your order, you confirm that the selected service and the information provided are correct.
+        </p>
+
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2>Order summary</h2>
+
+      <div class="price-row">
+        <span>Selected service</span>
+        <span class="price" id="serviceName">Basic Custom Effect</span>
+      </div>
+
+      <div class="price-row total">
+        <span>Total</span>
+        <span class="price" id="total">€35.00</span>
+      </div>
+
+      <button class="pay-button" type="button" disabled>
+        PAYPAL PAYMENT — COMING SOON
+      </button>
+
+      <p class="secure">
+        Secure payment integration will be activated after PayPal configuration.<br><br>
+        Your order will be processed once payment has been verified.
+      </p>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 LAASIAA BEAUTY — All rights reserved.
+  <br><br>
+  Contact: laasiaabeautyshop@gmail.com
+</footer>
+
+<script>
+const service = document.getElementById('service');
+const serviceName = document.getElementById('serviceName');
+const total = document.getElementById('total');
+
+function updateOrder() {
+  const selected = service.options[service.selectedIndex];
+  const price = Number(service.value);
+
+  serviceName.textContent = selected.text.split(' — ')[0];
+  total.textContent = '€' + price.toFixed(2);
+}
+
+service.addEventListener('change', updateOrder);
+updateOrder();
+</script>
+
+</body>
+</html>
