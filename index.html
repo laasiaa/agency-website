@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LA ASIAA BEAUTY | Digital Beauty Studio</title>
+
+<meta name="description" content="LA ASIAA BEAUTY is an independent digital beauty studio specializing in custom TikTok beauty effects and creative design.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #151513;
+    --cream: #f5f1e9;
+    --gold: #b6a17d;
+    --muted: #aaa398;
+    --white: #fffdf8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.topbar {
+    background: var(--black);
+    color: var(--cream);
+    text-align: center;
+    padding: 11px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+header {
+    height: 95px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(0,0,0,.09);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 650px;
+    background: var(--black);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 10%;
+    gap: 60px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.08;
+    margin-bottom: 28px;
+}
+
+.hero h1 em {
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.hero p {
+    color: #c4beb3;
+    max-width: 430px;
+    line-height: 1.9;
+    font-size: 13px;
+    margin-bottom: 38px;
+}
+
+.button {
+    display: inline-block;
+    padding: 17px 30px;
+    background: var(--cream);
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.button:hover {
+    background: var(--gold);
+}
+
+.hero-image {
+    min-height: 440px;
+    border: 1px solid #625746;
+    background: linear-gradient(145deg, #39352e, #1d1c19 65%, #514638);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #c9b99c;
+    padding: 30px;
+}
+
+.image-placeholder {
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2;
+    text-transform: uppercase;
+}
+
+.section {
+    padding: 110px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 55px);
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #777168;
+    margin: 20px auto 0;
+    max-width: 520px;
+    line-height: 1.9;
+}
+
+.dark-section {
+    background: var(--black);
+    color: var(--cream);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #eae5dc;
+}
+
+.dark-section .card {
+    background: #211f1b;
+}
+
+.card-image {
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(145deg, #d0c5b3, #a69a87);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.dark-section .card-image {
+    background: linear-gradient(145deg, #38332c, #201e1a);
+    color: #c4b397;
+}
+
+.card-content {
+    padding: 27px 24px 30px;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #777168;
+}
+
+.dark-section .card-content p {
+    color: #b5afa4;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+.face-intro {
+    max-width: 680px;
+    margin: 0 auto 55px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 2;
+    color: #777168;
+}
+
+.face-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.face-item {
+    text-align: center;
+}
+
+.face-image {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(150deg, #d8cfc0, #b3a693);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.face-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin-top: 18px;
+}
+
+.face-item p {
+    color: #777168;
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 9px;
+}
+
+.custom-banner {
+    background: #e7e0d4;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.custom-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 60px);
+    margin-bottom: 22px;
+}
+
+.custom-banner p {
+    max-width: 570px;
+    margin: 0 auto 35px;
+    color: #6f685e;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.dark-button {
+    display: inline-block;
+    background: var(--black);
+    color: var(--cream);
+    padding: 18px 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-image {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, #d4c9b9, #968978);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.about {
+    background: var(--black);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 420px;
+    background: linear-gradient(145deg, #403a31, #24211d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #c4b397;
+    text-align: center;
+    padding: 20px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.about p {
+    color: #c1baaf;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.contact p {
+    color: #777168;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+footer {
+    background: var(--black);
+    color: var(--cream);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #aaa398;
+    font-size: 10px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.disclosure {
+    max-width: 700px;
+    margin: 25px auto 0;
+    color: #aaa398;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+@media(max-width: 850px) {
+    header {
+        height: auto;
+        padding: 25px 6%;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+    }
+
+    .hero-image {
+        min-height: 350px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .face-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+}
+
+@media(max-width: 520px) {
+    .cards,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 80px 7%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    Independent Digital Beauty Studio
+</div>
+
+<header>
+    <a href="#" class="logo">
+        LA ASIAA BEAUTY
+        <span>DIGITAL BEAUTY STUDIO</span>
+    </a>
+
+    <nav>
+        <a href="#shop">Shop</a>
+        <a href="#custom">Custom Effects</a>
+        <a href="#styles">Face Styles</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">The art of digital beauty</div>
+
+        <h1>Beauty is an art.<br><em>Make it yours.</em></h1>
+
+        <p>
+            Discover a creative world of digital beauty.
+            Explore ready-to-order effects or create a
+            personalized beauty experience designed around your vision.
+        </p>
+
+        <a href="#shop" class="button">Explore the studio</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="image-placeholder">
+            Main campaign image<br>
+            Your photography goes here
+        </div>
+    </div>
+</section>
+
+<section class="section" id="shop">
+    <div class="section-heading">
+        <div class="eyebrow">Discover the collections</div>
+        <h2>Explore the Studio</h2>
+        <p>
+            Discover our digital beauty creations and find
+            the aesthetic that inspires you.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+            <div class="card-image">
+                <div class="image-placeholder">Collection image</div>
+            </div>
+            <div class="card-content">
+                <h3>Ready-to-Order Effects</h3>
+                <p>
+                    Explore a selection of already-created
+                    digital beauty effects.
+                </p>
+                <a href="#contact" class="text-link">Explore collection</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-image">
+                <div class="image-placeholder">Beauty campaign image</div>
+            </div>
+            <div class="card-content">
+                <h3>Custom Effects Studio</h3>
+                <p>
+                    Turn your creative vision into a personalized
+                    digital beauty effect.
+                </p>
+                <a href="#custom" class="text-link">Discover the service</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-image">
+                <div class="image-placeholder">Portfolio image</div>
+            </div>
+            <div class="card-content">
+                <h3>Creative Portfolio</h3>
+                <p>
+                    Discover selected creations and explore
+                    different beauty aesthetics.
+                </p>
+                <a href="#portfolio" class="text-link">View portfolio</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section dark-section" id="styles">
+
+    <div class="section-heading">
+        <div class="eyebrow">Your aesthetic, your choice</div>
+        <h2>Signature Face Styles</h2>
+        <p>
+            Choose a facial aesthetic as part of your custom
+            effect creation. Each style can be combined with
+            other creative details.
+        </p>
+    </div>
+
+    <div class="face-grid">
+
+        <article class="face-item">
+            <div class="face-image">
+                <div class="image-placeholder">Doll Face preview</div>
+            </div>
+            <h3>Doll Face</h3>
+            <p>A delicate, doll-inspired facial aesthetic.</p>
+        </article>
+
+        <article class="face-item">
+            <div class="face-image">
+                <div class="image-placeholder">Bratz Face preview</div>
+            </div>
+            <h3>Bratz Face</h3>
+            <p>A bold and glamorous beauty aesthetic.</p>
+        </article>
+
+        <article class="face-item">
+            <div class="face-image">
+                <div class="image-placeholder">Cute Face preview</div>
+            </div>
+            <h3>Cute Face</h3>
+            <p>Soft enhancements and fuller-looking lips.</p>
+        </article>
+
+        <article class="face-item">
+            <div class="face-image">
+                <div class="image-placeholder">Babe Face preview</div>
+            </div>
+            <h3>Babe Face</h3>
+            <p>A fuller-lip beauty aesthetic.</p>
+        </article>
+
+        <article class="face-item">
+            <div class="face-image">
+                <div class="image-placeholder">Natural Face preview</div>
+            </div>
+            <h3>Natural Face</h3>
+            <p>Subtle refinements with a natural appearance.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="custom-banner" id="custom">
+    <div class="eyebrow">Made around your vision</div>
+
+    <h2>Your vision.<br>Our creativity.</h2>
+
+    <p>
+        Create a personalized digital beauty effect by choosing
+        your preferred facial aesthetic, lashes, eyes, lips,
+        skin finish and other creative details.
+    </p>
+
+    <a href="#contact" class="dark-button">Request a custom creation</a>
+</section>
+
+<section class="section" id="portfolio">
+
+    <div class="section-heading">
+        <div class="eyebrow">A selection of our work</div>
+        <h2>The Portfolio</h2>
+        <p>
+            A visual collection of digital beauty creations.
+            Discover our aesthetic and creative direction.
+        </p>
+    </div>
+
+    <div class="portfolio-grid">
+        <div class="portfolio-image">
+            <div class="image-placeholder">Portfolio image 01</div>
+        </div>
+
+        <div class="portfolio-image">
+            <div class="image-placeholder">Portfolio image 02</div>
+        </div>
+
+        <div class="portfolio-image">
+            <div class="image-placeholder">Portfolio image 03</div>
+        </div>
+    </div>
+
+</section>
+
+<section class="section about" id="about">
+
+    <div class="about-image">
+        <div class="image-placeholder">
+            Brand photography<br>
+            Your image goes here
+        </div>
+    </div>
+
+    <div>
+        <div class="eyebrow">Behind the studio</div>
+
+        <h2>Where beauty meets creativity.</h2>
+
+        <p>
+            LA ASIAA BEAUTY is an independent digital beauty
+            studio dedicated to creative expression,
+            visual identity and digital beauty experiences.
+        </p>
+
+        <p>
+            Our approach combines aesthetics, technology
+            and attention to detail to create distinctive
+            digital beauty effects.
+        </p>
+    </div>
+
+</section>
+
+<section class="section contact" id="contact">
+
+    <div class="eyebrow">Let's create something beautiful</div>
+
+    <h2>Get in touch.</h2>
+
+    <p>
+        Have a project in mind or interested in a custom
+        digital beauty effect? Get in touch to discuss
+        your creative vision.
+    </p>
+
+    <a href="mailto:YOUR-EMAIL-HERE" class="dark-button">
+        Contact the studio
+    </a>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">LA ASIAA BEAUTY</div>
+
+    <p>INDEPENDENT DIGITAL BEAUTY STUDIO</p>
+
+    <div class="disclosure">
+        Digital beauty effects are created for TikTok Effect House
+        and published publicly on TikTok. Custom creations do not
+        include exclusive or private access to the published effect.
+    </div>
+
+    <p>© 2026 LA ASIAA BEAUTY. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
