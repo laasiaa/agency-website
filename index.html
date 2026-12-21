@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11110f">
+<meta name="theme-color" content="#e9b9c9">
 
 <title>LAASIAA BEAUTY — Digital Beauty Studio</title>
 
@@ -16,16 +17,19 @@
 
 <style>
 :root {
-  --black: #11110f;
-  --black-soft: #191916;
-  --ivory: #f6f4ef;
-  --white: #fffefa;
-  --gold: #b59b70;
-  --gold-light: #d3c09d;
-  --taupe: #aaa397;
-  --text: #282722;
-  --muted: #77746c;
-  --border: rgba(181,155,112,.28);
+  /* MAIN BRAND COLORS — EDIT THESE TO CHANGE THE SITE */
+  --pink: #e9b9c9;
+  --pink-soft: #f5dce4;
+  --pink-light: #faedf1;
+  --pink-deep: #c9829d;
+  --pink-dark: #a85f7d;
+  --champagne: #d6b8a5;
+  --ivory: #fffaf8;
+  --white: #ffffff;
+  --text: #352a2e;
+  --muted: #82747a;
+  --border: rgba(201,130,157,.25);
+
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'DM Sans', Arial, sans-serif;
   --container: 1240px;
@@ -79,7 +83,7 @@ img {
 
 .eyebrow {
   display: inline-block;
-  color: var(--gold);
+  color: var(--pink-deep);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 3px;
@@ -101,7 +105,7 @@ img {
 }
 
 .gold-text {
-  color: var(--gold);
+  color: var(--pink-deep);
 }
 
 .btn {
@@ -110,9 +114,9 @@ img {
   justify-content: center;
   min-height: 52px;
   padding: 0 28px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--black);
+  border: 1px solid var(--pink-deep);
+  background: var(--pink-deep);
+  color: var(--white);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -121,18 +125,19 @@ img {
 }
 
 .btn:hover {
-  background: transparent;
-  color: var(--gold);
+  background: var(--pink-dark);
+  border-color: var(--pink-dark);
+  color: var(--white);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--ivory);
+  color: var(--pink-dark);
 }
 
 .btn-outline:hover {
-  background: var(--gold);
-  color: var(--black);
+  background: var(--pink-deep);
+  color: var(--white);
 }
 
 /* HEADER */
@@ -142,8 +147,8 @@ img {
   top: 0;
   z-index: 1000;
   height: 82px;
-  background: rgba(255,254,250,.96);
-  border-bottom: 1px solid rgba(181,155,112,.2);
+  background: rgba(255,250,248,.96);
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
 }
 
@@ -166,25 +171,25 @@ img {
   font-family: var(--serif);
   font-size: 25px;
   letter-spacing: 3px;
-  color: var(--black);
+  color: var(--text);
 }
 
 .logo-sub {
   margin-top: 6px;
   font-size: 8px;
   letter-spacing: 3px;
-  color: var(--gold);
+  color: var(--pink-deep);
   text-align: center;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 30px;
 }
 
 .nav a {
-  color: #555249;
+  color: #66565d;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -193,17 +198,17 @@ img {
 }
 
 .nav a:hover {
-  color: var(--gold);
+  color: var(--pink-dark);
 }
 
 .nav .nav-cta {
   padding: 13px 19px;
-  border: 1px solid var(--gold);
-  color: var(--black);
+  border: 1px solid var(--pink-deep);
+  color: var(--pink-dark);
 }
 
 .nav .nav-cta:hover {
-  background: var(--gold);
+  background: var(--pink-deep);
   color: var(--white);
 }
 
@@ -211,7 +216,7 @@ img {
   display: none;
   border: 0;
   background: none;
-  color: var(--black);
+  color: var(--text);
   font-size: 25px;
 }
 
@@ -224,16 +229,17 @@ img {
   display: flex;
   align-items: center;
   background:
-    radial-gradient(ellipse at 75% 48%, rgba(181,155,112,.14), transparent 38%),
-    linear-gradient(115deg, #11110f 0%, #171713 58%, #222018 100%);
-  color: var(--ivory);
+    radial-gradient(ellipse at 78% 45%, rgba(255,255,255,.55), transparent 38%),
+    radial-gradient(ellipse at 10% 100%, rgba(201,130,157,.22), transparent 45%),
+    linear-gradient(115deg, #f8e6ec 0%, #edc8d5 55%, #e5b3c5 100%);
+  color: var(--text);
 }
 
 .hero::before,
 .hero::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(181,155,112,.2);
+  border: 1px solid rgba(168,95,125,.22);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -266,6 +272,7 @@ img {
 
 .hero .eyebrow {
   margin-bottom: 28px;
+  color: var(--pink-dark);
 }
 
 .hero h1 {
@@ -278,14 +285,14 @@ img {
 }
 
 .hero h1 em {
-  color: var(--gold-light);
+  color: var(--pink-dark);
   font-weight: 400;
 }
 
 .hero-description {
   max-width: 470px;
   margin-top: 30px;
-  color: #c3beb2;
+  color: #66545b;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -299,7 +306,7 @@ img {
 
 .hero-note {
   margin-top: 65px;
-  color: #8e887b;
+  color: #8d6877;
   font-size: 9px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -332,7 +339,7 @@ img {
 }
 
 .intro-title em {
-  color: var(--gold);
+  color: var(--pink-deep);
 }
 
 .intro-copy p {
@@ -344,16 +351,222 @@ img {
 
 .intro-signature {
   margin-top: 30px;
-  color: var(--gold);
+  color: var(--pink-deep);
   font-family: var(--serif);
   font-size: 25px;
   font-style: italic;
 }
 
-/* GENERAL SECTION SPACING */
+/* GENERAL */
 
 section {
   position: relative;
+}
+
+/* FACE STYLES */
+
+.face-styles {
+  padding: 125px 0;
+  background: linear-gradient(145deg, #f6dfe7, #f1d0dc);
+  color: var(--text);
+}
+
+.face-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 65px;
+}
+
+.face-heading .section-heading {
+  margin-top: 18px;
+}
+
+.face-heading .section-description {
+  max-width: 390px;
+  color: #78636c;
+}
+
+.face-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 17px;
+}
+
+.face-card {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.face-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--pink-soft);
+  border: 1px solid rgba(168,95,125,.15);
+}
+
+.face-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.face-card:hover .face-image img {
+  transform: scale(1.055);
+}
+
+/* Face number overlays intentionally removed */
+
+.face-card h3 {
+  margin-top: 22px;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.face-card p {
+  margin-top: 9px;
+  color: #78636c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.face-card .face-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--pink-dark);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.face-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-top: 65px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(168,95,125,.25);
+}
+
+.face-bottom p {
+  max-width: 580px;
+  color: #78636c;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+  padding: 125px 0;
+  background: var(--ivory);
+}
+
+.portfolio-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: end;
+  margin-bottom: 65px;
+}
+
+.portfolio-top .section-heading {
+  margin-top: 18px;
+}
+
+.portfolio-top .section-description {
+  margin-left: auto;
+}
+
+.portfolio-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.portfolio-image {
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--pink-soft);
+}
+
+.portfolio-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 65px;
+}
+
+.portfolio-content h3 {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.portfolio-content p {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.portfolio-stat {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.portfolio-stat strong {
+  display: block;
+  color: var(--pink-deep);
+  font-family: var(--serif);
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.portfolio-stat span {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .face-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 40px;
+  }
+
+  .face-card h3 {
+    font-size: 21px;
+  }
+
+  .portfolio-content {
+    padding: 40px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -412,7 +625,7 @@ section {
 
   .nav a {
     padding: 15px 0;
-    border-bottom: 1px solid rgba(181,155,112,.15);
+    border-bottom: 1px solid var(--border);
     font-size: 10px;
   }
 
@@ -469,10 +682,69 @@ section {
   .intro-title {
     font-size: 46px;
   }
+
+  .face-styles,
+  .portfolio {
+    padding: 85px 0;
+  }
+
+  .face-heading {
+    display: block;
+    margin-bottom: 40px;
+  }
+
+  .face-heading .section-description {
+    margin-top: 20px;
+  }
+
+  .face-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 14px;
+  }
+
+  .face-card h3 {
+    margin-top: 14px;
+    font-size: 21px;
+  }
+
+  .face-card p {
+    font-size: 10px;
+  }
+
+  .face-bottom {
+    display: block;
+    margin-top: 45px;
+  }
+
+  .face-bottom .btn {
+    margin-top: 22px;
+  }
+
+  .portfolio-top {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+
+  .portfolio-top .section-description {
+    margin-left: 0;
+  }
+
+  .portfolio-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-image {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .portfolio-content {
+    padding: 35px 25px 40px;
+  }
 }
 </style>
 </head>
-
 <body>
 
 <header class="header">
@@ -493,7 +765,7 @@ section {
       <a href="#home">Home</a>
       <a href="#face-styles">Face Styles</a>
       <a href="#portfolio">Portfolio</a>
-      <a href="#about">Founder</a>
+      <a href="#founder">Founder</a>
       <a href="#pricing">Pricing</a>
       <a href="#order" class="nav-cta">Custom Effect</a>
     </nav>
@@ -567,2197 +839,1567 @@ section {
     </div>
 
   </div>
-</section><!-- FACE STYLES -->
-
-<style>
-.face-styles {
-  padding: 125px 0;
-  background: var(--black);
-  color: var(--ivory);
-}
-
-.face-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  margin-bottom: 65px;
-}
-
-.face-heading .section-heading {
-  margin-top: 18px;
-}
-
-.face-heading .section-description {
-  max-width: 390px;
-  color: #aaa69b;
-}
-
-.face-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 17px;
-}
-
-.face-card {
-  min-width: 0;
-}
-
-.face-image {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: #24231f;
-}
-
-.face-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .7s ease;
-}
-
-.face-card:hover .face-image img {
-  transform: scale(1.055);
-}
-
-.face-number {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  color: var(--white);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-shadow: 0 1px 5px rgba(0,0,0,.5);
-}
-
-.face-card h3 {
-  margin-top: 22px;
-  color: var(--ivory);
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 400;
-}
-
-.face-card p {
-  margin-top: 9px;
-  color: #aaa69b;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.face-card .face-link {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--gold-light);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.face-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  margin-top: 65px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(181,155,112,.25);
-}
-
-.face-bottom p {
-  max-width: 580px;
-  color: #aaa69b;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-/* VIRAL PORTFOLIO */
-
-.portfolio {
-  padding: 125px 0;
-  background: var(--ivory);
-}
-
-.portfolio-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: end;
-  margin-bottom: 65px;
-}
-
-.portfolio-top .section-heading {
-  margin-top: 18px;
-}
-
-.portfolio-top .section-description {
-  margin-left: auto;
-}
-
-.portfolio-feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 500px;
-  background: var(--white);
-}
-
-.portfolio-image {
-  min-height: 500px;
-  overflow: hidden;
-  background: #e8e3d9;
-}
-
-.portfolio-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.portfolio-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 65px;
-}
-
-.portfolio-content h3 {
-  margin-top: 20px;
-  font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 58px);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.portfolio-content p {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.portfolio-stat {
-  margin-top: 35px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-.portfolio-stat strong {
-  display: block;
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: clamp(48px, 6vw, 72px);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.portfolio-stat span {
-  display: block;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-@media (max-width: 1000px) {
-  .face-grid {
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 40px;
-  }
-
-  .face-card h3 {
-    font-size: 21px;
-  }
-
-  .portfolio-content {
-    padding: 40px;
-  }
-}
-
-@media (max-width: 700px) {
-  .face-styles,
-  .portfolio {
-    padding: 85px 0;
-  }
-
-  .face-heading {
-    display: block;
-    margin-bottom: 40px;
-  }
-
-  .face-heading .section-description {
-    margin-top: 20px;
-  }
-
-  .face-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 35px 14px;
-  }
-
-  .face-card h3 {
-    margin-top: 14px;
-    font-size: 21px;
-  }
-
-  .face-card p {
-    font-size: 10px;
-  }
-
-  .face-bottom {
-    display: block;
-    margin-top: 45px;
-  }
-
-  .face-bottom .btn {
-    margin-top: 22px;
-  }
-
-  .portfolio-top {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    margin-bottom: 40px;
-  }
-
-  .portfolio-top .section-description {
-    margin-left: 0;
-  }
-
-  .portfolio-feature {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-image {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
-
-  .portfolio-content {
-    padding: 35px 25px 40px;
-  }
-}
-</style>
-
-<section class="face-styles" id="face-styles">
-  <div class="container">
-
-    <div class="face-heading">
-      <div>
-        <span class="eyebrow">Find Your Signature</span>
-        <h2 class="section-heading">
-          Five styles.<br>
-          <span class="gold-text">Endless possibilities.</span>
-        </h2>
-      </div>
-
-      <p class="section-description">
-        Every face has its own character. Explore five different
-        beauty directions and choose the aesthetic that inspires you.
-        Each style can be used as the starting point for a custom effect.
-      </p>
+</section>
+<!-- FACE STYLES -->
+<section class="face-styles section" id="face-styles">
+    <div class="section-heading">
+        <span class="eyebrow">YOUR BEAUTY, YOUR WAY</span>
+        <h2>Choose Your <span>Face Style</span></h2>
+        <p>
+            Discover the beauty styles created to enhance your features.
+            Choose the one that best represents your vision.
+        </p>
     </div>
 
     <div class="face-grid">
 
-      <!-- DOLL FACE -->
+        <article class="face-card">
+            <a href="#order" class="face-image" data-face-style="Doll Face">
+                <img
+                    src="assets/images/GVGS9389%5B1%5D.WEBP"
+                    alt="Doll Face beauty style"
+                    loading="lazy"
+                >
+                <span class="face-image-overlay">Select this style</span>
+            </a>
+            <div class="face-card-content">
+                <span class="face-label">01 · SIGNATURE</span>
+                <h3>Doll Face</h3>
+                <p>
+                    A delicate, doll-inspired look with refined facial
+                    features and a soft, feminine aesthetic.
+                </p>
+                <a href="#order" class="face-link" data-face-style="Doll Face">
+                    Choose Doll Face <span>↗</span>
+                </a>
+            </div>
+        </article>
 
-      <article class="face-card">
-        <div class="face-image">
-          <span class="face-number">01 / 05</span>
-          <img
-            src="assets/images/GVGS9389%5B1%5D.WEBP"
-            alt="Doll Face beauty style"
-            loading="lazy">
-        </div>
+        <article class="face-card">
+            <a href="#order" class="face-image" data-face-style="Bratz Face">
+                <img
+                    src="assets/images/bratzface%20(2).WEBP"
+                    alt="Bratz Face beauty style"
+                    loading="lazy"
+                >
+                <span class="face-image-overlay">Select this style</span>
+            </a>
+            <div class="face-card-content">
+                <span class="face-label">02 · BOLD</span>
+                <h3>Bratz Face</h3>
+                <p>
+                    A more defined and expressive look inspired by
+                    iconic Bratz-inspired beauty.
+                </p>
+                <a href="#order" class="face-link" data-face-style="Bratz Face">
+                    Choose Bratz Face <span>↗</span>
+                </a>
+            </div>
+        </article>
 
-        <h3>Doll Face</h3>
+        <article class="face-card">
+            <a href="#order" class="face-image" data-face-style="Cute Face">
+                <img
+                    src="assets/images/cutefacee.WEBP"
+                    alt="Cute Face beauty style"
+                    loading="lazy"
+                >
+                <span class="face-image-overlay">Select this style</span>
+            </a>
+            <div class="face-card-content">
+                <span class="face-label">03 · SOFT</span>
+                <h3>Cute Face</h3>
+                <p>
+                    Soft enhancements and a sweet, balanced appearance
+                    for a naturally cute result.
+                </p>
+                <a href="#order" class="face-link" data-face-style="Cute Face">
+                    Choose Cute Face <span>↗</span>
+                </a>
+            </div>
+        </article>
 
-        <p>
-          A doll-inspired look with a delicate facial appearance,
-          a refined nose effect and fuller-looking lips.
-        </p>
+        <article class="face-card">
+            <a href="#order" class="face-image" data-face-style="Babe Face">
+                <img
+                    src="assets/images/babeface.WEBP"
+                    alt="Babe Face beauty style"
+                    loading="lazy"
+                >
+                <span class="face-image-overlay">Select this style</span>
+            </a>
+            <div class="face-card-content">
+                <span class="face-label">04 · GLAM</span>
+                <h3>Babe Face</h3>
+                <p>
+                    A glamorous, confident look with fuller-looking lips
+                    and a sophisticated finish.
+                </p>
+                <a href="#order" class="face-link" data-face-style="Babe Face">
+                    Choose Babe Face <span>↗</span>
+                </a>
+            </div>
+        </article>
 
-        <a href="#order" class="face-link">Create this style →</a>
-      </article>
-
-      <!-- BRATZ FACE -->
-
-      <article class="face-card">
-        <div class="face-image">
-          <span class="face-number">02 / 05</span>
-          <img
-            src="assets/images/bratzface%20(2).WEBP"
-            alt="Bratz Face beauty style"
-            loading="lazy">
-        </div>
-
-        <h3>Bratz Face</h3>
-
-        <p>
-          Bold, expressive and defined features inspired by
-          the iconic Bratz aesthetic.
-        </p>
-
-        <a href="#order" class="face-link">Create this style →</a>
-      </article>
-
-      <!-- CUTE FACE -->
-
-      <article class="face-card">
-        <div class="face-image">
-          <span class="face-number">03 / 05</span>
-          <img
-            src="assets/images/cutefacee.WEBP"
-            alt="Cute Face beauty style"
-            loading="lazy">
-        </div>
-
-        <h3>Cute Face</h3>
-
-        <p>
-          A soft and sweet aesthetic with subtle enhancements
-          and harmonious features.
-        </p>
-
-        <a href="#order" class="face-link">Create this style →</a>
-      </article>
-
-      <!-- BABE FACE -->
-
-      <article class="face-card">
-        <div class="face-image">
-          <span class="face-number">04 / 05</span>
-          <img
-            src="assets/images/babeface.WEBP"
-            alt="Babe Face beauty style"
-            loading="lazy">
-        </div>
-
-        <h3>Babe Face</h3>
-
-        <p>
-          A feminine and sensual look focused on fuller-looking
-          lips while preserving the original features.
-        </p>
-
-        <a href="#order" class="face-link">Create this style →</a>
-      </article>
-
-      <!-- NATURAL FACE -->
-
-      <article class="face-card">
-        <div class="face-image">
-          <span class="face-number">05 / 05</span>
-          <img
-            src="assets/images/naturalface.WEBP"
-            alt="Natural Face beauty style"
-            loading="lazy">
-        </div>
-
-        <h3>Natural Face</h3>
-
-        <p>
-          A naturally enhanced appearance with delicate details
-          and no major structural transformations.
-        </p>
-
-        <a href="#order" class="face-link">Create this style →</a>
-      </article>
+        <article class="face-card">
+            <a href="#order" class="face-image" data-face-style="Natural Face">
+                <img
+                    src="assets/images/naturalface.WEBP"
+                    alt="Natural Face beauty style"
+                    loading="lazy"
+                >
+                <span class="face-image-overlay">Select this style</span>
+            </a>
+            <div class="face-card-content">
+                <span class="face-label">05 · NATURAL</span>
+                <h3>Natural Face</h3>
+                <p>
+                    A subtle approach that preserves your natural
+                    features while adding a polished touch.
+                </p>
+                <a href="#order" class="face-link" data-face-style="Natural Face">
+                    Choose Natural Face <span>↗</span>
+                </a>
+            </div>
+        </article>
 
     </div>
-
-    <div class="face-bottom">
-      <p>
-        These five styles are creative directions for personalized
-        TikTok effects. They are not separate ready-made products:
-        your custom effect is created according to your preferences.
-      </p>
-
-      <a href="#order" class="btn">Start Your Custom Project</a>
-    </div>
-
-  </div>
 </section>
 
 
-<!-- VIRAL PORTFOLIO -->
-
-<section class="portfolio" id="portfolio">
-  <div class="container">
-
-    <div class="portfolio-top">
-      <div>
-        <span class="eyebrow">Selected Work</span>
-        <h2 class="section-heading">
-          Creativity with<br>
-          <span class="gold-text">real impact.</span>
-        </h2>
-      </div>
-
-      <p class="section-description">
-        A selection of digital beauty creations developed by
-        LAASIAA BEAUTY. One of the studio's most recognizable
-        creations has reached millions of TikTok video publications.
-      </p>
+<!-- PORTFOLIO -->
+<section class="portfolio section" id="portfolio">
+    <div class="section-heading">
+        <span class="eyebrow">CREATED WITH PASSION</span>
+        <h2>Selected <span>Work</span></h2>
+        <p>
+            A selection of beauty effects created for the TikTok community.
+        </p>
     </div>
 
     <div class="portfolio-feature">
-
-      <div class="portfolio-image">
-        <img
-          src="assets/images/doll%20freackles.WEBP"
-          alt="Doll Freackles viral TikTok beauty effect"
-          loading="lazy">
-      </div>
-
-      <div class="portfolio-content">
-
-        <span class="eyebrow">Featured Creation</span>
-
-        <h3>Doll<br>Freackles.</h3>
-
-        <p>
-          A distinctive beauty effect created for a playful,
-          delicate and recognizable look. Doll Freackles
-          became one of LAASIAA BEAUTY's standout creations
-          on TikTok.
-        </p>
-
-        <div class="portfolio-stat">
-          <strong>34M+</strong>
-          <span>Video Publications on TikTok</span>
+        <div class="portfolio-image">
+            <img
+                src="assets/images/doll%20freackles.WEBP"
+                alt="Doll Freckles TikTok beauty effect"
+                loading="lazy"
+            >
         </div>
 
-        <p>
-          A milestone that reflects the reach and creative
-          potential of digital beauty.
-        </p>
+        <div class="portfolio-content">
+            <span class="eyebrow">FEATURED EFFECT</span>
+            <h3>Doll Freckles</h3>
+            <p>
+                One of the signature beauty effects created by
+                LAASIAA BEAUTY, loved by creators around the world.
+            </p>
 
-      </div>
+            <div class="portfolio-stat">
+                <strong>34M+</strong>
+                <span>Video publications on TikTok</span>
+            </div>
+
+            <p class="portfolio-note">
+                A milestone that represents creativity, consistency
+                and a passion for digital beauty.
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<!-- FOUNDER -->
+<section class="founder section" id="founder">
+    <div class="founder-layout">
+
+        <div class="founder-photo">
+            <img
+                src="assets/images/IMG_7831%5B1%5D.JPG"
+                alt="LAASIAA BEAUTY founder"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="founder-content">
+            <span class="eyebrow">THE PERSON BEHIND THE BRAND</span>
+            <h2>Meet the <span>Founder</span></h2>
+
+            <p class="founder-intro">
+                Creativity has always been at the heart of everything I do.
+            </p>
+
+            <p>
+                I'm the creator behind LAASIAA BEAUTY, a digital beauty
+                brand dedicated to creating distinctive TikTok effects
+                and personalized beauty experiences.
+            </p>
+
+            <p>
+                Through creativity, attention to detail and a passion
+                for digital aesthetics, my goal is to help everyone
+                express their own idea of beauty.
+            </p>
+
+            <div class="founder-signature">
+                <span>With love,</span>
+                <strong>Asia</strong>
+            </div>
+        </div>
 
     </div>
-
-  </div>
-</section><!-- FOUNDER -->
-
-<style>
-.founder {
-  padding: 125px 0;
-  background: #eae6dd;
-}
-
-.founder-grid {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 100px;
-  align-items: center;
-}
-
-.founder-image {
-  position: relative;
-  max-width: 470px;
-}
-
-.founder-image img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center;
-}
-
-.founder-image::after {
-  content: "";
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  right: -18px;
-  bottom: -18px;
-  border: 1px solid var(--gold);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.founder-image img {
-  position: relative;
-  z-index: 1;
-}
-
-.founder-content {
-  position: relative;
-  z-index: 2;
-}
-
-.founder-content h2 {
-  margin-top: 20px;
-  font-family: var(--serif);
-  font-size: clamp(42px, 5vw, 65px);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.founder-content h2 em {
-  color: var(--gold);
-}
-
-.founder-content p {
-  margin-top: 22px;
-  color: #69665e;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.founder-signature {
-  margin-top: 35px;
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 30px;
-  font-style: italic;
-}
-
-/* PRICING */
-
-.pricing {
-  padding: 125px 0;
-  background: var(--white);
-}
-
-.pricing-heading {
-  max-width: 700px;
-  margin: 0 auto 65px;
-  text-align: center;
-}
-
-.pricing-heading .section-heading {
-  margin-top: 18px;
-}
-
-.pricing-heading .section-description {
-  margin: 22px auto 0;
-}
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.price-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 42px 32px;
-  border: 1px solid var(--border);
-  background: var(--white);
-}
-
-.price-card.featured {
-  background: var(--black);
-  color: var(--ivory);
-  border-color: var(--black);
-}
-
-.price-label {
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.price-card h3 {
-  margin-top: 22px;
-  font-family: var(--serif);
-  font-size: 29px;
-  font-weight: 400;
-}
-
-.price-value {
-  margin-top: 22px;
-  font-family: var(--serif);
-  font-size: 48px;
-  line-height: 1;
-}
-
-.price-value small {
-  font-family: var(--sans);
-  font-size: 13px;
-}
-
-.price-card > p {
-  min-height: 65px;
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.price-card.featured > p {
-  color: #bcb7aa;
-}
-
-.price-list {
-  flex: 1;
-  margin: 28px 0 30px;
-  padding: 25px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  list-style: none;
-}
-
-.price-list li {
-  position: relative;
-  margin: 13px 0;
-  padding-left: 19px;
-  color: #77746c;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.price-list li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  color: var(--gold);
-}
-
-.price-card.featured .price-list li {
-  color: #c3beb2;
-}
-
-.price-card .btn {
-  width: 100%;
-}
-
-.pricing-note {
-  max-width: 800px;
-  margin: 38px auto 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.9;
-  text-align: center;
-}
-
-/* PROCESS */
-
-.process {
-  padding: 125px 0;
-  background: var(--ivory);
-}
-
-.process-heading {
-  margin-bottom: 65px;
-}
-
-.process-heading .section-heading {
-  margin-top: 18px;
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-}
-
-.process-card {
-  padding-top: 25px;
-  border-top: 1px solid var(--gold);
-}
-
-.process-number {
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 35px;
-}
-
-.process-card h3 {
-  margin-top: 20px;
-  font-family: var(--serif);
-  font-size: 25px;
-  font-weight: 400;
-}
-
-.process-card p {
-  margin-top: 13px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-/* ORDER FORM */
-
-.order {
-  padding: 125px 0;
-  background: #eae6dd;
-}
-
-.order-layout {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 85px;
-  align-items: start;
-}
-
-.order-intro {
-  position: sticky;
-  top: 115px;
-}
-
-.order-intro h2 {
-  margin-top: 20px;
-  font-family: var(--serif);
-  font-size: clamp(40px, 5vw, 60px);
-  font-weight: 400;
-  line-height: 1.12;
-}
-
-.order-intro p {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.order-form {
-  padding: 45px;
-  background: var(--white);
-}
-
-.form-section-title {
-  margin: 28px 0 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.form-section-title:first-child {
-  margin-top: 0;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.form-field.full {
-  grid-column: 1 / -1;
-}
-
-.form-field label {
-  color: #555249;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .5px;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #e4dfd5;
-  border-radius: 0;
-  outline: none;
-  background: #fffefa;
-  color: var(--text);
-  font-size: 12px;
-}
-
-.form-field textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-  border-color: var(--gold);
-}
-
-.form-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  margin-top: 17px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-.form-check input {
-  margin-top: 3px;
-  accent-color: var(--gold);
-}
-
-.form-submit {
-  width: 100%;
-  margin-top: 28px;
-}
-
-.form-status {
-  display: none;
-  margin-top: 20px;
-  padding: 15px;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.form-status.success {
-  display: block;
-  background: #edf4eb;
-  color: #315c36;
-}
-
-.form-status.error {
-  display: block;
-  background: #f8eaea;
-  color: #8c3333;
-}
-
-.form-disclaimer {
-  margin-top: 18px;
-  color: #8b877e;
-  font-size: 9px;
-  line-height: 1.8;
-}
-
-@media (max-width: 900px) {
-  .founder-grid {
-    gap: 55px;
-  }
-
-  .order-layout {
-    gap: 45px;
-  }
-
-  .price-card {
-    padding: 32px 22px;
-  }
-}
-
-@media (max-width: 700px) {
-  .founder,
-  .pricing,
-  .process,
-  .order {
-    padding: 85px 0;
-  }
-
-  .founder-grid {
-    grid-template-columns: 1fr;
-    gap: 55px;
-  }
-
-  .founder-image {
-    max-width: 100%;
-    margin-right: 18px;
-  }
-
-  .pricing-heading {
-    margin-bottom: 40px;
-  }
-
-  .pricing-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .price-card > p {
-    min-height: 0;
-  }
-
-  .process-heading {
-    margin-bottom: 40px;
-  }
-
-  .process-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .order-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .order-intro {
-    position: static;
-  }
-
-  .order-form {
-    padding: 28px 20px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-}
-</style>
-
-
-<section class="founder" id="founder">
-  <div class="container founder-grid">
-
-    <div class="founder-image">
-      <img
-        src="assets/images/IMG_7831%5B1%5D.JPG"
-        alt="Founder of LAASIAA BEAUTY"
-        loading="lazy">
-    </div>
-
-    <div class="founder-content">
-
-      <span class="eyebrow">Behind the Studio</span>
-
-      <h2>
-        A creative vision.<br>
-        <em>A personal signature.</em>
-      </h2>
-
-      <p>
-        LAASIAA BEAUTY was born from a passion for digital beauty,
-        aesthetics and creative expression.
-      </p>
-
-      <p>
-        Founded by Asia, the studio explores the possibilities
-        of beauty through custom TikTok effects, distinctive
-        visual identities and personalized creative concepts.
-      </p>
-
-      <p>
-        Every project is an opportunity to transform an idea
-        into a digital beauty experience.
-      </p>
-
-      <div class="founder-signature">Asia</div>
-
-    </div>
-
-  </div>
 </section>
 
 
 <!-- PRICING -->
-
-<section class="pricing" id="pricing">
-  <div class="container">
-
-    <div class="pricing-heading">
-      <span class="eyebrow">Custom Effect Services</span>
-
-      <h2 class="section-heading">
-        Your vision.<br>
-        <span class="gold-text">Your custom effect.</span>
-      </h2>
-
-      <p class="section-description">
-        Choose the creative direction that best matches your idea.
-        Every effect is developed according to your preferences
-        and published on TikTok.
-      </p>
+<section class="pricing section" id="pricing">
+    <div class="section-heading">
+        <span class="eyebrow">INVEST IN YOUR VISION</span>
+        <h2>Custom Effect <span>Packages</span></h2>
+        <p>
+            Choose the level of customization that best suits your project.
+        </p>
     </div>
 
     <div class="pricing-grid">
 
-      <!-- BASIC -->
+        <article class="price-card">
+            <span class="price-label">ESSENTIAL</span>
+            <h3>Basic</h3>
+            <div class="price">
+                <span>€</span>35
+            </div>
+            <p class="price-description">
+                A simple and elegant custom beauty effect.
+            </p>
 
-      <article class="price-card">
+            <ul class="price-features">
+                <li>One custom effect</li>
+                <li>One selected face style</li>
+                <li>Basic customization</li>
+                <li>One revision</li>
+                <li>Published on TikTok</li>
+            </ul>
 
-        <span class="price-label">01 / Essential</span>
-
-        <h3>Basic Custom Effect</h3>
-
-        <div class="price-value">€35</div>
-
-        <p>
-          A personalized beauty effect built around one main
-          Face Style.
-        </p>
-
-        <ul class="price-list">
-          <li>One main Face Style</li>
-          <li>Preferred eye colour</li>
-          <li>Standard custom adjustments</li>
-          <li>Publication on TikTok</li>
-        </ul>
-
-        <a href="#order" class="btn">Choose Basic</a>
-
-      </article>
+            <a href="#order" class="price-button" data-package="Basic">
+                Choose Basic
+            </a>
+        </article>
 
 
-      <!-- MULTI-STYLE -->
+        <article class="price-card price-card-featured">
+            <span class="price-label">MOST POPULAR</span>
+            <h3>Multi-Style</h3>
+            <div class="price">
+                <span>€</span>55
+            </div>
+            <p class="price-description">
+                More creative possibilities in one personalized effect.
+            </p>
 
-      <article class="price-card featured">
+            <ul class="price-features">
+                <li>One custom effect</li>
+                <li>Multiple style variations</li>
+                <li>More detailed customization</li>
+                <li>Two revisions</li>
+                <li>Published on TikTok</li>
+            </ul>
 
-        <span class="price-label">02 / Most Versatile</span>
-
-        <h3>Multi-Style Custom Effect</h3>
-
-        <div class="price-value">€55</div>
-
-        <p>
-          A more personalized creation combining additional
-          beauty styles.
-        </p>
-
-        <ul class="price-list">
-          <li>Combination of Face Styles</li>
-          <li>Personalized aesthetic direction</li>
-          <li>Additional beauty details</li>
-          <li>Publication on TikTok</li>
-        </ul>
-
-        <a href="#order" class="btn">Choose Multi-Style</a>
-
-      </article>
+            <a href="#order" class="price-button" data-package="Multi-Style">
+                Choose Multi-Style
+            </a>
+        </article>
 
 
-      <!-- PREMIUM -->
+        <article class="price-card">
+            <span class="price-label">EXCLUSIVE DESIGN</span>
+            <h3>Premium</h3>
+            <div class="price">
+                <span>€</span>100<span class="price-plus">+</span>
+            </div>
+            <p class="price-description">
+                A more elaborate project with advanced customization.
+            </p>
 
-      <article class="price-card">
+            <ul class="price-features">
+                <li>Advanced custom effect</li>
+                <li>Detailed beauty design</li>
+                <li>Personalized aesthetic</li>
+                <li>Additional revisions</li>
+                <li>Published on TikTok</li>
+            </ul>
 
-        <span class="price-label">03 / Bespoke</span>
-
-        <h3>Premium Custom Effect</h3>
-
-        <div class="price-value">From €100</div>
-
-        <p>
-          For elaborate, highly detailed or technically
-          complex creative requests.
-        </p>
-
-        <ul class="price-list">
-          <li>Complex custom concepts</li>
-          <li>Advanced visual details</li>
-          <li>Personalized project evaluation</li>
-          <li>Price based on complexity</li>
-        </ul>
-
-        <a href="#order" class="btn">Request a Quote</a>
-
-      </article>
+            <a href="#order" class="price-button" data-package="Premium">
+                Choose Premium
+            </a>
+        </article>
 
     </div>
 
-    <p class="pricing-note">
-      All custom effects are published publicly on TikTok and
-      may be available to other TikTok users. They are not
-      exclusive or private effects. Premium projects require
-      an individual quotation before work begins.
+    <p class="pricing-disclaimer">
+        Final project details and any additional costs will be confirmed
+        before the work begins.
     </p>
-
-  </div>
 </section>
 
 
 <!-- PROCESS -->
-
-<section class="process" id="process">
-  <div class="container">
-
-    <div class="process-heading">
-      <span class="eyebrow">How It Works</span>
-
-      <h2 class="section-heading">
-        From your idea<br>
-        <span class="gold-text">to your effect.</span>
-      </h2>
+<section class="process section" id="process">
+    <div class="section-heading">
+        <span class="eyebrow">FROM IDEA TO CREATION</span>
+        <h2>How It <span>Works</span></h2>
+        <p>
+            Your idea, transformed into a personalized TikTok effect.
+        </p>
     </div>
 
     <div class="process-grid">
 
-      <article class="process-card">
-        <span class="process-number">01</span>
-        <h3>Share Your Vision</h3>
-        <p>
-          Choose your package and describe the look you would
-          like to create. You can also include reference images
-          and additional details.
-        </p>
-      </article>
+        <article class="process-step">
+            <span class="process-number">01</span>
+            <h3>Choose</h3>
+            <p>
+                Select your preferred package and describe the effect
+                you would like to create.
+            </p>
+        </article>
 
-      <article class="process-card">
-        <span class="process-number">02</span>
-        <h3>Project Confirmation</h3>
-        <p>
-          Your request is reviewed and the project details,
-          availability, final price and payment arrangements
-          are confirmed before development.
-        </p>
-      </article>
+        <article class="process-step">
+            <span class="process-number">02</span>
+            <h3>Customize</h3>
+            <p>
+                Share your references, colors and creative preferences
+                so the project can reflect your vision.
+            </p>
+        </article>
 
-      <article class="process-card">
-        <span class="process-number">03</span>
-        <h3>Creation & Publication</h3>
-        <p>
-          Your custom effect is developed and, once completed
-          and approved according to the agreed scope, published
-          on TikTok.
-        </p>
-      </article>
+        <article class="process-step">
+            <span class="process-number">03</span>
+            <h3>Create</h3>
+            <p>
+                Your effect is developed in TikTok Effect House
+                according to the agreed project details.
+            </p>
+        </article>
+
+        <article class="process-step">
+            <span class="process-number">04</span>
+            <h3>Publish</h3>
+            <p>
+                Once completed, your effect is published on TikTok
+                and made available to TikTok users.
+            </p>
+        </article>
 
     </div>
 
-  </div>
+    <p class="public-effect-notice">
+        <strong>Please note:</strong> Custom effects are published as
+        public TikTok effects. They are not private or exclusive to
+        one individual or account.
+    </p>
 </section>
 
 
-<!-- CUSTOM EFFECT ORDER FORM -->
-
-<section class="order" id="order">
-  <div class="container order-layout">
-
-    <div class="order-intro">
-
-      <span class="eyebrow">Let's Create Together</span>
-
-      <h2>
-        Let's bring<br>
-        your <span class="gold-text">vision</span><br>
-        to life.
-      </h2>
-
-      <p>
-        Tell us about your ideal beauty effect.
-        Complete the project form and LAASIAA BEAUTY
-        will review your request.
-      </p>
-
-      <p>
-        Submitting this form is a project enquiry,
-        not a payment or confirmation of an order.
-      </p>
-
+<!-- CUSTOM ORDER -->
+<section class="order section" id="order">
+    <div class="section-heading">
+        <span class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</span>
+        <h2>Start Your <span>Project</span></h2>
+        <p>
+            Tell me about your idea. Complete the form below to send
+            a project enquiry.
+        </p>
     </div>
 
+    <div class="order-container">
 
-    <form
-      class="order-form"
-      id="customOrderForm"
-      action="https://formspree.io/f/meakrgkv"
-      method="POST">
+        <div class="order-intro">
+            <h3>Your vision starts here.</h3>
+            <p>
+                Share as many details as possible. The more I understand
+                your idea, the better I can evaluate your project.
+            </p>
 
-      <input type="hidden" name="_subject"
-        value="New Custom Effect Request — LAASIAA BEAUTY">
+            <div class="order-info">
+                <span class="order-info-icon">✧</span>
+                <div>
+                    <strong>Personalized creation</strong>
+                    <p>Every project is evaluated individually.</p>
+                </div>
+            </div>
 
-      <h3 class="form-section-title">Your Details</h3>
+            <div class="order-info">
+                <span class="order-info-icon">♡</span>
+                <div>
+                    <strong>Direct communication</strong>
+                    <p>You'll receive a response about your enquiry.</p>
+                </div>
+            </div>
 
-      <div class="form-grid">
-
-        <div class="form-field">
-          <label for="customerName">Full Name *</label>
-          <input
-            id="customerName"
-            name="name"
-            type="text"
-            placeholder="Your name"
-            required>
+            <div class="order-info">
+                <span class="order-info-icon">✦</span>
+                <div>
+                    <strong>Made for TikTok</strong>
+                    <p>Effects are created using TikTok Effect House.</p>
+                </div>
+            </div>
         </div>
 
-        <div class="form-field">
-          <label for="customerEmail">Email Address *</label>
-          <input
-            id="customerEmail"
-            name="email"
-            type="email"
-            placeholder="your@email.com"
-            required>
-        </div>
 
-      </div>
+        <form
+            id="customOrderForm"
+            class="order-form"
+            action="https://formspree.io/f/meakrgkv"
+            method="POST"
+        >
 
+            <input
+                type="hidden"
+                name="_subject"
+                value="New LAASIAA BEAUTY project enquiry"
+            >
 
-      <h3 class="form-section-title">Your Project</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerName">Full name *</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="Full name"
+                        placeholder="Your name"
+                        required
+                    >
+                </div>
 
-      <div class="form-grid">
-
-        <div class="form-field full">
-          <label for="package">Choose Your Package *</label>
-
-          <select id="package" name="package" required>
-            <option value="">Select a package</option>
-            <option value="Basic Custom Effect — €35">
-              Basic Custom Effect — €35
-            </option>
-            <option value="Multi-Style Custom Effect — €55">
-              Multi-Style Custom Effect — €55
-            </option>
-            <option value="Premium Custom Effect — from €100">
-              Premium Custom Effect — from €100
-            </option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="faceStyle">Main Face Style</label>
-
-          <select id="faceStyle" name="main_face_style">
-            <option value="">Choose a style</option>
-            <option value="Doll Face">Doll Face</option>
-            <option value="Bratz Face">Bratz Face</option>
-            <option value="Cute Face">Cute Face</option>
-            <option value="Babe Face">Babe Face</option>
-            <option value="Natural Face">Natural Face</option>
-            <option value="Combination">Combination</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="eyeColor">Preferred Eye Colour</label>
-
-          <select id="eyeColor" name="eye_colour">
-            <option value="">Choose a colour</option>
-            <option value="Natural">Natural</option>
-            <option value="Blue">Blue</option>
-            <option value="Green">Green</option>
-            <option value="Grey">Grey</option>
-            <option value="Hazel">Hazel</option>
-            <option value="Brown">Brown</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="lashes">Lash Style</label>
-
-          <select id="lashes" name="lash_style">
-            <option value="">Choose a style</option>
-            <option value="Natural">Natural</option>
-            <option value="Doll">Doll</option>
-            <option value="Cat Eye">Cat Eye</option>
-            <option value="Wispy">Wispy</option>
-            <option value="Dramatic">Dramatic</option>
-            <option value="No preference">No preference</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label for="freckles">Freckles</label>
-
-          <select id="freckles" name="freckles">
-            <option value="">Choose an option</option>
-            <option value="No freckles">No freckles</option>
-            <option value="Natural freckles">Natural freckles</option>
-            <option value="Doll freckles">Doll freckles</option>
-            <option value="Custom freckles">Custom freckles</option>
-          </select>
-        </div>
-
-        <div class="form-field full">
-          <label for="aesthetic">Overall Aesthetic</label>
-
-          <select id="aesthetic" name="aesthetic">
-            <option value="">Choose an aesthetic</option>
-            <option value="Soft and natural">Soft & Natural</option>
-            <option value="Doll">Doll</option>
-            <option value="Y2K">Y2K</option>
-            <option value="Barbie">Barbie</option>
-            <option value="Baddie">Baddie</option>
-            <option value="Glam">Glam</option>
-            <option value="Custom">Other / Custom</option>
-          </select>
-        </div>
-
-        <div class="form-field full">
-          <label for="projectDescription">
-            Describe Your Ideal Effect *
-          </label>
-
-          <textarea
-            id="projectDescription"
-            name="project_description"
-            placeholder="Describe the details, features and overall look you have in mind..."
-            required></textarea>
-        </div>
-
-        <div class="form-field full">
-          <label for="references">
-            Reference Links (Optional)
-          </label>
-
-          <input
-            id="references"
-            name="reference_links"
-            type="text"
-            placeholder="Paste links to your inspiration images">
-        </div>
-
-        <div class="form-field full">
-          <label for="extraNotes">
-            Additional Notes
-          </label>
-
-          <textarea
-            id="extraNotes"
-            name="additional_notes"
-            placeholder="Anything else we should know?"></textarea>
-        </div>
-
-      </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email address *</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        name="Email"
+                        placeholder="Your email"
+                        required
+                    >
+                </div>
+            </div>
 
 
-      <h3 class="form-section-title">Acknowledgements</h3>
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="public_tiktok_effect_acknowledgement"
-          value="Accepted"
-          required>
-
-        <span>
-          I understand that the custom effect will be published
-          publicly on TikTok and will not be exclusive to me. *
-        </span>
-      </label>
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="technical_compatibility_acknowledgement"
-          value="Accepted"
-          required>
-
-        <span>
-          I understand that the final effect is subject to
-          TikTok Effect House technical capabilities and
-          platform requirements. *
-        </span>
-      </label>
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="privacy_consent"
-          value="Accepted"
-          required>
-
-        <span>
-          I consent to the processing of the information
-          submitted in this form for the purpose of handling
-          my project enquiry. *
-        </span>
-      </label>
+            <div class="form-group">
+                <label for="package">Select your package *</label>
+                <select id="package" name="Selected package" required>
+                    <option value="">Choose a package</option>
+                    <option value="Basic - €35">Basic - €35</option>
+                    <option value="Multi-Style - €55">Multi-Style - €55</option>
+                    <option value="Premium - from €100">Premium - from €100</option>
+                    <option value="Not sure yet">I'm not sure yet</option>
+                </select>
+            </div>
 
 
-      <button type="submit" class="btn form-submit">
-        Submit Project Request
-      </button>
+            <div class="form-group">
+                <label for="faceStyle">Preferred face style</label>
+                <select id="faceStyle" name="Preferred face style">
+                    <option value="">Choose a face style</option>
+                    <option value="Doll Face">Doll Face</option>
+                    <option value="Bratz Face">Bratz Face</option>
+                    <option value="Cute Face">Cute Face</option>
+                    <option value="Babe Face">Babe Face</option>
+                    <option value="Natural Face">Natural Face</option>
+                    <option value="Custom / Other">Custom / Other</option>
+                </select>
+            </div>
 
-      <div
-        id="formStatus"
-        class="form-status"
-        role="status"
-        aria-live="polite">
-      </div>
 
-      <p class="form-disclaimer">
-        Submission does not constitute payment, order acceptance
-        or confirmation that development has started. LAASIAA BEAUTY
-        will contact you to discuss the request and payment
-        arrangements.
-      </p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eyeColor">Eye color</label>
+                    <input
+                        type="text"
+                        id="eyeColor"
+                        name="Eye color"
+                        placeholder="e.g. Blue, green, brown..."
+                    >
+                </div>
 
-    </form>
+                <div class="form-group">
+                    <label for="lashStyle">Lash style</label>
+                    <input
+                        type="text"
+                        id="lashStyle"
+                        name="Lash style"
+                        placeholder="Describe your preferred lashes"
+                    >
+                </div>
+            </div>
 
-  </div>
-</section><!-- CONTACT -->
 
+            <div class="form-group">
+                <label for="freckles">Freckles</label>
+                <select id="freckles" name="Freckles">
+                    <option value="">Choose an option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="Subtle">Subtle</option>
+                    <option value="Custom">Custom design</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="aesthetic">Preferred aesthetic</label>
+                <input
+                    type="text"
+                    id="aesthetic"
+                    name="Preferred aesthetic"
+                    placeholder="e.g. Y2K, clean girl, doll, glam..."
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="projectDescription">Describe your project *</label>
+                <textarea
+                    id="projectDescription"
+                    name="Project description"
+                    rows="5"
+                    placeholder="Tell me what kind of effect you have in mind..."
+                    required
+                ></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="references">Reference links</label>
+                <textarea
+                    id="references"
+                    name="Reference links"
+                    rows="3"
+                    placeholder="Paste links to images, videos or effects that inspire you..."
+                ></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="additionalNotes">Additional notes</label>
+                <textarea
+                    id="additionalNotes"
+                    name="Additional notes"
+                    rows="3"
+                    placeholder="Anything else you'd like me to know?"
+                ></textarea>
+            </div>
+
+
+            <div class="form-consents">
+
+                <label class="consent-item">
+                    <input
+                        type="checkbox"
+                        name="Public TikTok effect acknowledgement"
+                        value="Confirmed"
+                        required
+                    >
+                    <span>
+                        I understand that the completed effect will be
+                        published publicly on TikTok and will not be private
+                        or exclusive. *
+                    </span>
+                </label>
+
+                <label class="consent-item">
+                    <input
+                        type="checkbox"
+                        name="Technical acknowledgement"
+                        value="Confirmed"
+                        required
+                    >
+                    <span>
+                        I understand that the effect will be created using
+                        TikTok Effect House and that its features are subject
+                        to TikTok's technical limitations. *
+                    </span>
+                </label>
+
+                <label class="consent-item">
+                    <input
+                        type="checkbox"
+                        name="Privacy consent"
+                        value="Accepted"
+                        required
+                    >
+                    <span>
+                        I agree that the information submitted may be used
+                        to respond to my project enquiry. *
+                    </span>
+                </label>
+
+            </div>
+
+
+            <button type="submit" class="submit-button">
+                Send Project Enquiry <span>↗</span>
+            </button>
+
+            <p class="form-disclaimer">
+                Sending this form is an enquiry, not a confirmed order
+                or payment. Project details, availability and payment
+                arrangements will be discussed separately.
+            </p>
+
+            <div id="formMessage" class="form-message" aria-live="polite"></div>
+
+        </form>
+
+    </div>
+</section><!-- ADDITIONAL STYLES -->
 <style>
+/* FACE STYLES */
+.face-styles {
+    background: var(--ivory);
+}
+
+.face-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.face-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.face-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(168, 95, 125, .12);
+}
+
+.face-image {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--pink-light);
+}
+
+.face-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.face-card:hover .face-image img {
+    transform: scale(1.04);
+}
+
+.face-image-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 22px 15px 16px;
+    text-align: center;
+    color: white;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: linear-gradient(transparent, rgba(40, 20, 30, .65));
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.face-card:hover .face-image-overlay {
+    opacity: 1;
+}
+
+.face-card-content {
+    padding: 22px;
+}
+
+.face-label,
+.eyebrow,
+.price-label {
+    color: var(--pink-dark);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+}
+
+.face-card-content h3 {
+    margin: 10px 0;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.face-card-content p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.face-link {
+    display: inline-flex;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--pink-dark);
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap .2s ease;
+}
+
+.face-link:hover {
+    gap: 16px;
+}
+
+
+/* PORTFOLIO */
+.portfolio {
+    background: var(--pink-light);
+}
+
+.portfolio-feature {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.portfolio-image {
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 15px 45px rgba(100, 50, 70, .10);
+}
+
+.portfolio-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.portfolio-content h3 {
+    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 400;
+}
+
+.portfolio-content > p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.portfolio-stat {
+    display: flex;
+    flex-direction: column;
+    margin: 30px 0 18px;
+    padding: 22px 25px;
+    border-left: 3px solid var(--pink-deep);
+    background: rgba(255,255,255,.7);
+}
+
+.portfolio-stat strong {
+    color: var(--pink-dark);
+    font-family: Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+}
+
+.portfolio-stat span {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.portfolio-note {
+    font-size: .82rem;
+}
+
+
+/* FOUNDER */
+.founder {
+    background: var(--white);
+}
+
+.founder-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: 75px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.founder-photo {
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--pink-light);
+}
+
+.founder-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.founder-content h2 {
+    margin: 15px 0 25px;
+    font-family: Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+}
+
+.founder-content h2 span,
+.section-heading h2 span {
+    color: var(--pink-dark);
+}
+
+.founder-content p {
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.9;
+}
+
+.founder-content .founder-intro {
+    color: var(--text);
+    font-family: Georgia, serif;
+    font-size: 1.25rem;
+}
+
+.founder-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.founder-signature strong {
+    color: var(--pink-dark);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 400;
+}
+
+
+/* PRICING */
+.pricing {
+    background: var(--pink-light);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.price-card {
+    display: flex;
+    flex-direction: column;
+    padding: 35px 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 8px 30px rgba(100, 50, 70, .04);
+}
+
+.price-card-featured {
+    border: 2px solid var(--pink-deep);
+    background: linear-gradient(160deg, #fff 0%, #f9e9ef 100%);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(168, 95, 125, .12);
+}
+
+.price-card h3 {
+    margin: 18px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.price {
+    color: var(--pink-dark);
+    font-family: Georgia, serif;
+    font-size: 3.2rem;
+}
+
+.price > span:first-child {
+    font-size: 1.5rem;
+    vertical-align: top;
+}
+
+.price .price-plus {
+    font-size: 1.5rem;
+}
+
+.price-description {
+    min-height: 55px;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.price-features {
+    display: grid;
+    gap: 13px;
+    margin: 25px 0 30px;
+    padding: 0;
+    list-style: none;
+}
+
+.price-features li {
+    color: var(--text);
+    font-size: .87rem;
+}
+
+.price-features li::before {
+    content: "✓";
+    margin-right: 10px;
+    color: var(--pink-dark);
+}
+
+.price-button {
+    display: block;
+    margin-top: auto;
+    padding: 14px 18px;
+    border: 1px solid var(--pink-deep);
+    border-radius: 30px;
+    color: var(--pink-dark);
+    text-align: center;
+    text-decoration: none;
+    font-size: .82rem;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.price-button:hover,
+.price-card-featured .price-button {
+    background: var(--pink-deep);
+    color: white;
+}
+
+.pricing-disclaimer {
+    max-width: 700px;
+    margin: 35px auto 0;
+    color: var(--muted);
+    text-align: center;
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+
+/* PROCESS */
+.process {
+    background: var(--ivory);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.process-step {
+    padding: 28px 22px;
+    border-top: 2px solid var(--pink-deep);
+    background: var(--white);
+}
+
+.process-number {
+    color: var(--pink-deep);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+}
+
+.process-step h3 {
+    margin: 18px 0 10px;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.process-step p {
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.public-effect-notice {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    background: var(--pink-light);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+
+/* ORDER FORM */
+.order {
+    background: var(--pink-light);
+}
+
+.order-container {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 55px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.order-intro {
+    padding-top: 15px;
+}
+
+.order-intro h3 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.order-intro > p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.order-info {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin-top: 28px;
+}
+
+.order-info-icon {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--pink-dark);
+    background: white;
+    font-size: 1.2rem;
+}
+
+.order-info strong {
+    font-size: .9rem;
+}
+
+.order-info p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.order-form {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 12px 40px rgba(100, 50, 70, .06);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    color: var(--text);
+    background: #fffdfd;
+    font: inherit;
+    font-size: .85rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px rgba(201, 130, 157, .12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-consents {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.consent-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+.consent-item input {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    accent-color: var(--pink-dark);
+}
+
+.submit-button {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    background: var(--pink-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.submit-button:hover {
+    background: var(--pink-deep);
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.form-disclaimer {
+    margin: 17px 0 0;
+    color: var(--muted);
+    font-size: .74rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.form-message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.form-message.visible {
+    display: block;
+}
+
+.form-message.success {
+    color: #37684a;
+    background: #edf7ef;
+}
+
+.form-message.error {
+    color: #923d4b;
+    background: #fff0f1;
+}
+
+
+/* CONTACT */
 .contact {
-  padding: 85px 0;
-  background: var(--gold);
-  color: var(--black);
+    padding: 85px 24px;
+    text-align: center;
+    background: var(--white);
 }
 
-.contact-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
+.contact-content {
+    max-width: 700px;
+    margin: 0 auto;
 }
 
-.contact h2 {
-  margin-top: 12px;
-  font-family: var(--serif);
-  font-size: clamp(35px, 5vw, 55px);
-  font-weight: 400;
-  line-height: 1.1;
+.contact-content h2 {
+    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
 }
 
-.contact p {
-  margin-top: 15px;
-  color: rgba(17,17,15,.75);
-  font-size: 12px;
-  line-height: 1.8;
+.contact-content p {
+    color: var(--muted);
+    line-height: 1.8;
 }
 
-.contact .btn {
-  flex-shrink: 0;
-  border-color: var(--black);
-  background: var(--black);
-  color: var(--ivory);
+.contact-email {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--pink-dark);
+    font-size: 1rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--pink-deep);
+    padding-bottom: 5px;
 }
 
-.contact .btn:hover {
-  background: transparent;
-  color: var(--black);
-}
 
 /* FOOTER */
-
-.footer {
-  padding: 75px 0 25px;
-  background: var(--black);
-  color: var(--ivory);
+.site-footer {
+    padding: 45px 24px 25px;
+    color: white;
+    background: #352a2e;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 70px;
-  padding-bottom: 60px;
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
-.footer-brand .logo-main {
-  color: var(--ivory);
+.footer-brand {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    letter-spacing: .05em;
 }
 
-.footer-brand p {
-  max-width: 310px;
-  margin-top: 22px;
-  color: #aaa69b;
-  font-size: 12px;
-  line-height: 1.9;
+.footer-brand span {
+    color: #e9b9c9;
 }
 
-.footer-column h3 {
-  margin-bottom: 22px;
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.footer-column a {
-  display: block;
-  width: fit-content;
-  margin: 12px 0;
-  color: #c3beb2;
-  font-size: 11px;
-  transition: color .25s ease;
+.footer-links a {
+    color: rgba(255,255,255,.8);
+    font-size: .8rem;
+    text-decoration: none;
 }
 
-.footer-column a:hover {
-  color: var(--gold-light);
+.footer-links a:hover {
+    color: #e9b9c9;
 }
 
 .footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(181,155,112,.2);
-  color: #858075;
-  font-size: 9px;
-  letter-spacing: .5px;
+    max-width: 1150px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.55);
+    font-size: .75rem;
+    text-align: center;
 }
 
-/* ARIA CHAT BUTTON */
 
-.aria-launcher {
-  position: fixed;
-  right: 28px;
-  bottom: 28px;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 19px;
-  border: 1px solid var(--gold);
-  border-radius: 40px;
-  background: var(--black);
-  color: var(--ivory);
-  box-shadow: 0 8px 30px rgba(0,0,0,.2);
-  transition: transform .25s ease;
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .face-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .price-card-featured {
+        transform: none;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .portfolio-feature,
+    .founder-layout {
+        gap: 35px;
+    }
 }
 
-.aria-launcher:hover {
-  transform: translateY(-3px);
+@media (max-width: 650px) {
+    .face-grid,
+    .pricing-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-feature,
+    .founder-layout,
+    .order-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .portfolio-content h3,
+    .founder-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .price-card {
+        padding: 28px 23px;
+    }
+
+    .order-form {
+        padding: 23px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .contact-content h2 {
+        font-size: 2rem;
+    }
 }
 
-.aria-icon {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--black);
-  font-family: var(--serif);
-  font-size: 18px;
-}
-
-.aria-launcher span:last-child {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-/* ARIA CHAT WINDOW */
-
-.aria-window {
-  position: fixed;
-  right: 28px;
-  bottom: 95px;
-  z-index: 2001;
-  display: none;
-  flex-direction: column;
-  width: min(370px, calc(100vw - 32px));
-  height: min(530px, calc(100vh - 130px));
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--white);
-  box-shadow: 0 15px 55px rgba(0,0,0,.2);
-}
-
-.aria-window.active {
-  display: flex;
-}
-
-.aria-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px;
-  background: var(--black);
-  color: var(--ivory);
-}
-
-.aria-header-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.aria-avatar {
-  display: flex;
-  width: 38px;
-  height: 38px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--gold-light);
-  font-family: var(--serif);
-  font-size: 20px;
-}
-
-.aria-header h3 {
-  font-family: var(--serif);
-  font-size: 18px;
-  font-weight: 400;
-}
-
-.aria-header p {
-  margin-top: 3px;
-  color: #aaa69b;
-  font-size: 9px;
-}
-
-.aria-close {
-  border: 0;
-  background: transparent;
-  color: var(--ivory);
-  font-size: 23px;
-}
-
-.aria-messages {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  overflow-y: auto;
-  padding: 20px;
-  background: #f7f5f0;
-}
-
-.aria-message {
-  max-width: 88%;
-  padding: 12px 14px;
-  background: white;
-  color: var(--text);
-  font-size: 11px;
-  line-height: 1.8;
-  box-shadow: 0 2px 8px rgba(0,0,0,.035);
-  white-space: pre-line;
-}
-
-.aria-message.user {
-  align-self: flex-end;
-  background: var(--black);
-  color: var(--ivory);
-}
-
-.aria-input-area {
-  display: flex;
-  gap: 8px;
-  padding: 13px;
-  border-top: 1px solid var(--border);
-  background: var(--white);
-}
-
-.aria-input-area input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #e4dfd5;
-  outline: none;
-  font-size: 11px;
-}
-
-.aria-input-area input:focus {
-  border-color: var(--gold);
-}
-
-.aria-send {
-  width: 43px;
-  border: 0;
-  background: var(--gold);
-  color: var(--black);
-  font-size: 17px;
-}
-
-.aria-disclaimer {
-  padding: 0 14px 12px;
-  background: var(--white);
-  color: #8b877e;
-  font-size: 8px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-@media (max-width: 700px) {
-  .contact {
-    padding: 70px 0;
-  }
-
-  .contact-inner {
-    display: block;
-  }
-
-  .contact .btn {
-    margin-top: 25px;
-  }
-
-  .footer {
-    padding-top: 60px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 25px;
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    line-height: 1.8;
-  }
-
-  .aria-launcher {
-    right: 16px;
-    bottom: 16px;
-  }
-
-  .aria-window {
-    right: 16px;
-    bottom: 82px;
-  }
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
 </style>
 
 
-<section class="contact" id="contact">
-  <div class="container contact-inner">
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+    <div class="contact-content">
+        <span class="eyebrow">LET'S CONNECT</span>
+        <h2>Have a <span>Question?</span></h2>
+        <p>
+            For general questions, collaborations or other enquiries,
+            feel free to get in touch by email.
+        </p>
 
-    <div>
-      <span class="eyebrow">Have a Project in Mind?</span>
-
-      <h2>
-        Let's create something<br>
-        beautiful together.
-      </h2>
-
-      <p>
-        Your idea could be the next signature creation
-        of LAASIAA BEAUTY.
-      </p>
+        <a
+            class="contact-email"
+            href="mailto:laasiaabeautyshop@gmail.com"
+        >
+            laasiaabeautyshop@gmail.com
+        </a>
     </div>
-
-    <a href="#order" class="btn">
-      Start Your Project
-    </a>
-
-  </div>
 </section>
 
 
 <!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            LAASIAA <span>BEAUTY</span>
+        </div>
 
-<footer class="footer">
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <div class="footer-brand">
-
-        <a href="#home" class="logo">
-          <span class="logo-main">LAASIAA</span>
-          <span class="logo-sub">BEAUTY</span>
-        </a>
-
-        <p>
-          A digital beauty studio creating personalized
-          TikTok beauty effects and distinctive aesthetic
-          experiences.
-        </p>
-
-      </div>
-
-
-      <div class="footer-column">
-
-        <h3>Explore</h3>
-
-        <a href="#home">Home</a>
-        <a href="#face-styles">Face Styles</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#founder">Founder</a>
-        <a href="#pricing">Pricing</a>
-
-      </div>
-
-
-      <div class="footer-column">
-
-        <h3>Get in Touch</h3>
-
-        <a href="mailto:laasiaabeautyshop@gmail.com">
-          Email Us
-        </a>
-
-        <a href="#order">Custom Effect Enquiry</a>
-
-        <a href="#process">How It Works</a>
-
-      </div>
-
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#face-styles">Face Styles</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#founder">Founder</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#order">Contact</a>
+        </nav>
     </div>
-
 
     <div class="footer-bottom">
-
-      <span>
-        © <span id="currentYear"></span> LAASIAA BEAUTY.
-        All rights reserved.
-      </span>
-
-      <span>
-        DIGITAL BEAUTY STUDIO
-      </span>
-
+        © <span id="currentYear"></span> LAASIAA BEAUTY. All rights reserved.
     </div>
-
-  </div>
 </footer>
 
 
-<!-- ARIA ASSISTANT -->
-
-<button
-  class="aria-launcher"
-  id="ariaLauncher"
-  type="button"
-  aria-label="Open ARIA Beauty Assistant"
-  aria-expanded="false">
-
-  <span class="aria-icon">A</span>
-  <span>ASK ARIA</span>
-
-</button>
-
-
-<div class="aria-window" id="ariaWindow">
-
-  <div class="aria-header">
-
-    <div class="aria-header-info">
-
-      <div class="aria-avatar">A</div>
-
-      <div>
-        <h3>ARIA</h3>
-        <p>Your Personal Beauty Assistant</p>
-      </div>
-
-    </div>
-
-    <button
-      class="aria-close"
-      id="ariaClose"
-      type="button"
-      aria-label="Close assistant">
-      ×
-    </button>
-
-  </div>
-
-
-  <div class="aria-messages" id="ariaMessages">
-
-    <div class="aria-message">
-      Hello! Welcome to LAASIAA BEAUTY.
-
-      I'm ARIA, your beauty assistant. I can help you explore
-      our Face Styles, understand custom effect packages
-      and find the right information.
-
-      How can I help you today?
-    </div>
-
-  </div>
-
-
-  <form class="aria-input-area" id="ariaForm">
-
-    <input
-      id="ariaInput"
-      type="text"
-      placeholder="Ask me anything..."
-      autocomplete="off"
-      aria-label="Message ARIA"
-      required>
-
-    <button
-      class="aria-send"
-      type="submit"
-      aria-label="Send message">
-      →
-    </button>
-
-  </form>
-
-
-  <p class="aria-disclaimer">
-    ARIA currently provides automated answers to common questions.
-    For personal order or payment assistance, please contact us by email.
-  </p>
-
-</div>
-
-
-<!-- JAVASCRIPT -->
-
+<!-- ARIA
+     The assistant remains hidden until a secure AI backend is configured.
+     Never place provider API keys in this public HTML file.
+-->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
+    "use strict";
 
-  /* CURRENT YEAR */
+    /* CURRENT YEAR */
+    const yearElement = document.getElementById("currentYear");
 
-  const yearElement = document.getElementById("currentYear");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-
-  /* MOBILE MENU */
-
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-
-  if (menuToggle && mainNav) {
-
-    menuToggle.addEventListener("click", function () {
-
-      const isOpen = mainNav.classList.toggle("active");
-
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "×" : "☰";
-
-    });
-
-    mainNav.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
-
-        mainNav.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-
-      });
-
-    });
-
-  }
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
 
-  /* CUSTOM ORDER FORM */
+    /* FACE STYLE PRESELECTION */
+    const faceStyleSelect = document.getElementById("faceStyle");
 
-  const orderForm = document.getElementById("customOrderForm");
-  const formStatus = document.getElementById("formStatus");
+    document.querySelectorAll("[data-face-style]").forEach(function (element) {
+        element.addEventListener("click", function () {
+            const selectedStyle = element.getAttribute("data-face-style");
 
-  if (orderForm && formStatus) {
-
-    orderForm.addEventListener("submit", async function (event) {
-
-      event.preventDefault();
-
-      const submitButton = orderForm.querySelector(
-        'button[type="submit"]'
-      );
-
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
-
-      formStatus.className = "form-status";
-      formStatus.textContent = "";
-
-      try {
-
-        const response = await fetch(orderForm.action, {
-
-          method: "POST",
-
-          body: new FormData(orderForm),
-
-          headers: {
-            "Accept": "application/json"
-          }
-
+            if (faceStyleSelect && selectedStyle) {
+                faceStyleSelect.value = selectedStyle;
+            }
         });
-
-        if (response.ok) {
-
-          formStatus.className = "form-status success";
-
-          formStatus.textContent =
-            "Thank you! Your project enquiry has been submitted. " +
-            "We will review your request and contact you by email. " +
-            "Please note that this is not a payment confirmation.";
-
-          orderForm.reset();
-
-        } else {
-
-          throw new Error("Form submission failed.");
-
-        }
-
-      } catch (error) {
-
-        formStatus.className = "form-status error";
-
-        formStatus.textContent =
-          "We could not submit your request. Please try again " +
-          "or contact us at laasiaabeautyshop@gmail.com.";
-
-      } finally {
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Project Request";
-
-      }
-
     });
 
-  }
+
+    /* PACKAGE PRESELECTION */
+    const packageSelect = document.getElementById("package");
+
+    document.querySelectorAll("[data-package]").forEach(function (element) {
+        element.addEventListener("click", function () {
+            const selectedPackage = element.getAttribute("data-package");
+
+            if (!packageSelect || !selectedPackage) return;
+
+            const matchingOption = Array.from(packageSelect.options).find(
+                function (option) {
+                    return option.value.toLowerCase().startsWith(
+                        selectedPackage.toLowerCase()
+                    );
+                }
+            );
+
+            if (matchingOption) {
+                packageSelect.value = matchingOption.value;
+            }
+        });
+    });
 
 
-  /* ARIA CHAT */
+    /* FORM SUBMISSION */
+    const orderForm = document.getElementById("customOrderForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = orderForm
+        ? orderForm.querySelector('button[type="submit"]')
+        : null;
 
-  const ariaLauncher = document.getElementById("ariaLauncher");
-  const ariaWindow = document.getElementById("ariaWindow");
-  const ariaClose = document.getElementById("ariaClose");
-  const ariaForm = document.getElementById("ariaForm");
-  const ariaInput = document.getElementById("ariaInput");
-  const ariaMessages = document.getElementById("ariaMessages");
+    if (orderForm) {
+        orderForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
 
+            if (!orderForm.reportValidity()) return;
 
-  function toggleAria(open) {
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Sending...";
+            }
 
-    ariaWindow.classList.toggle("active", open);
+            if (formMessage) {
+                formMessage.className = "form-message";
+                formMessage.textContent = "";
+            }
 
-    ariaLauncher.setAttribute("aria-expanded", open);
+            try {
+                const response = await fetch(orderForm.action, {
+                    method: "POST",
+                    body: new FormData(orderForm),
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
 
-    if (open) {
-      ariaInput.focus();
-    }
+                if (!response.ok) {
+                    throw new Error("The form could not be submitted.");
+                }
 
-  }
+                if (formMessage) {
+                    formMessage.className = "form-message visible success";
+                    formMessage.textContent =
+                        "Thank you! Your enquiry has been sent successfully. " +
+                        "This is not yet a confirmed order. I will contact you " +
+                        "to discuss the project.";
+                }
 
+                orderForm.reset();
 
-  ariaLauncher.addEventListener("click", function () {
+            } catch (error) {
+                if (formMessage) {
+                    formMessage.className = "form-message visible error";
+                    formMessage.textContent =
+                        "Something went wrong while sending your enquiry. " +
+                        "Please try again later or contact us by email.";
+                }
 
-    toggleAria(!ariaWindow.classList.contains("active"));
-
-  });
-
-
-  ariaClose.addEventListener("click", function () {
-
-    toggleAria(false);
-
-  });
-
-
-  function addAriaMessage(message, type) {
-
-    const element = document.createElement("div");
-
-    element.className = "aria-message" +
-      (type === "user" ? " user" : "");
-
-    element.textContent = message;
-
-    ariaMessages.appendChild(element);
-
-    ariaMessages.scrollTop = ariaMessages.scrollHeight;
-
-  }
-
-
-  function ariaReply(message) {
-
-    const text = message.toLowerCase();
-
-    const italian =
-      /ciao|salve|prezzo|prezzi|quanto|ordine|ordini|pagamento|pagare|filtro|effetto|viso|stile|aiuto|assistenza|contatto|email|fondatrice|fondatore|chi siete|come funziona|grazie/.test(text);
-
-
-    if (/ciao|salve|hello|hi\b|hey/.test(text)) {
-
-      return italian
-        ? "Ciao! Benvenuta da LAASIAA BEAUTY. Sono ARIA e posso aiutarti a scoprire i nostri stili, i pacchetti e il processo di creazione. 💗"
-        : "Hello! Welcome to LAASIAA BEAUTY. I'm ARIA, and I'm here to help you explore our beauty styles and custom effects.";
-
-    }
-
-
-    if (/prezzo|prezzi|price|cost|quanto/.test(text)) {
-
-      return italian
-        ? "I nostri pacchetti sono:\n\n• Basic Custom Effect: €35\n• Multi-Style Custom Effect: €55\n• Premium Custom Effect: da €100.\n\nIl prezzo Premium dipende dalla complessità del progetto."
-        : "Our packages are:\n\n• Basic Custom Effect: €35\n• Multi-Style Custom Effect: €55\n• Premium Custom Effect: from €100.\n\nPremium pricing depends on project complexity.";
-
-    }
-
-
-    if (/doll face|bratz|cute face|babe face|natural face|stili|styles|face style/.test(text)) {
-
-      return italian
-        ? "Offriamo cinque direzioni creative: Doll Face, Bratz Face, Cute Face, Babe Face e Natural Face. Puoi esplorarle nella sezione Face Styles e scegliere quella più vicina alla tua idea."
-        : "We offer five creative directions: Doll Face, Bratz Face, Cute Face, Babe Face and Natural Face. Explore the Face Styles section to discover them.";
-
-    }
-
-
-    if (/ordine|ordini|order|payment|pagamento|pagare|paid|pagato/.test(text)) {
-
-      return italian
-        ? "Per richieste personali relative a ordini e pagamenti, scrivici a laasiaabeautyshop@gmail.com. Non posso consultare direttamente lo stato dei pagamenti o degli ordini."
-        : "For personal order or payment enquiries, please email laasiaabeautyshop@gmail.com. I cannot directly access order or payment records.";
-
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML =
+                        'Send Project Enquiry <span>↗</span>';
+                }
+            }
+        });
     }
 
 
-    if (/come funziona|process|how does|how it works/.test(text)) {
+    /* ARIA BACKEND CONFIGURATION
+       Keep empty until a secure backend is ready.
+       The frontend must not contain AI provider API keys.
+       When all providers are unavailable, ARIA must remain hidden.
+    */
+    const ARIA_API_ENDPOINT = "";
 
-      return italian
-        ? "Il processo è semplice: 1. Ci racconti la tua idea tramite il modulo. 2. Esaminiamo la richiesta e confermiamo prezzo e pagamento. 3. Realizziamo e pubblichiamo l'effetto secondo quanto concordato."
-        : "The process is simple: 1. Submit your project idea. 2. We review your request and confirm the price and payment arrangements. 3. We create and publish your effect according to the agreed scope.";
+    if (!ARIA_API_ENDPOINT) {
+        const ariaWidget = document.getElementById("aria-widget");
 
+        if (ariaWidget) {
+            ariaWidget.hidden = true;
+        }
     }
 
-
-    if (/esclusiv|exclusive|pubblic|public|privat/.test(text)) {
-
-      return italian
-        ? "Gli effetti personalizzati vengono pubblicati pubblicamente su TikTok. Non sono effetti privati o esclusivi del cliente."
-        : "Custom effects are published publicly on TikTok. They are not private or exclusive to the customer.";
-
-    }
-
-
-    if (/contatto|contact|email|support|assistenza|aiuto|help/.test(text)) {
-
-      return "You can contact LAASIAA BEAUTY at laasiaabeautyshop@gmail.com.";
-
-    }
-
-
-    if (/fondatrice|founder|chi sei|who are you|chi siete|about/.test(text)) {
-
-      return italian
-        ? "LAASIAA BEAUTY è uno studio di digital beauty fondato da Asia, dedicato alla creazione di effetti beauty personalizzati per TikTok."
-        : "LAASIAA BEAUTY is a digital beauty studio founded by Asia, dedicated to creating personalized TikTok beauty effects.";
-
-    }
-
-
-    return italian
-      ? "Grazie per la tua domanda! Posso aiutarti con prezzi, Face Styles, richieste personalizzate e informazioni generali. Per assistenza personale, scrivi a laasiaabeautyshop@gmail.com."
-      : "Thank you for your question! I can help with pricing, Face Styles, custom effect enquiries and general information. For personal assistance, email laasiaabeautyshop@gmail.com.";
-
-  }
-
-
-  ariaForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    const message = ariaInput.value.trim();
-
-    if (!message) return;
-
-    addAriaMessage(message, "user");
-
-    ariaInput.value = "";
-
-    setTimeout(function () {
-
-      addAriaMessage(ariaReply(message), "assistant");
-
-    }, 350);
-
-  });
-
-
-});
+})();
 </script>
 
 </main>
