@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description" content="LAASIAA BEAUTY — Luxury digital beauty studio. Discover signature beauty concepts and request your own custom TikTok effect.">
+
 <meta name="theme-color" content="#11110f">
 
 <title>LAASIAA BEAUTY — Digital Beauty Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
   --ink:#171714;
   --muted:#77766f;
@@ -24,6 +27,7 @@
   --gold-light:#c6b18e;
   --dark:#11110f;
   --soft:#eae6dc;
+
   --serif:"Playfair Display",Georgia,serif;
   --sans:"DM Sans",Arial,sans-serif;
 }
@@ -81,10 +85,6 @@ section {
   letter-spacing:.28em;
   font-size:10px;
   font-weight:600;
-}
-
-h1,h2,h3,p {
-  margin-top:0;
 }
 
 .section-head {
@@ -233,9 +233,11 @@ header {
   border-radius:50%;
   right:-90px;
   top:40px;
+
   box-shadow:
     0 0 0 55px rgba(181,155,112,.035),
     0 0 0 110px rgba(181,155,112,.025);
+
   pointer-events:none;
 }
 
@@ -406,6 +408,8 @@ header {
   margin:0;
 }
 
+/* NOTICE */
+
 .notice {
   margin-top:22px;
   border-left:2px solid var(--gold);
@@ -565,13 +569,6 @@ header {
   gap:25px;
 }
 
-.contact-inner h2 {
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:36px;
-  margin:10px 0 0;
-}
-
 /* FOOTER */
 
 footer {
@@ -614,6 +611,7 @@ footer p {
 /* RESPONSIVE */
 
 @media(max-width:900px) {
+
   .nav-links {
     gap:13px;
     font-size:8px;
@@ -626,9 +624,11 @@ footer p {
   .intro-grid {
     gap:35px;
   }
+
 }
 
 @media(max-width:700px) {
+
   section {
     padding:70px 20px;
   }
@@ -690,9 +690,11 @@ footer p {
     flex-direction:column;
     align-items:flex-start;
   }
+
 }
 
 @media(max-width:420px) {
+
   .style-grid,
   .portfolio-grid {
     grid-template-columns:1fr;
@@ -714,1627 +716,921 @@ footer p {
   .hero h1 {
     font-size:53px;
   }
+
 }
+
 </style>
 </head><body>
 
 <div class="announcement">
-  DIGITAL BEAUTY STUDIO · CUSTOM TIKTOK EFFECTS
+    BESPOKE DIGITAL BEAUTY · CREATED WITH YOU IN MIND
 </div>
 
-<header>
-  <nav class="nav">
+<header class="site-header">
+    <a href="#home" class="logo">LAASIAA <span>BEAUTY</span></a>
 
-    <a href="#home" class="logo">
-      LAASIAA BEAUTY
-      <span>DIGITAL BEAUTY STUDIO</span>
-    </a>
+    <nav class="main-nav">
+        <a href="#about">ABOUT</a>
+        <a href="#styles">FACE STYLES</a>
+        <a href="#services">SERVICES</a>
+        <a href="#portfolio">PORTFOLIO</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
 
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#styles">Face Styles</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <a href="#request" class="nav-cta">Start a project</a>
-
-  </nav>
+    <a href="#order" class="header-button">CREATE YOUR EFFECT</a>
 </header>
 
+<main>
 
 <!-- HERO -->
-
 <section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">DIGITAL BEAUTY STUDIO</p>
 
-  <div class="hero-inner">
+        <h1>Your beauty.<br>
+            <em>Your signature.</em>
+        </h1>
 
-    <div class="eyebrow">THE ART OF DIGITAL BEAUTY</div>
+        <p class="hero-description">
+            A personalised approach to digital beauty.
+            Discover your aesthetic and create a TikTok effect
+            that reflects your individual style.
+        </p>
 
-    <h1>
-      Your beauty.<br>
-      <em>Your signature.</em>
-    </h1>
-
-    <p class="hero-copy">
-      Discover a new expression of beauty through
-      custom-designed TikTok effects, created to reflect
-      your individual style and aesthetic.
-    </p>
-
-    <div class="hero-actions">
-
-      <a href="#request" class="button light">
-        Create your effect
-      </a>
-
-      <a href="#styles" class="button light">
-        Explore face styles
-      </a>
-
+        <div class="hero-actions">
+            <a href="#order" class="button button-gold">CREATE YOUR EFFECT</a>
+            <a href="#styles" class="text-link">EXPLORE FACE STYLES ↗</a>
+        </div>
     </div>
 
-    <div class="hero-note">
-      BEAUTY · CREATIVITY · DIGITAL EXPRESSION
+    <div class="hero-decoration" aria-hidden="true">
+        <div class="hero-circle hero-circle-one"></div>
+        <div class="hero-circle hero-circle-two"></div>
+        <span class="hero-side-text">BEAUTY · IDENTITY · CREATIVITY</span>
     </div>
 
-  </div>
-
+    <div class="hero-bottom">
+        <span>01 — PERSONAL BEAUTY</span>
+        <span>SCROLL TO DISCOVER ↓</span>
+    </div>
 </section>
 
 
 <!-- ABOUT -->
+<section class="about section-padding" id="about">
+    <div class="section-label">01 / THE STUDIO</div>
 
-<section id="about">
+    <div class="about-grid">
+        <div class="about-heading">
+            <p class="eyebrow">A DIFFERENT KIND OF BEAUTY</p>
+            <h2>Beauty is not<br>one-size-fits-all.</h2>
+        </div>
 
-  <div class="wrap intro-grid">
+        <div class="about-copy">
+            <p class="about-lead">
+                Your features. Your preferences. Your vision.
+            </p>
 
-    <div class="editorial-panel">
+            <p>
+                LAASIAA BEAUTY is a digital beauty studio specialising
+                in personalised TikTok beauty effects. Every project
+                begins with your ideas and the details that make
+                your aesthetic unique.
+            </p>
 
-      <small>OUR PHILOSOPHY</small>
+            <p>
+                From subtle enhancements to more defined transformations,
+                each effect is designed around the look you want to express.
+            </p>
 
-      <p>
-        Beauty is not about becoming someone else.
-        It's about expressing your own signature.
-      </p>
-
-      <small>LAASIAA BEAUTY</small>
-
+            <a href="#order" class="text-link">LET'S CREATE SOMETHING UNIQUE ↗</a>
+        </div>
     </div>
-
-    <div class="intro-copy">
-
-      <div class="eyebrow">A DIGITAL BEAUTY STUDIO</div>
-
-      <h3>
-        Where beauty meets creativity.
-      </h3>
-
-      <p>
-        LAASIAA BEAUTY is a digital beauty studio
-        dedicated to creating distinctive beauty
-        experiences through custom TikTok effects.
-      </p>
-
-      <p>
-        Every project begins with an idea: a look,
-        a mood, a detail or an aesthetic you want
-        to bring to life.
-      </p>
-
-      <p>
-        From subtle enhancements to more expressive
-        transformations, each effect is designed
-        around your creative vision.
-      </p>
-
-      <a href="#request" class="button dark">
-        Discover our services
-      </a>
-
-    </div>
-
-  </div>
-
 </section>
 
 
 <!-- FACE STYLES -->
+<section class="face-styles section-padding" id="styles">
+    <div class="section-label section-label-light">02 / FIND YOUR AESTHETIC</div>
 
-<section class="dark-section" id="styles">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">THE FACE STYLE COLLECTION</p>
+            <h2>Choose your<br><em>signature look.</em></h2>
+        </div>
 
-  <div class="wrap">
+        <p class="section-intro">
+            Five different beauty directions to inspire your custom effect.
+            Choose the style that best represents your vision.
+        </p>
+    </div>
 
-    <div class="section-head">
+    <div class="face-grid">
 
-      <div class="eyebrow">FIND YOUR SIGNATURE LOOK</div>
+        <!-- DOLL FACE -->
+        <article class="face-card">
+            <div class="face-image">
+                <img
+                    src="assets/images/Doll%20Freackles.%20WEBP"
+                    alt="Doll Freckles beauty effect"
+                    loading="lazy"
+                >
+                <span class="face-number">01</span>
+            </div>
 
-      <h2>Explore the face styles.</h2>
+            <div class="face-card-info">
+                <div>
+                    <h3>Doll Face</h3>
+                    <p>A delicate, doll-inspired aesthetic with refined features.</p>
+                </div>
+                <span class="face-arrow">↗</span>
+            </div>
+        </article>
 
-      <p>
-        Choose the beauty direction that inspires you.
-        Each style represents a different creative
-        approach to your custom TikTok effect.
-      </p>
+        <!-- BRATZ FACE -->
+        <article class="face-card">
+            <div class="face-image">
+                <img
+                    src="assets/images/Bratzface%20(2).%20WEBP"
+                    alt="Bratz Face style"
+                    loading="lazy"
+                >
+                <span class="face-number">02</span>
+            </div>
+
+            <div class="face-card-info">
+                <div>
+                    <h3>Bratz Face</h3>
+                    <p>Bold, expressive and defined beauty with attitude.</p>
+                </div>
+                <span class="face-arrow">↗</span>
+            </div>
+        </article>
+
+        <!-- CUTE FACE -->
+        <article class="face-card">
+            <div class="face-image">
+                <img
+                    src="assets/images/Facefacee%20carina.%20WEBP"
+                    alt="Cute Face style"
+                    loading="lazy"
+                >
+                <span class="face-number">03</span>
+            </div>
+
+            <div class="face-card-info">
+                <div>
+                    <h3>Cute Face</h3>
+                    <p>Soft, sweet and harmonious features with subtle enhancements.</p>
+                </div>
+                <span class="face-arrow">↗</span>
+            </div>
+        </article>
+
+        <!-- BABE FACE -->
+        <article class="face-card">
+            <div class="face-image">
+                <img
+                    src="assets/images/Babeface.%20WEBP"
+                    alt="Babe Face style"
+                    loading="lazy"
+                >
+                <span class="face-number">04</span>
+            </div>
+
+            <div class="face-card-info">
+                <div>
+                    <h3>Babe Face</h3>
+                    <p>Feminine, sensual beauty with fuller-looking lips.</p>
+                </div>
+                <span class="face-arrow">↗</span>
+            </div>
+        </article>
+
+        <!-- NATURAL FACE -->
+        <article class="face-card">
+            <div class="face-image">
+                <img
+                    src="assets/images/Naturalface.%20WEBP"
+                    alt="Natural Face style"
+                    loading="lazy"
+                >
+                <span class="face-number">05</span>
+            </div>
+
+            <div class="face-card-info">
+                <div>
+                    <h3>Natural Face</h3>
+                    <p>Effortless beauty with delicate, natural-looking details.</p>
+                </div>
+                <span class="face-arrow">↗</span>
+            </div>
+        </article>
 
     </div>
 
-
-    <div class="style-grid">
-
-
-      <!-- DOLL FACE -->
-
-      <article class="style-card">
-
-        <img
-          src="assets/images/GVGS9389%5B1%5D.WEBP"
-          alt="Doll Face beauty style"
-          loading="lazy"
-        >
-
-        <div class="style-card-content">
-
-          <span class="style-number">01 / SIGNATURE STYLE</span>
-
-          <h3>Doll Face</h3>
-
-          <p>
-            A soft, sculpted and doll-inspired
-            aesthetic with delicate, feminine features.
-          </p>
-
-        </div>
-
-      </article>
-
-
-      <!-- BRATZ FACE -->
-
-      <article class="style-card">
-
-        <img
-          src="assets/images/Bratzface%20(2).WEBP"
-          alt="Bratz Face beauty style"
-          loading="lazy"
-        >
-
-        <div class="style-card-content">
-
-          <span class="style-number">02 / BOLD STYLE</span>
-
-          <h3>Bratz Face</h3>
-
-          <p>
-            Bold, expressive and glamorous features
-            inspired by the iconic Bratz aesthetic.
-          </p>
-
-        </div>
-
-      </article>
-
-
-      <!-- CUTE FACE -->
-
-      <article class="style-card">
-
-        <img
-          src="assets/images/Facefacee%20carina.WEBP"
-          alt="Cute Face beauty style"
-          loading="lazy"
-        >
-
-        <div class="style-card-content">
-
-          <span class="style-number">03 / SOFT STYLE</span>
-
-          <h3>Cute Face</h3>
-
-          <p>
-            A fresh, sweet and harmonious look
-            with subtle beauty enhancements.
-          </p>
-
-        </div>
-
-      </article>
-
-
-      <!-- BABE FACE -->
-
-      <article class="style-card">
-
-        <img
-          src="assets/images/Babeface.WEBP"
-          alt="Babe Face beauty style"
-          loading="lazy"
-        >
-
-        <div class="style-card-content">
-
-          <span class="style-number">04 / GLAM STYLE</span>
-
-          <h3>Babe Face</h3>
-
-          <p>
-            A feminine and sensual aesthetic
-            with fuller-looking lips and glamorous details.
-          </p>
-
-        </div>
-
-      </article>
-
-
-      <!-- NATURAL FACE -->
-
-      <article class="style-card">
-
-        <img
-          src="assets/images/Naturalface.WEBP"
-          alt="Natural Face beauty style"
-          loading="lazy"
-        >
-
-        <div class="style-card-content">
-
-          <span class="style-number">05 / NATURAL STYLE</span>
-
-          <h3>Natural Face</h3>
-
-          <p>
-            Your natural features, subtly refined
-            for an effortlessly beautiful result.
-          </p>
-
-        </div>
-
-      </article>
-
-
+    <div class="styles-note">
+        <span>PLEASE NOTE</span>
+        <p>
+            These styles are creative directions for your custom effect.
+            Your final result can be personalised according to your preferences.
+        </p>
     </div>
-
-
-    <div class="notice">
-      These are creative style directions for custom
-      effect projects. They are not individually
-      available ready-made filters.
-    </div>
-
-  </div>
-
 </section><!-- SERVICES & PRICING -->
+<section class="services section-padding" id="services">
 
-<section id="services">
+    <div class="section-label">03 / THE EXPERIENCE</div>
 
-  <div class="wrap">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">PERSONALISED DIGITAL BEAUTY</p>
+            <h2>Created around<br><em>your vision.</em></h2>
+        </div>
 
-    <div class="section-head">
-
-      <div class="eyebrow">CUSTOM BEAUTY EXPERIENCES</div>
-
-      <h2>Designed around your vision.</h2>
-
-      <p>
-        Choose the level of customization that best
-        represents your creative idea.
-      </p>
-
+        <p class="section-intro">
+            Choose the level of customisation that suits your idea.
+            Every project is developed around your requested aesthetic.
+        </p>
     </div>
-
 
     <div class="pricing-grid">
 
+        <article class="pricing-card">
+            <p class="pricing-number">01</p>
+            <p class="pricing-label">THE ESSENTIAL</p>
+            <h3>Basic Custom Effect</h3>
 
-      <!-- BASIC -->
+            <div class="price">€35</div>
 
-      <article class="price-card">
+            <p class="pricing-description">
+                A personalised beauty effect built around one main Face Style.
+            </p>
 
-        <span class="eyebrow">01 / ESSENTIAL</span>
+            <ul>
+                <li>One main Face Style</li>
+                <li>Preferred eye colour</li>
+                <li>Standard custom adjustments</li>
+                <li>Published on TikTok</li>
+            </ul>
 
-        <h3>Basic Custom Effect</h3>
-
-        <div class="price">€35</div>
-
-        <p>
-          A personalized beauty effect built around
-          one main Face Style.
-        </p>
-
-        <ul>
-          <li>One main Face Style</li>
-          <li>Preferred eye colour</li>
-          <li>Standard custom adjustments</li>
-          <li>Effect publication on TikTok</li>
-        </ul>
-
-        <a href="#request" class="button dark">
-          Choose Basic
-        </a>
-
-      </article>
+            <a href="#order" class="button button-outline">CHOOSE BASIC</a>
+        </article>
 
 
-      <!-- MULTI STYLE -->
+        <article class="pricing-card pricing-featured">
+            <div class="popular-label">MOST VERSATILE</div>
+            <p class="pricing-number">02</p>
+            <p class="pricing-label">THE SIGNATURE</p>
+            <h3>Multi-Style Custom Effect</h3>
 
-      <article class="price-card featured">
+            <div class="price">€55</div>
 
-        <span class="eyebrow">02 / SIGNATURE</span>
+            <p class="pricing-description">
+                A more personalised creation combining different beauty directions.
+            </p>
 
-        <h3>Multi-Style Custom Effect</h3>
+            <ul>
+                <li>Combination of Face Styles</li>
+                <li>Preferred eye colour</li>
+                <li>Personalised beauty details</li>
+                <li>Published on TikTok</li>
+            </ul>
 
-        <div class="price">€55</div>
-
-        <p>
-          A more personalized creation combining
-          multiple beauty directions.
-        </p>
-
-        <ul>
-          <li>Multiple Face Styles</li>
-          <li>Preferred eye colour</li>
-          <li>Personalized style combination</li>
-          <li>Custom beauty adjustments</li>
-          <li>Effect publication on TikTok</li>
-        </ul>
-
-        <a href="#request" class="button dark">
-          Choose Multi-Style
-        </a>
-
-      </article>
+            <a href="#order" class="button button-gold">CHOOSE SIGNATURE</a>
+        </article>
 
 
-      <!-- PREMIUM -->
+        <article class="pricing-card">
+            <p class="pricing-number">03</p>
+            <p class="pricing-label">THE EXCLUSIVE CREATION</p>
+            <h3>Premium Custom Effect</h3>
 
-      <article class="price-card">
+            <div class="price">€100<span>+</span></div>
 
-        <span class="eyebrow">03 / EXCLUSIVE DESIGN</span>
+            <p class="pricing-description">
+                For elaborate concepts and more complex creative requests.
+            </p>
 
-        <h3>Premium Custom Effect</h3>
+            <ul>
+                <li>Advanced customisation</li>
+                <li>More elaborate beauty concepts</li>
+                <li>Complex combinations</li>
+                <li>Price based on project complexity</li>
+            </ul>
 
-        <div class="price">€100<small> +</small></div>
-
-        <p>
-          For elaborate creative concepts and
-          more complex customization requests.
-        </p>
-
-        <ul>
-          <li>Advanced creative direction</li>
-          <li>Complex customization requests</li>
-          <li>Personalized design approach</li>
-          <li>Project scope agreed in advance</li>
-          <li>Effect publication on TikTok</li>
-        </ul>
-
-        <a href="#request" class="button dark">
-          Choose Premium
-        </a>
-
-      </article>
-
+            <a href="#order" class="button button-outline">REQUEST A QUOTE</a>
+        </article>
 
     </div>
 
-    <p style="font-size:10px;color:#77766f;margin-top:22px;">
-      Premium projects start at €100. Any additional
-      costs will be communicated and agreed upon
-      before the project begins.
+    <p class="pricing-note">
+        All custom effects are published on TikTok and may be used by other TikTok users.
+        They are not exclusive or private effects.
     </p>
-
-  </div>
-
 </section>
 
 
-<!-- HOW IT WORKS -->
+<!-- PROCESS -->
+<section class="process section-padding">
 
-<section class="dark-section" id="process">
+    <div class="section-label">04 / HOW IT WORKS</div>
 
-  <div class="wrap">
-
-    <div class="section-head">
-
-      <div class="eyebrow">FROM IDEA TO CREATION</div>
-
-      <h2>How it works.</h2>
-
-      <p>
-        A simple process designed to turn your
-        beauty inspiration into a custom TikTok effect.
-      </p>
-
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">FROM IDEA TO EFFECT</p>
+            <h2>Your vision,<br><em>made digital.</em></h2>
+        </div>
     </div>
-
 
     <div class="process-grid">
 
+        <article class="process-step">
+            <span class="step-number">01</span>
+            <h3>Share your idea</h3>
+            <p>
+                Tell us about your preferred Face Style, colours
+                and the details you would like to include.
+            </p>
+        </article>
 
-      <article class="process-item">
+        <article class="process-step">
+            <span class="step-number">02</span>
+            <h3>Custom creation</h3>
+            <p>
+                Your concept is used as the creative direction
+                for your personalised TikTok effect.
+            </p>
+        </article>
 
-        <span class="process-number">STEP 01</span>
-
-        <h3>Share your vision.</h3>
-
-        <p>
-          Select your preferred package and describe
-          the look, details and beauty aesthetic
-          you would like to create.
-        </p>
-
-      </article>
-
-
-      <article class="process-item">
-
-        <span class="process-number">STEP 02</span>
-
-        <h3>Personalized creation.</h3>
-
-        <p>
-          Your project is reviewed and developed
-          according to the agreed creative direction
-          and technical possibilities.
-        </p>
-
-      </article>
-
-
-      <article class="process-item">
-
-        <span class="process-number">STEP 03</span>
-
-        <h3>Published on TikTok.</h3>
-
-        <p>
-          Once completed, your custom effect is
-          published on TikTok and made available
-          to the platform's users.
-        </p>
-
-      </article>
-
+        <article class="process-step">
+            <span class="step-number">03</span>
+            <h3>Publication</h3>
+            <p>
+                Once the project is completed, the effect is
+                published on TikTok and made available to users.
+            </p>
+        </article>
 
     </div>
-
-  </div>
-
 </section>
 
 
 <!-- PORTFOLIO -->
+<section class="portfolio section-padding" id="portfolio">
 
-<section class="dark-section" id="portfolio">
+    <div class="section-label section-label-light">05 / SELECTED WORK</div>
 
-  <div class="wrap">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">A CREATION THAT REACHED MILLIONS</p>
+            <h2>Beauty made<br><em>to be seen.</em></h2>
+        </div>
 
-    <div class="section-head">
-
-      <div class="eyebrow">SELECTED WORK & CREATIONS</div>
-
-      <h2>Beauty, in every detail.</h2>
-
-      <p>
-        A selection of creative beauty concepts
-        and digital effects developed by LAASIAA BEAUTY.
-      </p>
-
+        <p class="section-intro">
+            A look at one of the creations that helped define
+            the creative identity of LAASIAA BEAUTY.
+        </p>
     </div>
 
+    <div class="portfolio-feature">
 
-    <div class="portfolio-grid">
-
-
-      <!-- VIRAL DOLL FREACKLES -->
-
-      <article class="portfolio-item">
-
-        <img
-          src="assets/images/Doll%20Freackles.WEBP"
-          alt="Doll Freackles viral TikTok effect"
-          loading="lazy"
-        >
-
-        <div class="portfolio-caption">
-
-          <h3>Doll Freackles</h3>
-
-          <p>34M+ VIDEO PUBLICATIONS</p>
-
+        <div class="portfolio-image">
+            <img
+                src="assets/images/Doll%20Freackles.%20WEBP"
+                alt="Doll Freackles TikTok beauty effect"
+                loading="lazy"
+            >
         </div>
 
-      </article>
+        <div class="portfolio-content">
+            <p class="eyebrow">FEATURED CREATION</p>
 
+            <h3>Doll Freackles</h3>
 
-      <!-- CREATIVE CONCEPT -->
+            <p>
+                One of the studio's most recognised beauty creations,
+                appreciated by a global TikTok audience.
+            </p>
 
-      <article class="portfolio-item"
-        style="background:linear-gradient(145deg,#c9bba5,#746957);">
+            <div class="portfolio-stat">
+                <strong>34M+</strong>
+                <span>VIDEO PUBLICATIONS</span>
+            </div>
 
-        <div class="portfolio-caption">
-
-          <h3>Details make the look.</h3>
-
-          <p>THE ART OF DIGITAL BEAUTY</p>
-
+            <p class="portfolio-caption">
+                A creative milestone in the LAASIAA BEAUTY journey.
+            </p>
         </div>
-
-      </article>
-
-
-      <!-- SIGNATURE AESTHETIC -->
-
-      <article class="portfolio-item"
-        style="background:linear-gradient(145deg,#39352e,#171714);">
-
-        <div class="portfolio-caption">
-
-          <h3>Your signature aesthetic.</h3>
-
-          <p>CREATED WITH A VISION</p>
-
-        </div>
-
-      </article>
-
 
     </div>
-
-  </div>
-
 </section>
 
 
 <!-- FOUNDER -->
+<section class="founder section-padding">
 
-<section id="founder">
+    <div class="section-label">06 / THE FOUNDER</div>
 
-  <div class="wrap intro-grid">
+    <div class="founder-grid">
 
-    <div>
+        <div class="founder-image">
+            <img
+                src="assets/images/IMG_7831%5B1%5D.JPG"
+                alt="Asia, Founder and Creative Director of LAASIAA BEAUTY"
+                loading="lazy"
+            >
+        </div>
 
-      <img
-        src="assets/images/IMG_7831%5B1%5D.JPG"
-        alt="Asia, Founder and Creative Director of LAASIAA BEAUTY"
-        loading="lazy"
-        style="
-          width:100%;
-          max-height:570px;
-          object-fit:cover;
-          object-position:center 25%;
-        "
-      >
+        <div class="founder-content">
+            <p class="eyebrow">THE CREATIVE MIND BEHIND THE STUDIO</p>
+
+            <h2>Meet <em>Asia.</em></h2>
+
+            <p class="founder-role">FOUNDER & CREATIVE DIRECTOR</p>
+
+            <p>
+                LAASIAA BEAUTY was born from a passion for digital beauty,
+                creativity and the endless possibilities of visual expression.
+            </p>
+
+            <p>
+                Through personalised TikTok effects, Asia transforms
+                individual ideas into distinctive digital beauty experiences.
+            </p>
+
+            <p class="founder-signature">Asia</p>
+        </div>
 
     </div>
+</section><!-- CUSTOM ORDER -->
+<section class="order-section section-padding" id="order">
 
+    <div class="section-label">07 / START YOUR PROJECT</div>
 
-    <div class="intro-copy">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR IDEA STARTS HERE</p>
+            <h2>Let's create<br><em>your beauty.</em></h2>
+        </div>
 
-      <div class="eyebrow">THE FOUNDER</div>
-
-      <h3>
-        Creativity begins with a vision.
-      </h3>
-
-      <p>
-        Asia is the Founder and Creative Director
-        of LAASIAA BEAUTY, bringing her passion for
-        digital beauty, visual aesthetics and
-        creative experimentation into every project.
-      </p>
-
-      <p>
-        Through her work as a TikTok Effect House
-        creator, she develops distinctive beauty
-        experiences designed to inspire individuality
-        and self-expression.
-      </p>
-
-      <p style="
-        font-family:var(--serif);
-        font-size:23px;
-        color:var(--gold);
-        margin-top:25px;
-      ">
-        Asia
-      </p>
-
-      <span class="eyebrow">
-        FOUNDER & CREATIVE DIRECTOR
-      </span>
-
+        <p class="section-intro">
+            Tell us what you have in mind. Complete the form
+            with your preferences and project details.
+        </p>
     </div>
 
-  </div>
+    <form id="orderForm" action="https://formspree.io/f/meakrgkv" method="POST">
 
-</section><!-- FORM STYLES -->
+        <input type="hidden" name="_subject" value="New LAASIAA BEAUTY Custom Effect Request">
 
-<style>
-.form-section {
-  background:#ebe8e0;
-}
+        <div class="form-grid">
 
-.form-layout {
-  display:grid;
-  grid-template-columns:.75fr 1.25fr;
-  gap:55px;
-  align-items:start;
-}
+            <div class="form-group">
+                <label for="customerName">YOUR NAME *</label>
+                <input type="text" id="customerName" name="Name" required placeholder="Your full name">
+            </div>
 
-.form-aside {
-  position:sticky;
-  top:110px;
-}
+            <div class="form-group">
+                <label for="customerEmail">EMAIL ADDRESS *</label>
+                <input type="email" id="customerEmail" name="Email" required placeholder="Your email address">
+            </div>
 
-.form-aside h2 {
-  font-family:var(--serif);
-  font-size:44px;
-  font-weight:400;
-  line-height:1.15;
-  margin:15px 0;
-}
+            <div class="form-group">
+                <label for="package">CHOOSE YOUR PACKAGE *</label>
+                <select id="package" name="Selected Package" required>
+                    <option value="">Select a package</option>
+                    <option value="Basic Custom Effect - €35">Basic Custom Effect — €35</option>
+                    <option value="Multi-Style Custom Effect - €55">Multi-Style Custom Effect — €55</option>
+                    <option value="Premium Custom Effect - from €100">Premium Custom Effect — from €100</option>
+                </select>
+            </div>
 
-.form-aside p {
-  color:var(--muted);
-  font-size:13px;
-  margin:15px 0;
-}
+            <div class="form-group">
+                <label for="faceStyle">MAIN FACE STYLE *</label>
+                <select id="faceStyle" name="Main Face Style" required>
+                    <option value="">Choose your style</option>
+                    <option value="Doll Face">Doll Face</option>
+                    <option value="Bratz Face">Bratz Face</option>
+                    <option value="Cute Face">Cute Face</option>
+                    <option value="Babe Face">Babe Face</option>
+                    <option value="Natural Face">Natural Face</option>
+                    <option value="Custom combination">Custom combination</option>
+                </select>
+            </div>
 
-.order-form {
-  background:var(--white);
-  padding:35px;
-  border:1px solid var(--line);
-}
+            <div class="form-group">
+                <label for="eyeColour">PREFERRED EYE COLOUR</label>
+                <select id="eyeColour" name="Preferred Eye Colour">
+                    <option value="">No preference</option>
+                    <option>Blue</option>
+                    <option>Light Blue</option>
+                    <option>Green</option>
+                    <option>Hazel</option>
+                    <option>Grey</option>
+                    <option>Brown</option>
+                    <option>Dark Brown</option>
+                    <option>Other</option>
+                </select>
+            </div>
 
-.form-group {
-  margin-bottom:22px;
-}
+            <div class="form-group">
+                <label for="lashes">LASH STYLE</label>
+                <select id="lashes" name="Lash Preference">
+                    <option value="">No preference</option>
+                    <option>Natural lashes</option>
+                    <option>Wispy lashes</option>
+                    <option>Cat-eye lashes</option>
+                    <option>Long dramatic lashes</option>
+                    <option>Doll lashes</option>
+                </select>
+            </div>
 
-.form-group label,
-.form-label {
-  display:block;
-  font-size:10px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  margin-bottom:9px;
-  font-weight:600;
-}
+            <div class="form-group">
+                <label for="freckles">FRECKLES</label>
+                <select id="freckles" name="Freckles Preference">
+                    <option value="">No preference</option>
+                    <option>No freckles</option>
+                    <option>Natural freckles</option>
+                    <option>Soft freckles</option>
+                    <option>Visible freckles</option>
+                </select>
+            </div>
 
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width:100%;
-  border:1px solid var(--line);
-  background:#fff;
-  padding:13px;
-  font-size:12px;
-  outline:none;
-  color:var(--ink);
-  border-radius:0;
-}
+            <div class="form-group">
+                <label for="intensity">EFFECT INTENSITY</label>
+                <select id="intensity" name="Effect Intensity">
+                    <option value="">No preference</option>
+                    <option>Very subtle</option>
+                    <option>Natural</option>
+                    <option>Moderate</option>
+                    <option>Defined</option>
+                    <option>Dramatic</option>
+                </select>
+            </div>
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color:var(--gold);
-}
+            <div class="form-group form-full">
+                <label for="additionalStyles">ADDITIONAL FACE STYLES</label>
+                <input type="text" id="additionalStyles" name="Additional Face Styles" placeholder="Tell us which other styles you would like to combine">
+            </div>
 
-.form-group textarea {
-  min-height:125px;
-  resize:vertical;
-}
+            <div class="form-group form-full">
+                <label for="aesthetic">DESCRIBE YOUR DESIRED AESTHETIC *</label>
+                <textarea id="aesthetic" name="Desired Aesthetic" rows="5" required placeholder="Describe the look you want to achieve..."></textarea>
+            </div>
 
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-}
+            <div class="form-group form-full">
+                <label for="references">REFERENCE LINKS</label>
+                <input type="url" id="references" name="Reference Links" placeholder="Paste an image or inspiration link (optional)">
+            </div>
 
-.form-check {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  margin:15px 0;
-  font-size:11px;
-  color:#66635c;
-}
+            <div class="form-group form-full">
+                <label for="notes">ADDITIONAL NOTES</label>
+                <textarea id="notes" name="Additional Notes" rows="3" placeholder="Anything else we should know?"></textarea>
+            </div>
 
-.form-check input {
-  margin-top:3px;
-  accent-color:var(--gold);
-}
-
-.form-note {
-  font-size:10px;
-  color:var(--muted);
-  margin:15px 0;
-  line-height:1.7;
-}
-
-.form-submit {
-  width:100%;
-  border:0;
-  background:var(--dark);
-  color:white;
-  padding:17px;
-  font-size:10px;
-  letter-spacing:.17em;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.form-submit:hover {
-  background:var(--gold);
-}
-
-.form-status {
-  margin-top:15px;
-  font-size:12px;
-}
-
-@media(max-width:700px) {
-  .form-layout {
-    grid-template-columns:1fr;
-    gap:30px;
-  }
-
-  .form-aside {
-    position:static;
-  }
-
-  .order-form {
-    padding:23px;
-  }
-
-  .form-grid {
-    grid-template-columns:1fr;
-    gap:0;
-  }
-}
-
-
-/* ARIA ASSISTANT */
-
-.aria-launcher {
-  position:fixed;
-  bottom:24px;
-  right:24px;
-  z-index:200;
-  background:var(--dark);
-  color:white;
-  border:1px solid var(--gold);
-  padding:15px 21px;
-  font-size:10px;
-  letter-spacing:.12em;
-  cursor:pointer;
-  box-shadow:0 5px 25px rgba(0,0,0,.2);
-}
-
-.aria-window {
-  display:none;
-  position:fixed;
-  bottom:85px;
-  right:24px;
-  width:min(360px,calc(100vw - 32px));
-  height:470px;
-  max-height:70vh;
-  background:var(--white);
-  z-index:200;
-  box-shadow:0 8px 40px rgba(0,0,0,.2);
-  border:1px solid var(--line);
-  flex-direction:column;
-}
-
-.aria-window.open {
-  display:flex;
-}
-
-.aria-header {
-  background:var(--dark);
-  color:white;
-  padding:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.aria-header strong {
-  font-family:var(--serif);
-  font-size:19px;
-  font-weight:400;
-}
-
-.aria-header button {
-  background:none;
-  border:0;
-  color:white;
-  font-size:22px;
-}
-
-.aria-messages {
-  flex:1;
-  overflow-y:auto;
-  padding:17px;
-}
-
-.aria-message {
-  background:#eeeae1;
-  padding:12px;
-  margin-bottom:12px;
-  font-size:12px;
-  line-height:1.6;
-  max-width:90%;
-}
-
-.aria-message.user {
-  margin-left:auto;
-  background:#e2d6c3;
-}
-
-.aria-input {
-  display:flex;
-  border-top:1px solid var(--line);
-}
-
-.aria-input input {
-  flex:1;
-  min-width:0;
-  border:0;
-  padding:15px;
-  font-size:12px;
-  outline:none;
-}
-
-.aria-input button {
-  border:0;
-  background:var(--dark);
-  color:white;
-  padding:0 17px;
-  font-size:10px;
-}
-
-.aria-quick {
-  padding:10px 14px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-}
-
-.aria-quick button {
-  background:transparent;
-  border:1px solid var(--line);
-  padding:7px 9px;
-  font-size:9px;
-}
-</style>
-
-
-<!-- CUSTOM REQUEST -->
-
-<section class="form-section" id="request">
-
-  <div class="wrap form-layout">
-
-    <div class="form-aside">
-
-      <div class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</div>
-
-      <h2>Your vision.<br>Your custom effect.</h2>
-
-      <p>
-        Tell us about the beauty experience you have
-        in mind. Choose your preferred style and
-        customize the details of your project.
-      </p>
-
-      <p>
-        Every request is reviewed according to
-        creative direction and technical feasibility.
-      </p>
-
-      <p>
-        <strong>Starting at €35</strong>
-      </p>
-
-    </div>
-
-
-    <form
-      class="order-form"
-      id="customForm"
-      action="https://formspree.io/f/meakrgkv"
-      method="POST"
-    >
-
-      <input
-        type="hidden"
-        name="_subject"
-        value="New LAASIAA BEAUTY Custom Effect Request"
-      >
-
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="customerName">Full name *</label>
-          <input
-            type="text"
-            id="customerName"
-            name="Full name"
-            required
-          >
         </div>
 
-        <div class="form-group">
-          <label for="customerEmail">Email address *</label>
-          <input
-            type="email"
-            id="customerEmail"
-            name="Email"
-            required
-          >
+        <div class="form-consents">
+
+            <label class="checkbox-line">
+                <input type="checkbox" name="Public TikTok Effect Acknowledgement" value="Accepted" required>
+                <span>I understand that my custom effect will be published publicly on TikTok and may be used by other users. *</span>
+            </label>
+
+            <label class="checkbox-line">
+                <input type="checkbox" name="Technical Compatibility Acknowledgement" value="Accepted" required>
+                <span>I understand that the final effect may be subject to technical limitations of TikTok Effect House. *</span>
+            </label>
+
+            <label class="checkbox-line">
+                <input type="checkbox" name="Privacy Consent" value="Accepted" required>
+                <span>I agree to the processing of my information to handle this request. *</span>
+            </label>
+
         </div>
 
-      </div>
-
-
-      <div class="form-group">
-        <label for="package">Choose your package *</label>
-
-        <select id="package" name="Selected package" required>
-
-          <option value="">Select a package</option>
-          <option value="Basic Custom Effect - €35">
-            Basic Custom Effect — €35
-          </option>
-          <option value="Multi-Style Custom Effect - €55">
-            Multi-Style Custom Effect — €55
-          </option>
-          <option value="Premium Custom Effect - from €100">
-            Premium Custom Effect — from €100
-          </option>
-
-        </select>
-      </div>
-
-
-      <div class="form-group">
-        <label for="faceStyle">Main Face Style *</label>
-
-        <select id="faceStyle" name="Main Face Style" required>
-
-          <option value="">Choose your style</option>
-          <option>Doll Face</option>
-          <option>Bratz Face</option>
-          <option>Cute Face</option>
-          <option>Babe Face</option>
-          <option>Natural Face</option>
-
-        </select>
-      </div>
-
-
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="eyeColor">Preferred eye colour</label>
-
-          <select id="eyeColor" name="Eye Colour">
-
-            <option value="Original / Natural">Original / Natural</option>
-            <option>Blue</option>
-            <option>Green</option>
-            <option>Brown</option>
-            <option>Hazel</option>
-            <option>Black</option>
-            <option>Grey</option>
-            <option>Red</option>
-            <option>Light Purple</option>
-            <option>Dark Purple</option>
-
-          </select>
-        </div>
-
-
-        <div class="form-group">
-          <label for="lashes">Lash Style</label>
-
-          <select id="lashes" name="Lash Style">
-
-            <option>Natural</option>
-            <option>Soft</option>
-            <option>Normal</option>
-            <option>Cat</option>
-            <option>Extra Volume</option>
-
-          </select>
-        </div>
-
-      </div>
-
-
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="freckles">Freckles</label>
-
-          <select id="freckles" name="Freckles">
-
-            <option>None</option>
-            <option>Classic Freckles</option>
-            <option>Trendy Freckles</option>
-            <option>Soft Freckles</option>
-
-          </select>
-        </div>
-
-
-        <div class="form-group">
-          <label for="freckleIntensity">Freckles intensity</label>
-
-          <select id="freckleIntensity" name="Freckles Intensity">
-
-            <option>Soft</option>
-            <option>Medium</option>
-            <option>Intense</option>
-
-          </select>
-        </div>
-
-      </div>
-
-
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="skin">Skin finish</label>
-
-          <select id="skin" name="Skin Finish">
-
-            <option>Smooth Skin</option>
-            <option>Natural Skin</option>
-
-          </select>
-        </div>
-
-
-        <div class="form-group">
-          <label for="blush">Blush</label>
-
-          <select id="blush" name="Blush">
-
-            <option>Blush</option>
-            <option>Natural</option>
-
-          </select>
-        </div>
-
-      </div>
-
-
-      <div class="form-group">
-        <label for="aesthetic">Preferred aesthetic</label>
-
-        <select id="aesthetic" name="Aesthetic">
-
-          <option>Natural</option>
-          <option>Black & White</option>
-          <option>Dreamy</option>
-          <option>2015</option>
-          <option>Dreamy 2015</option>
-
-        </select>
-      </div>
-
-
-      <div class="form-group">
-        <label for="additionalStyles">
-          Additional Face Styles (Multi-Style)
-        </label>
-
-        <textarea
-          id="additionalStyles"
-          name="Additional Face Styles"
-          placeholder="Describe any additional styles you would like to combine..."
-        ></textarea>
-      </div>
-
-
-      <div class="form-group">
-        <label for="details">Describe your project *</label>
-
-        <textarea
-          id="details"
-          name="Project Description"
-          required
-          placeholder="Tell us about your idea, the result you want and any important details..."
-        ></textarea>
-      </div>
-
-
-      <div class="form-group">
-        <label for="references">References and inspiration</label>
-
-        <textarea
-          id="references"
-          name="References and Inspiration"
-          placeholder="You can describe your inspiration or paste links to reference images..."
-        ></textarea>
-      </div>
-
-
-      <div class="form-group">
-        <label for="notes">Additional notes</label>
-
-        <textarea
-          id="notes"
-          name="Additional Notes"
-          placeholder="Anything else we should know?"
-        ></textarea>
-      </div>
-
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="Public TikTok Effect Acknowledgement"
-          value="Accepted"
-          required
-        >
-
-        <span>
-          I understand that the custom effect will be
-          published publicly on TikTok and will not be exclusive.
-        </span>
-      </label>
-
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="Technical Compatibility Acknowledgement"
-          value="Accepted"
-          required
-        >
-
-        <span>
-          I understand that some requested combinations
-          may depend on technical compatibility and feasibility.
-        </span>
-      </label>
-
-
-      <label class="form-check">
-        <input
-          type="checkbox"
-          name="Privacy Acknowledgement"
-          value="Accepted"
-          required
-        >
-
-        <span>
-          I agree to the processing of my information
-          for the purpose of handling this request.
-        </span>
-      </label>
-
-
-      <p class="form-note">
-        Submitting this form sends your project request
-        to LAASIAA BEAUTY. It does not confirm payment
-        or automatically start the creation process.
-        Payment functionality will be connected separately.
-      </p>
-
-
-      <button type="submit" class="form-submit">
-        Submit your request
-      </button>
-
-      <div
-        class="form-status"
-        id="formStatus"
-        role="status"
-        aria-live="polite"
-      ></div>
+        <button type="submit" class="button button-dark form-submit">
+            SUBMIT YOUR REQUEST ↗
+        </button>
+
+        <p class="form-disclaimer">
+            Submitting this form sends your project request.
+            It does not constitute payment or automatically confirm your order.
+            Payment arrangements will be communicated separately.
+        </p>
+
+        <p id="formMessage" class="form-message" role="status"></p>
 
     </form>
-
-  </div>
-
 </section>
 
 
 <!-- CONTACT -->
+<section class="contact-section section-padding" id="contact">
 
-<div class="contact-band" id="contact">
+    <div class="contact-inner">
+        <p class="eyebrow">HAVE A QUESTION?</p>
 
-  <div class="contact-inner">
+        <h2>Let's talk<br><em>beauty.</em></h2>
 
-    <div>
+        <p>
+            For collaborations, custom requests or general enquiries,
+            get in touch with the studio.
+        </p>
 
-      <div class="eyebrow">GET IN TOUCH</div>
-
-      <h2>Let's talk beauty.</h2>
-
-      <p style="font-size:12px;color:var(--muted);margin-top:10px;">
-        For questions, collaborations and assistance.
-      </p>
-
+        <a href="mailto:laasiaabeautyshop@gmail.com" class="contact-email">
+            laasiaabeautyshop@gmail.com ↗
+        </a>
     </div>
 
+</section>
 
-    <a
-      href="mailto:laasiaabeautyshop@gmail.com"
-      class="button dark"
-    >
-      Contact LAASIAA BEAUTY
-    </a>
 
-  </div>
+<!-- ARIA ASSISTANT -->
+<div class="aria-widget" id="ariaWidget">
+
+    <button class="aria-toggle" id="ariaToggle" type="button" aria-label="Open ARIA assistant">
+        <span class="aria-status"></span>
+        ARIA
+        <span class="aria-toggle-plus">+</span>
+    </button>
+
+    <div class="aria-panel" id="ariaPanel">
+
+        <div class="aria-header">
+            <div>
+                <span class="aria-status"></span>
+                <strong>ARIA</strong>
+                <p>Your Personal Beauty Assistant</p>
+            </div>
+
+            <button type="button" id="ariaClose" aria-label="Close assistant">×</button>
+        </div>
+
+        <div class="aria-messages" id="ariaMessages">
+            <div class="aria-bubble aria-bot">
+                Hello! Welcome to LAASIAA BEAUTY. ♡
+                I'm ARIA, your personal beauty assistant.
+                How can I help you today?
+            </div>
+        </div>
+
+        <div class="aria-quick-actions">
+            <button type="button" data-question="What services do you offer?">Services</button>
+            <button type="button" data-question="What are your prices?">Prices</button>
+            <button type="button" data-question="Tell me about the Face Styles.">Face Styles</button>
+            <button type="button" data-question="How can I contact the studio?">Contact</button>
+        </div>
+
+        <form id="ariaForm" class="aria-input-area">
+            <input type="text" id="ariaInput" placeholder="Ask me anything..." autocomplete="off" required>
+            <button type="submit" aria-label="Send message">↗</button>
+        </form>
+
+        <p class="aria-disclaimer">
+            ARIA is an automated information assistant.
+            For personalised assistance, contact the studio.
+        </p>
+
+    </div>
 
 </div>
 
 
 <!-- FOOTER -->
+<footer class="site-footer">
 
-<footer>
+    <div class="footer-main">
 
-  <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="#home" class="logo footer-logo">LAASIAA <span>BEAUTY</span></a>
+            <p>DIGITAL BEAUTY STUDIO</p>
+            <span>Beauty, designed around you.</span>
+        </div>
 
-    <div>
+        <div class="footer-links">
+            <h4>EXPLORE</h4>
+            <a href="#about">About</a>
+            <a href="#styles">Face Styles</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+        </div>
 
-      <div class="logo">
-        LAASIAA BEAUTY
-        <span>DIGITAL BEAUTY STUDIO</span>
-      </div>
-
-      <p>
-        © 2026 LAASIAA BEAUTY. All rights reserved.
-      </p>
-
-      <p>
-        Independent digital beauty studio.
-      </p>
-
-    </div>
-
-
-    <div class="footer-links">
-
-      <a href="#about">About</a>
-      <a href="#styles">Face Styles</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
-      <a href="mailto:laasiaabeautyshop@gmail.com">Email</a>
+        <div class="footer-links">
+            <h4>INFORMATION</h4>
+            <a href="#order">Custom Requests</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:laasiaabeautyshop@gmail.com">Email Support</a>
+        </div>
 
     </div>
 
-  </div>
+    <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> LAASIAA BEAUTY. ALL RIGHTS RESERVED.</span>
+        <span>INDEPENDENT DIGITAL BEAUTY STUDIO</span>
+    </div>
 
 </footer>
 
 
-<!-- ARIA ASSISTANT -->
-
-<button
-  class="aria-launcher"
-  id="ariaLauncher"
-  type="button"
->
-  ASK ARIA
-</button>
-
-
-<div class="aria-window" id="ariaWindow">
-
-  <div class="aria-header">
-
-    <div>
-      <strong>ARIA</strong>
-      <div style="font-size:9px;letter-spacing:.13em;">
-        YOUR PERSONAL BEAUTY ASSISTANT
-      </div>
-    </div>
-
-    <button id="ariaClose" type="button" aria-label="Close">
-      ×
-    </button>
-
-  </div>
-
-
-  <div class="aria-messages" id="ariaMessages">
-
-    <div class="aria-message">
-      Hello! I'm ARIA, your LAASIAA BEAUTY assistant.
-      I can help you discover our services, prices
-      and beauty styles. How can I help you today?
-    </div>
-
-  </div>
-
-
-  <div class="aria-quick">
-
-    <button type="button" data-question="What are your prices?">
-      Prices
-    </button>
-
-    <button type="button" data-question="Tell me about your Face Styles.">
-      Face Styles
-    </button>
-
-    <button type="button" data-question="How can I request an effect?">
-      Custom effects
-    </button>
-
-    <button type="button" data-question="I need human support.">
-      Human support
-    </button>
-
-  </div>
-
-
-  <form class="aria-input" id="ariaForm">
-
-    <input
-      id="ariaInput"
-      type="text"
-      placeholder="Ask ARIA..."
-      autocomplete="off"
-      required
-    >
-
-    <button type="submit">SEND</button>
-
-  </form>
-
-</div>
-
-
-<!-- JAVASCRIPT -->
-
 <script>
 
-/* MOBILE NAVIGATION AND PAGE INTERACTIONS */
+/* CURRENT YEAR */
+document.getElementById("currentYear").textContent = new Date().getFullYear();
 
 
-/* CUSTOM REQUEST FORM */
+/* ORDER FORM */
+const orderForm = document.getElementById("orderForm");
+const formMessage = document.getElementById("formMessage");
 
-const customForm = document.getElementById("customForm");
-const formStatus = document.getElementById("formStatus");
+orderForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-customForm.addEventListener("submit", async function(event) {
+    const submitButton = orderForm.querySelector('button[type="submit"]');
 
-  event.preventDefault();
+    submitButton.disabled = true;
+    submitButton.textContent = "SENDING...";
 
-  formStatus.textContent = "Sending your request...";
+    try {
+        const response = await fetch(orderForm.action, {
+            method: "POST",
+            body: new FormData(orderForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
-  const submitButton = customForm.querySelector("button[type='submit']");
+        if (response.ok) {
+            formMessage.textContent = "Thank you! Your request has been sent successfully. The studio will contact you by email.";
+            formMessage.className = "form-message success";
+            orderForm.reset();
+        } else {
+            throw new Error("Form submission failed");
+        }
 
-  submitButton.disabled = true;
-
-  try {
-
-    const response = await fetch(customForm.action, {
-      method:"POST",
-      body:new FormData(customForm),
-      headers:{
-        "Accept":"application/json"
-      }
-    });
-
-    if(response.ok) {
-
-      formStatus.textContent =
-        "Thank you! Your request has been submitted successfully.";
-
-      customForm.reset();
-
-    } else {
-
-      formStatus.textContent =
-        "Something went wrong. Please try again or contact us by email.";
-
+    } catch (error) {
+        formMessage.textContent = "Something went wrong. Please try again or contact us by email.";
+        formMessage.className = "form-message error";
     }
 
-  } catch(error) {
-
-    formStatus.textContent =
-      "Unable to send your request. Please check your connection and try again.";
-
-  }
-
-  submitButton.disabled = false;
-
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT YOUR REQUEST ↗";
 });
 
 
-/* ARIA WINDOW */
-
-const ariaLauncher = document.getElementById("ariaLauncher");
-const ariaWindow = document.getElementById("ariaWindow");
+/* ARIA ASSISTANT */
+const ariaToggle = document.getElementById("ariaToggle");
+const ariaPanel = document.getElementById("ariaPanel");
 const ariaClose = document.getElementById("ariaClose");
+const ariaMessages = document.getElementById("ariaMessages");
+const ariaForm = document.getElementById("ariaForm");
+const ariaInput = document.getElementById("ariaInput");
 
-ariaLauncher.addEventListener("click", function() {
-  ariaWindow.classList.toggle("open");
+
+ariaToggle.addEventListener("click", function() {
+    ariaPanel.classList.toggle("aria-open");
 });
 
 ariaClose.addEventListener("click", function() {
-  ariaWindow.classList.remove("open");
+    ariaPanel.classList.remove("aria-open");
 });
 
 
-/* ARIA MESSAGES */
+function ariaReply(message) {
 
-const ariaForm = document.getElementById("ariaForm");
-const ariaInput = document.getElementById("ariaInput");
-const ariaMessages = document.getElementById("ariaMessages");
+    const text = message.toLowerCase();
 
+    if (
+        text.includes("price") ||
+        text.includes("cost") ||
+        text.includes("how much") ||
+        text.includes("prezzo") ||
+        text.includes("costa")
+    ) {
+        return "We offer three packages: Basic Custom Effect (€35), Multi-Style Custom Effect (€55), and Premium Custom Effect (from €100). The final Premium price depends on the complexity of your project.";
+    }
 
-function addAriaMessage(message, type) {
+    if (
+        text.includes("service") ||
+        text.includes("offer") ||
+        text.includes("servizi")
+    ) {
+        return "LAASIAA BEAUTY specialises in personalised TikTok beauty effects. You can choose a Basic, Multi-Style or Premium package depending on your creative idea.";
+    }
 
-  const element = document.createElement("div");
+    if (
+        text.includes("doll") ||
+        text.includes("bratz") ||
+        text.includes("cute") ||
+        text.includes("babe") ||
+        text.includes("natural") ||
+        text.includes("style") ||
+        text.includes("stile")
+    ) {
+        return "Our five Face Styles are Doll Face, Bratz Face, Cute Face, Babe Face and Natural Face. Each represents a different beauty direction. You can also request a combination of styles.";
+    }
 
-  element.className = "aria-message " + (type || "");
+    if (
+        text.includes("order") ||
+        text.includes("request") ||
+        text.includes("form") ||
+        text.includes("ordine")
+    ) {
+        return "To start your project, go to the Custom Order section and complete the request form. The studio will contact you by email with the next steps.";
+    }
 
-  element.textContent = message;
+    if (
+        text.includes("payment") ||
+        text.includes("pay") ||
+        text.includes("pagamento") ||
+        text.includes("paypal")
+    ) {
+        return "Payment is not processed directly through the website yet. After reviewing your request, the studio will communicate the payment arrangements.";
+    }
 
-  ariaMessages.appendChild(element);
+    if (
+        text.includes("public") ||
+        text.includes("exclusive") ||
+        text.includes("private")
+    ) {
+        return "All custom effects are published publicly on TikTok and may be used by other TikTok users. They are not exclusive or private.";
+    }
 
-  ariaMessages.scrollTop = ariaMessages.scrollHeight;
+    if (
+        text.includes("contact") ||
+        text.includes("email") ||
+        text.includes("support") ||
+        text.includes("contatto")
+    ) {
+        return "You can contact the studio at laasiaabeautyshop@gmail.com. We'll be happy to help!";
+    }
 
+    if (
+        text.includes("hello") ||
+        text.includes("hi") ||
+        text.includes("ciao") ||
+        text.includes("hey")
+    ) {
+        return "Hello! ♡ Welcome to LAASIAA BEAUTY. I'm here to help you discover our services and find your perfect beauty direction.";
+    }
+
+    return "Thank you for your message! I can help with our services, prices, Face Styles, custom requests and contact information. For anything more specific, please email laasiaabeautyshop@gmail.com.";
 }
 
 
-function ariaAnswer(question) {
+function ariaAddMessage(message, type) {
 
-  const q = question.toLowerCase();
+    const bubble = document.createElement("div");
 
+    bubble.className = "aria-bubble " + (type === "user" ? "aria-user" : "aria-bot");
 
-  if(
-    q.includes("price") ||
-    q.includes("cost") ||
-    q.includes("prezzo") ||
-    q.includes("quanto") ||
-    q.includes("costa")
-  ) {
+    bubble.textContent = message;
 
-    return "Our packages are: Basic Custom Effect €35, Multi-Style Custom Effect €55 and Premium Custom Effect from €100. Premium pricing depends on project complexity.";
+    ariaMessages.appendChild(bubble);
 
-  }
-
-
-  if(
-    q.includes("face style") ||
-    q.includes("doll") ||
-    q.includes("bratz") ||
-    q.includes("cute face") ||
-    q.includes("babe face") ||
-    q.includes("natural face") ||
-    q.includes("stili") ||
-    q.includes("viso")
-  ) {
-
-    return "We offer five creative directions: Doll Face, Bratz Face, Cute Face, Babe Face and Natural Face. Each represents a different beauty aesthetic for your custom effect.";
-
-  }
-
-
-  if(
-    q.includes("custom") ||
-    q.includes("effect") ||
-    q.includes("ordine") ||
-    q.includes("request") ||
-    q.includes("richiesta")
-  ) {
-
-    return "You can request your custom TikTok effect through the project form on our website. Choose your package, select your preferences and describe your idea.";
-
-  }
-
-
-  if(
-    q.includes("payment") ||
-    q.includes("pay") ||
-    q.includes("pagamento") ||
-    q.includes("paypal")
-  ) {
-
-    return "Our website is currently preparing its online payment system. Submitting the project form does not mean that payment has been completed. For payment questions, contact laasiaabeautyshop@gmail.com.";
-
-  }
-
-
-  if(
-    q.includes("public") ||
-    q.includes("exclusive") ||
-    q.includes("privato") ||
-    q.includes("pubblico")
-  ) {
-
-    return "Custom effects are published publicly on TikTok and are not exclusive to the customer.";
-
-  }
-
-
-  if(
-    q.includes("human") ||
-    q.includes("support") ||
-    q.includes("person") ||
-    q.includes("assistenza") ||
-    q.includes("aiuto") ||
-    q.includes("operatore")
-  ) {
-
-    return "For personal assistance, please email laasiaabeautyshop@gmail.com. Our team will be happy to help you.";
-
-  }
-
-
-  if(
-    q.includes("hello") ||
-    q.includes("hi") ||
-    q.includes("ciao") ||
-    q.includes("salve")
-  ) {
-
-    return "Hello! Welcome to LAASIAA BEAUTY. What would you like to discover today?";
-
-  }
-
-
-  return "I can help you with our services, prices, Face Styles and custom effect requests. For questions about a specific order or payment, please contact laasiaabeautyshop@gmail.com.";
-
+    ariaMessages.scrollTop = ariaMessages.scrollHeight;
 }
 
 
 ariaForm.addEventListener("submit", function(event) {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const question = ariaInput.value.trim();
+    const message = ariaInput.value.trim();
 
-  if(!question) return;
+    if (!message) return;
 
-  addAriaMessage(question, "user");
+    ariaAddMessage(message, "user");
 
-  const answer = ariaAnswer(question);
+    ariaInput.value = "";
 
-  setTimeout(function() {
-    addAriaMessage(answer, "");
-  }, 350);
-
-  ariaInput.value = "";
+    setTimeout(function() {
+        ariaAddMessage(ariaReply(message), "bot");
+    }, 450);
 
 });
 
 
-/* ARIA QUICK QUESTIONS */
+document.querySelectorAll(".aria-quick-actions button").forEach(function(button) {
 
-document.querySelectorAll(".aria-quick button").forEach(function(button) {
+    button.addEventListener("click", function() {
 
-  button.addEventListener("click", function() {
+        const question = button.dataset.question;
 
-    const question = button.dataset.question;
+        ariaAddMessage(question, "user");
 
-    addAriaMessage(question, "user");
+        setTimeout(function() {
+            ariaAddMessage(ariaReply(question), "bot");
+        }, 350);
 
-    setTimeout(function() {
-      addAriaMessage(ariaAnswer(question), "");
-    }, 350);
-
-  });
+    });
 
 });
 
 
 </script>
+
+</main>
 
 </body>
 </html>
