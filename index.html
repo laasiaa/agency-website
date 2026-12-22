@@ -757,7 +757,9 @@ section {
       </a>
     </div>
   </div>
-</section><!-- FACE STYLES -->
+</section>
+
+<!-- FACE STYLES -->
 
 <style>
 .face-styles {
@@ -1186,7 +1188,9 @@ section {
       </div>
     </div>
   </div>
-</section><!-- CUSTOMIZATION GALLERY -->
+</section>
+
+<!-- CUSTOMIZATION GALLERY -->
 
 <style>
 .custom-gallery {
@@ -1213,25 +1217,23 @@ section {
 .custom-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .custom-example {
   min-width: 0;
-  padding: 14px;
   background: var(--ivory);
   border: 1px solid var(--border);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.custom-example-images {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
+.custom-example:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(30,25,15,.07);
 }
 
 .custom-example-image {
-  position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 4.5;
   overflow: hidden;
   background: #e4ded2;
 }
@@ -1240,55 +1242,48 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform .7s ease;
 }
 
-.custom-example-image span {
-  position: absolute;
-  left: 9px;
-  bottom: 9px;
-  padding: 5px 8px;
-  background: rgba(17,17,15,.78);
-  color: var(--white);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+.custom-example:hover .custom-example-image img {
+  transform: scale(1.035);
 }
 
 .custom-example-info {
-  padding: 19px 7px 8px;
+  padding: 24px 23px 25px;
 }
 
 .custom-example-info h3 {
   font-family: var(--serif);
-  font-size: 23px;
+  font-size: 27px;
   font-weight: 400;
 }
 
 .custom-example-info p {
-  margin-top: 7px;
+  margin-top: 9px;
   color: var(--muted);
   font-size: 11px;
   line-height: 1.8;
 }
 
-/* EYE COLORS EXPLORE LINK */
-
-.eye-colors-link {
+.custom-explore-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 17px;
-  padding: 11px 15px;
+  min-height: 43px;
+  margin-top: 20px;
+  padding: 0 19px;
   border: 1px solid var(--gold);
+  background: transparent;
   color: var(--text);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   transition: .3s ease;
 }
 
-.eye-colors-link:hover {
+.custom-explore-link:hover {
   background: var(--gold);
   color: var(--white);
 }
@@ -1336,19 +1331,15 @@ section {
 
   .custom-gallery-grid {
     grid-template-columns: 1fr;
-    gap: 17px;
+    gap: 20px;
   }
 
-  .custom-example {
-    padding: 11px;
-  }
-
-  .custom-example-images {
-    gap: 8px;
+  .custom-example-image {
+    aspect-ratio: 4 / 3.5;
   }
 
   .custom-example-info {
-    padding: 16px 6px 7px;
+    padding: 20px;
   }
 
   .custom-gallery-cta .btn {
@@ -1359,6 +1350,7 @@ section {
 
 <section class="custom-gallery" id="customization-gallery">
   <div class="container">
+
     <div class="custom-gallery-heading">
       <div>
         <span class="eyebrow">Explore the Details</span>
@@ -1369,160 +1361,82 @@ section {
       </div>
 
       <p class="section-description">
-        From eye colors to freckles and lashes, discover
-        some of the beauty details that can be incorporated
-        into your Custom Effect. Use these examples as
-        inspiration for your own design.
+        Discover the beauty details that can be incorporated
+        into your Custom Effect. Explore each category to see
+        the available styles and find inspiration for your
+        own personalized design.
       </p>
     </div>
 
     <div class="custom-gallery-grid">
 
-      <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/freckles-before.jpg"
-              alt="Beauty customization example before freckles"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/freckles-after.jpg"
-              alt="Beauty customization example with delicate freckles"
-              loading="lazy">
-            <span>After</span>
-          </div>
-        </div>
-        <div class="custom-example-info">
-          <h3>Freckles</h3>
-          <p>
-            Delicate, natural-looking freckles that add
-            softness and character to your beauty effect.
-          </p>
-        </div>
-      </article>
+      <!-- EYE COLORS -->
 
       <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/trendy-freckles-before.jpg"
-              alt="Beauty customization example before trendy freckles"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/trendy-freckles-after.jpg"
-              alt="Beauty customization example with trendy freckles"
-              loading="lazy">
-            <span>After</span>
-          </div>
+        <div class="custom-example-image">
+          <img
+            src="assets/images/customizations/eye-colors-after.jpg"
+            alt="Eye color customization example"
+            loading="lazy">
         </div>
-        <div class="custom-example-info">
-          <h3>Trendy Freckles</h3>
-          <p>
-            More noticeable freckles for a distinctive,
-            playful and trend-inspired aesthetic.
-          </p>
-        </div>
-      </article>
 
-      <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/eye-colors-before.jpg"
-              alt="Beauty customization example before eye color change"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/eye-colors-after.jpg"
-              alt="Beauty customization example with a different eye color"
-              loading="lazy">
-            <span>After</span>
-          </div>
-        </div>
         <div class="custom-example-info">
           <h3>Eye Colors</h3>
           <p>
-            Explore different eye color possibilities,
-            from soft natural shades to more distinctive tones.
+            Discover different eye colors, from soft natural
+            shades to more distinctive and expressive tones.
           </p>
 
-          <a class="eye-colors-link" href="eye-colors.html">
-            EXPLORE EYE COLORS
+          <a class="custom-explore-link" href="eye-colors.html">
+            Explore Eye Colors
           </a>
         </div>
       </article>
 
+      <!-- FRECKLES -->
+
       <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/heterochromia-before.jpg"
-              alt="Beauty customization example before heterochromia"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/heterochromia-after.jpg"
-              alt="Beauty customization example with heterochromia"
-              loading="lazy">
-            <span>After</span>
-          </div>
+        <div class="custom-example-image">
+          <img
+            src="assets/images/customizations/freckles-after.jpg"
+            alt="Freckles beauty customization example"
+            loading="lazy">
         </div>
+
         <div class="custom-example-info">
-          <h3>Heterochromia</h3>
+          <h3>Freckles</h3>
           <p>
-            Two different eye colors in one look.
-            Choose a unique shade for each eye.
+            Explore different freckles aesthetics, from
+            delicate and barely visible details to more
+            noticeable, trend-inspired styles.
           </p>
+
+          <a class="custom-explore-link" href="freckles.html">
+            Explore Freckles
+          </a>
         </div>
       </article>
 
-      <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/lashes-before.jpg"
-              alt="Beauty customization example before lash enhancement"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/lashes-after.jpg"
-              alt="Beauty customization example with enhanced lashes"
-              loading="lazy">
-            <span>After</span>
-          </div>
-        </div>
-        <div class="custom-example-info">
-          <h3>Lashes</h3>
-          <p>
-            Enhance your look with different lash aesthetics,
-            from soft definition to bold, dramatic styles.
-          </p>
-        </div>
-      </article>
+      <!-- BLUSH -->
 
       <article class="custom-example">
-        <div class="custom-example-images">
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/beauty-details-before.jpg"
-              alt="Beauty customization example before additional details"
-              loading="lazy">
-            <span>Before</span>
-          </div>
-          <div class="custom-example-image">
-            <img src="assets/images/customizations/beauty-details-after.jpg"
-              alt="Beauty customization example with additional beauty details"
-              loading="lazy">
-            <span>After</span>
-          </div>
+        <div class="custom-example-image">
+          <img
+            src="assets/images/customizations/blush-after.jpg"
+            alt="Blush beauty customization example"
+            loading="lazy">
         </div>
+
         <div class="custom-example-info">
-          <h3>More Details</h3>
+          <h3>Blush</h3>
           <p>
-            Combine different beauty elements and personal
-            touches to create a look that reflects your vision.
+            Discover different blush shades and finishes
+            to add warmth, color and dimension to your look.
           </p>
+
+          <a class="custom-explore-link" href="blush.html">
+            Explore Blush
+          </a>
         </div>
       </article>
 
@@ -1537,6 +1451,7 @@ section {
     <div class="custom-gallery-cta">
       <a href="#order" class="btn">Create Your Custom Effect</a>
     </div>
+
   </div>
 </section>
 
@@ -1869,7 +1784,9 @@ section {
     gap: 35px;
   }
 }
-</style><!-- FOUNDER SECTION -->
+</style>
+
+<!-- FOUNDER SECTION -->
 
 <section class="founder" id="about">
   <div class="container founder-grid">
