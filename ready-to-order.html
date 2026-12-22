@@ -25,7 +25,7 @@
   --border:rgba(181,155,112,.3);
   --serif:'Playfair Display',serif;
   --sans:'DM Sans',sans-serif;
-  --container:1180px;
+  --container:1380px;
 }
 
 * {box-sizing:border-box;margin:0;padding:0}
@@ -48,7 +48,7 @@ button {cursor:pointer}
 a {color:inherit;text-decoration:none}
 
 .container {
-  width:min(var(--container),calc(100% - 48px));
+  width:min(var(--container),calc(100% - 64px));
   margin:auto;
 }
 
@@ -273,8 +273,8 @@ a {color:inherit;text-decoration:none}
 
 .product-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:28px 20px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px 16px;
   align-items:start;
 }
 
@@ -283,51 +283,58 @@ a {color:inherit;text-decoration:none}
   border:1px solid rgba(181,155,112,.2);
   min-width:0;
   overflow:hidden;
+  transition:box-shadow .25s,transform .25s;
 }
 
-.product-info {padding:17px}
+.product-card:hover {
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  transform:translateY(-2px);
+}
+
+.product-info {padding:14px}
 
 .product-category {
   color:var(--gold);
   font-size:8px;
-  letter-spacing:1.5px;
+  letter-spacing:1.3px;
   text-transform:uppercase;
 }
 
 .product-info h3 {
   font-family:var(--serif);
-  font-size:21px;
+  font-size:clamp(16px,1.5vw,20px);
   font-weight:400;
-  margin:9px 0;
+  margin:8px 0;
   overflow-wrap:anywhere;
 }
 
 .product-description {
   color:var(--muted);
-  font-size:10px;
+  font-size:9px;
   line-height:1.75;
-  min-height:53px;
+  min-height:65px;
 }
 
 .product-bottom {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:8px;
-  margin-top:15px;
-  padding-top:12px;
+  gap:7px;
+  margin-top:13px;
+  padding-top:11px;
   border-top:1px solid var(--border);
 }
 
 .product-price {
   font-family:var(--serif);
-  font-size:20px;
+  font-size:19px;
+  white-space:nowrap;
 }
 
 .product-status {
   color:var(--gold);
   font-size:8px;
-  letter-spacing:.8px;
+  letter-spacing:.7px;
   text-transform:uppercase;
   text-align:right;
 }
@@ -337,10 +344,10 @@ a {color:inherit;text-decoration:none}
   background:var(--black);
   color:var(--ivory);
   border:1px solid var(--black);
-  padding:12px 8px;
-  margin-top:14px;
-  font-size:9px;
-  letter-spacing:1.5px;
+  padding:12px 7px;
+  margin-top:12px;
+  font-size:8px;
+  letter-spacing:1.3px;
   text-transform:uppercase;
   transition:.2s;
 }
@@ -435,9 +442,10 @@ a {color:inherit;text-decoration:none}
   opacity:0;
   cursor:ew-resize;
   margin:0;
+  touch-action:pan-y;
 }
 
-/* COMING SOON VISUALS */
+/* COMING SOON */
 
 .coming-visual {
   aspect-ratio:4/5;
@@ -920,13 +928,14 @@ a {color:inherit;text-decoration:none}
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
-  .main-nav {gap:14px}
-  .main-nav a {font-size:8px}
-  .product-grid {gap:20px 14px}
+@media(max-width:1050px) {
+  .product-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px 14px;
+  }
 }
 
-@media(max-width:600px) {
+@media(max-width:700px) {
   .container {width:calc(100% - 28px)}
 
   .header-inner {
@@ -948,20 +957,18 @@ a {color:inherit;text-decoration:none}
   }
 
   .main-nav a {font-size:8px}
-
   .cart-button {padding:8px}
 
   .hero {padding:68px 17px 75px}
-
   .hero h1 {font-size:43px}
 
   .collection-section {padding:55px 0}
 
-  /* EXACTLY TWO CARDS ON IPHONE */
+  /* TWO CARDS PER ROW ON MOBILE */
 
   .product-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px 10px;
+    gap:15px 10px;
   }
 
   .product-info {padding:10px}
@@ -972,14 +979,14 @@ a {color:inherit;text-decoration:none}
   }
 
   .product-info h3 {
-    font-size:16px;
+    font-size:clamp(14px,3.8vw,17px);
     margin:7px 0;
   }
 
   .product-description {
     font-size:9px;
     line-height:1.6;
-    min-height:66px;
+    min-height:0;
   }
 
   .product-bottom {
@@ -988,14 +995,14 @@ a {color:inherit;text-decoration:none}
     gap:5px;
   }
 
-  .product-price {font-size:17px}
+  .product-price {font-size:16px}
   .product-status {font-size:7px}
 
   .product-add {
     padding:11px 5px;
     margin-top:10px;
     font-size:8px;
-    letter-spacing:1px;
+    letter-spacing:.8px;
   }
 
   .collection-meta {
@@ -1019,7 +1026,7 @@ a {color:inherit;text-decoration:none}
   .cart-drawer {padding:20px}
 }
 
-@media(max-width:360px) {
+@media(max-width:380px) {
   .container {width:calc(100% - 20px)}
   .product-grid {gap:12px 8px}
   .product-info {padding:8px}
@@ -1046,7 +1053,7 @@ a {color:inherit;text-decoration:none}
       <span class="brand-subtitle">BEAUTY</span>
     </a>
 
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="#collection">Collection</a>
       <a href="#how-to-order">How to order</a>
@@ -1091,7 +1098,7 @@ a {color:inherit;text-decoration:none}
 
     <div class="collection-meta">
       <span>Ready-to-Order Effects</span>
-      <span>Signature Selection · 01—09</span>
+      <span>Signature Selection · 01—10</span>
     </div>
 
     <div class="product-grid">
@@ -1130,15 +1137,49 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 02 COCOA DOLL -->
+      <!-- 02 APPLE BABY -->
+
+      <article class="product-card">
+        <div class="ba-slider" style="--position:0%">
+          <div class="ba-before">
+            <img src="assets/images/APPLE%20BABY%20PRIMA.jpg" alt="Natural face before APPLE BABY">
+          </div>
+          <div class="ba-after">
+            <img src="assets/images/APPLE%20BABY.jpg" alt="APPLE BABY beauty effect with apple-green eyes and delicate freckles">
+          </div>
+          <div class="ba-divider"></div>
+          <div class="ba-handle">↔</div>
+          <span class="ba-label before">BEFORE</span>
+          <span class="ba-label after">AFTER</span>
+          <input class="ba-range" type="range" min="0" max="100" value="0" aria-label="Drag to reveal the APPLE BABY effect">
+        </div>
+
+        <div class="product-info">
+          <div class="product-category">Signature Collection · 02</div>
+          <h3>APPLE BABY</h3>
+          <p class="product-description">
+            An adorable beauty effect featuring luminous apple-green eyes,
+            delicate natural freckles, softly rosy cheeks, smooth-looking
+            skin and beautifully defined lashes. A fresh, feminine doll-like
+            look with a sweet and playful touch.
+          </p>
+          <div class="product-bottom">
+            <span class="product-price">€22.00</span>
+            <span class="product-status">Available</span>
+          </div>
+          <button class="product-add" type="button" data-product-id="apple-baby">Add to cart</button>
+        </div>
+      </article>
+
+      <!-- 03 COCOA DOLL -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">02</span>
+          <span class="coming-number">03</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 02</div>
+          <div class="product-category">Signature Collection · 03</div>
           <h3>COCOA DOLL</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1149,15 +1190,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 03 SIREN SCULPT -->
+      <!-- 04 SIREN SCULPT -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">03</span>
+          <span class="coming-number">04</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 03</div>
+          <div class="product-category">Signature Collection · 04</div>
           <h3>SIREN SCULPT</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1168,15 +1209,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 04 ROSÉ THEORY -->
+      <!-- 05 ROSÉ THEORY -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">04</span>
+          <span class="coming-number">05</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 04</div>
+          <div class="product-category">Signature Collection · 05</div>
           <h3>ROSÉ THEORY</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1187,15 +1228,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 05 VELVET FRECKLES -->
+      <!-- 06 VELVET FRECKLES -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">05</span>
+          <span class="coming-number">06</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 05</div>
+          <div class="product-category">Signature Collection · 06</div>
           <h3>VELVET FRECKLES</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1206,15 +1247,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 06 FROSTED PEARL -->
+      <!-- 07 FROSTED PEARL -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">06</span>
+          <span class="coming-number">07</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 06</div>
+          <div class="product-category">Signature Collection · 07</div>
           <h3>FROSTED PEARL</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1225,15 +1266,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 07 NOIR ELEGANCE -->
+      <!-- 08 NOIR ELEGANCE -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">07</span>
+          <span class="coming-number">08</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 07</div>
+          <div class="product-category">Signature Collection · 08</div>
           <h3>NOIR ELEGANCE</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1244,15 +1285,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 08 SUNLIT SKIN -->
+      <!-- 09 SUNLIT SKIN -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">08</span>
+          <span class="coming-number">09</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 08</div>
+          <div class="product-category">Signature Collection · 09</div>
           <h3>SUNLIT SKIN</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1263,15 +1304,15 @@ a {color:inherit;text-decoration:none}
         </div>
       </article>
 
-      <!-- 09 COMING CREATION -->
+      <!-- 10 COMING CREATION -->
 
       <article class="product-card">
         <div class="coming-visual">
-          <span class="coming-number">09</span>
+          <span class="coming-number">10</span>
           <span class="coming-label">COMING SOON</span>
         </div>
         <div class="product-info">
-          <div class="product-category">Signature Collection · 09</div>
+          <div class="product-category">Signature Collection · 10</div>
           <h3>COMING CREATION</h3>
           <p class="product-description">A new beauty creation is coming soon.</p>
           <div class="product-bottom">
@@ -1339,7 +1380,7 @@ a {color:inherit;text-decoration:none}
     <div class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</div>
     <h2>Let's stay in touch.</h2>
     <p>Questions about an effect, your order or a collaboration? Get in touch with us.</p>
-    <a href="mailto:laasiaabeauty@gmail.com" class="contact-link">laasiaabeauty@gmail.com</a>
+    <a href="mailto:laasiaabeautyshop@gmail.com" class="contact-link">laasiaabeautyshop@gmail.com</a>
   </div>
 </section>
 
@@ -1349,7 +1390,7 @@ a {color:inherit;text-decoration:none}
   <div class="container footer-inner">
     <a href="index.html" class="footer-brand">LAASIAA <span>BEAUTY</span></a>
     <p>© <span id="current-year"></span> LAASIAA BEAUTY. All rights reserved.</p>
-    <a href="mailto:laasiaabeauty@gmail.com">Contact</a>
+    <a href="mailto:laasiaabeautyshop@gmail.com">Contact</a>
   </div>
 </footer>
 
@@ -1436,6 +1477,12 @@ const PRODUCTS = {
     name:"PORCELAIN MUSE",
     price:22,
     category:"Signature Collection"
+  },
+  "apple-baby": {
+    id:"apple-baby",
+    name:"APPLE BABY",
+    price:22,
+    category:"Signature Collection"
   }
 };
 
@@ -1448,7 +1495,7 @@ const euro = value => new Intl.NumberFormat("en-IE", {
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
-/* BEFORE / AFTER */
+/* BEFORE / AFTER SLIDERS */
 
 document.querySelectorAll(".ba-slider").forEach(slider => {
   const range = slider.querySelector(".ba-range");
@@ -1483,6 +1530,7 @@ function openCart() {
 function closeCart() {
   cartDrawer.classList.remove("active");
   cartOverlay.classList.remove("active");
+
   if (!orderModal.classList.contains("active")) {
     document.body.classList.remove("no-scroll");
   }
