@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,6 +204,8 @@ img {
   color: var(--white);
 }
 
+/* HERO */
+
 .menu-toggle {
   display: none;
   border: 0;
@@ -210,8 +213,6 @@ img {
   color: var(--black);
   font-size: 25px;
 }
-
-/* HERO */
 
 .hero {
   position: relative;
@@ -346,11 +347,106 @@ img {
   font-style: italic;
 }
 
+/* READY-TO-ORDER PREVIEW */
+
+.ready-preview {
+  padding: 110px 0;
+  background: var(--ivory);
+}
+
+.ready-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.ready-preview-heading .section-heading {
+  margin-top: 17px;
+}
+
+.ready-preview-heading .section-description {
+  max-width: 410px;
+}
+
+.ready-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.ready-preview-card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.ready-preview-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(30,25,15,.07);
+}
+
+.ready-preview-image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8e3d9;
+}
+
+.ready-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.ready-preview-card:hover .ready-preview-image img {
+  transform: scale(1.035);
+}
+
+.ready-preview-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 27px;
+}
+
+.ready-preview-info h3 {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.ready-preview-info p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ready-preview-price {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 23px;
+  white-space: nowrap;
+}
+
+.ready-preview-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+}
+
 /* GENERAL SECTION SPACING */
 
 section {
   position: relative;
 }
+
+/* RESPONSIVE INTRO + READY PREVIEW */
 
 @media (max-width: 900px) {
   .nav {
@@ -359,6 +455,10 @@ section {
 
   .intro-grid {
     gap: 55px;
+  }
+
+  .ready-preview-heading {
+    align-items: flex-start;
   }
 }
 
@@ -461,6 +561,40 @@ section {
   .intro-title {
     font-size: 46px;
   }
+
+  .ready-preview {
+    padding: 85px 0;
+  }
+
+  .ready-preview-heading {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .ready-preview-heading .section-description {
+    margin-top: 18px;
+  }
+
+  .ready-preview-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ready-preview-info {
+    padding: 21px;
+  }
+
+  .ready-preview-info h3 {
+    font-size: 24px;
+  }
+
+  .ready-preview-bottom {
+    margin-top: 30px;
+  }
+
+  .ready-preview-bottom .btn {
+    width: 100%;
+  }
 }
 </style>
 </head>
@@ -482,11 +616,13 @@ section {
 
     <nav class="nav" id="mainNav">
       <a href="#home">Home</a>
+      <a href="#ready-to-order-preview">Ready-to-Order</a>
       <a href="#face-styles">Face Styles</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#customization-gallery">Customizations</a>
       <a href="#about">Founder</a>
       <a href="#pricing">Pricing</a>
-      <a href="ready-to-order.html">Ready-to-Order</a>
+      <a href="ready-to-order.html">Explore Collection</a>
       <a href="#order" class="nav-cta">Custom Effect</a>
     </nav>
   </div>
@@ -552,6 +688,74 @@ section {
       </p>
 
       <div class="intro-signature">LAASIAA BEAUTY</div>
+    </div>
+  </div>
+</section>
+
+<!-- READY-TO-ORDER PREVIEW -->
+
+<section class="ready-preview" id="ready-to-order-preview">
+  <div class="container">
+    <div class="ready-preview-heading">
+      <div>
+        <span class="eyebrow">Ready-to-Order Collection</span>
+        <h2 class="section-heading">
+          Discover your next<br>
+          <span class="gold-text">signature look.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        Explore our ready-made TikTok beauty effects.
+        Discover the featured creations below or visit
+        the full collection to explore all available designs.
+      </p>
+    </div>
+
+    <div class="ready-preview-grid">
+
+      <a href="ready-to-order.html#porcelain-muse"
+         class="ready-preview-card">
+        <div class="ready-preview-image">
+          <img
+            src="assets/images/PORCELAIN%20MUSE.jpg"
+            alt="PORCELAIN MUSE ready-to-order beauty effect"
+            loading="lazy">
+        </div>
+
+        <div class="ready-preview-info">
+          <div>
+            <h3>PORCELAIN MUSE</h3>
+            <p>Signature Collection</p>
+          </div>
+          <span class="ready-preview-price">€22.00</span>
+        </div>
+      </a>
+
+      <a href="ready-to-order.html#apple-baby"
+         class="ready-preview-card">
+        <div class="ready-preview-image">
+          <img
+            src="assets/images/APPLE%20BABY.jpg"
+            alt="APPLE BABY ready-to-order beauty effect"
+            loading="lazy">
+        </div>
+
+        <div class="ready-preview-info">
+          <div>
+            <h3>APPLE BABY</h3>
+            <p>Signature Collection</p>
+          </div>
+          <span class="ready-preview-price">€22.00</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="ready-preview-bottom">
+      <a href="ready-to-order.html" class="btn">
+        Explore Ready-to-Order Collection
+      </a>
     </div>
   </div>
 </section>
@@ -852,10 +1056,8 @@ section {
       <article class="face-card">
         <div class="face-image">
           <span class="face-number">01 / 05</span>
-          <img
-            src="assets/images/GVGS9389%5B1%5D.WEBP"
-            alt="Doll Face beauty style"
-            loading="lazy">
+          <img src="assets/images/GVGS9389%5B1%5D.WEBP"
+            alt="Doll Face beauty style" loading="lazy">
         </div>
         <h3>Doll Face</h3>
         <p>
@@ -869,10 +1071,8 @@ section {
       <article class="face-card">
         <div class="face-image">
           <span class="face-number">02 / 05</span>
-          <img
-            src="assets/images/bratzface%20(2).WEBP"
-            alt="Bratz Face beauty style"
-            loading="lazy">
+          <img src="assets/images/bratzface%20(2).WEBP"
+            alt="Bratz Face beauty style" loading="lazy">
         </div>
         <h3>Bratz Face</h3>
         <p>
@@ -886,10 +1086,8 @@ section {
       <article class="face-card">
         <div class="face-image">
           <span class="face-number">03 / 05</span>
-          <img
-            src="assets/images/cutefacee.WEBP"
-            alt="Cute Face beauty style"
-            loading="lazy">
+          <img src="assets/images/cutefacee.WEBP"
+            alt="Cute Face beauty style" loading="lazy">
         </div>
         <h3>Cute Face</h3>
         <p>
@@ -903,10 +1101,8 @@ section {
       <article class="face-card">
         <div class="face-image">
           <span class="face-number">04 / 05</span>
-          <img
-            src="assets/images/babeface.WEBP"
-            alt="Babe Face beauty style"
-            loading="lazy">
+          <img src="assets/images/babeface.WEBP"
+            alt="Babe Face beauty style" loading="lazy">
         </div>
         <h3>Babe Face</h3>
         <p>
@@ -921,10 +1117,8 @@ section {
       <article class="face-card">
         <div class="face-image">
           <span class="face-number">05 / 05</span>
-          <img
-            src="assets/images/naturalface.WEBP"
-            alt="Natural Face beauty style"
-            loading="lazy">
+          <img src="assets/images/naturalface.WEBP"
+            alt="Natural Face beauty style" loading="lazy">
         </div>
         <h3>Natural Face</h3>
         <p>
@@ -969,10 +1163,8 @@ section {
 
     <div class="portfolio-feature">
       <div class="portfolio-image">
-        <img
-          src="assets/images/doll%20freackles.jpg"
-          alt="Doll Freackles TikTok beauty effect"
-          loading="lazy">
+        <img src="assets/images/doll%20freackles.jpg"
+          alt="Doll Freackles TikTok beauty effect" loading="lazy">
       </div>
 
       <div class="portfolio-content">
@@ -995,6 +1187,335 @@ section {
           potential of digital beauty.
         </p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMIZATION GALLERY -->
+
+<style>
+.custom-gallery {
+  padding: 120px 0;
+  background: var(--white);
+}
+
+.custom-gallery-heading {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 65px;
+  align-items: end;
+  margin-bottom: 55px;
+}
+
+.custom-gallery-heading .section-heading {
+  margin-top: 18px;
+}
+
+.custom-gallery-heading .section-description {
+  margin-left: auto;
+}
+
+.custom-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.custom-example {
+  min-width: 0;
+  padding: 14px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+}
+
+.custom-example-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.custom-example-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e4ded2;
+}
+
+.custom-example-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.custom-example-image span {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  padding: 5px 8px;
+  background: rgba(17,17,15,.78);
+  color: var(--white);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.custom-example-info {
+  padding: 19px 7px 8px;
+}
+
+.custom-example-info h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.custom-example-info p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.custom-gallery-note {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.custom-gallery-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+@media (max-width: 950px) {
+  .custom-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .custom-gallery-heading {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 700px) {
+  .custom-gallery {
+    padding: 85px 0;
+  }
+
+  .custom-gallery-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 35px;
+  }
+
+  .custom-gallery-heading .section-description {
+    margin-left: 0;
+  }
+
+  .custom-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .custom-example {
+    padding: 11px;
+  }
+
+  .custom-example-images {
+    gap: 8px;
+  }
+
+  .custom-example-info {
+    padding: 16px 6px 7px;
+  }
+
+  .custom-gallery-cta .btn {
+    width: 100%;
+  }
+}
+</style>
+
+<section class="custom-gallery" id="customization-gallery">
+  <div class="container">
+    <div class="custom-gallery-heading">
+      <div>
+        <span class="eyebrow">Explore the Details</span>
+        <h2 class="section-heading">
+          Make it<br>
+          <span class="gold-text">uniquely yours.</span>
+        </h2>
+      </div>
+
+      <p class="section-description">
+        From eye colors to freckles and lashes, discover
+        some of the beauty details that can be incorporated
+        into your Custom Effect. Use these examples as
+        inspiration for your own design.
+      </p>
+    </div>
+
+    <div class="custom-gallery-grid">
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/freckles-before.jpg"
+              alt="Beauty customization example before freckles"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/freckles-after.jpg"
+              alt="Beauty customization example with delicate freckles"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>Freckles</h3>
+          <p>
+            Delicate, natural-looking freckles that add
+            softness and character to your beauty effect.
+          </p>
+        </div>
+      </article>
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/trendy-freckles-before.jpg"
+              alt="Beauty customization example before trendy freckles"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/trendy-freckles-after.jpg"
+              alt="Beauty customization example with trendy freckles"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>Trendy Freckles</h3>
+          <p>
+            More noticeable freckles for a distinctive,
+            playful and trend-inspired aesthetic.
+          </p>
+        </div>
+      </article>
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/eye-colors-before.jpg"
+              alt="Beauty customization example before eye color change"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/eye-colors-after.jpg"
+              alt="Beauty customization example with a different eye color"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>Eye Colors</h3>
+          <p>
+            Explore different eye color possibilities,
+            from soft natural shades to more distinctive tones.
+          </p>
+        </div>
+      </article>
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/heterochromia-before.jpg"
+              alt="Beauty customization example before heterochromia"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/heterochromia-after.jpg"
+              alt="Beauty customization example with heterochromia"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>Heterochromia</h3>
+          <p>
+            Two different eye colors in one look.
+            Choose a unique shade for each eye.
+          </p>
+        </div>
+      </article>
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/lashes-before.jpg"
+              alt="Beauty customization example before lash enhancement"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/lashes-after.jpg"
+              alt="Beauty customization example with enhanced lashes"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>Lashes</h3>
+          <p>
+            Enhance your look with different lash aesthetics,
+            from soft definition to bold, dramatic styles.
+          </p>
+        </div>
+      </article>
+
+      <article class="custom-example">
+        <div class="custom-example-images">
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/beauty-details-before.jpg"
+              alt="Beauty customization example before additional details"
+              loading="lazy">
+            <span>Before</span>
+          </div>
+          <div class="custom-example-image">
+            <img src="assets/images/customizations/beauty-details-after.jpg"
+              alt="Beauty customization example with additional beauty details"
+              loading="lazy">
+            <span>After</span>
+          </div>
+        </div>
+        <div class="custom-example-info">
+          <h3>More Details</h3>
+          <p>
+            Combine different beauty elements and personal
+            touches to create a look that reflects your vision.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="custom-gallery-note">
+      This gallery is an inspiration showcase, not a product
+      catalogue. Every detail can be discussed and personalized
+      as part of a Custom Effect request.
+    </p>
+
+    <div class="custom-gallery-cta">
+      <a href="#order" class="btn">Create Your Custom Effect</a>
     </div>
   </div>
 </section>
@@ -1335,10 +1856,8 @@ section {
 <section class="founder" id="about">
   <div class="container founder-grid">
     <div class="founder-image">
-      <img
-        src="assets/images/IMG_7831%5B1%5D.JPG"
-        alt="Founder of LAASIAA BEAUTY"
-        loading="lazy">
+      <img src="assets/images/IMG_7831%5B1%5D.JPG"
+        alt="Founder of LAASIAA BEAUTY" loading="lazy">
     </div>
 
     <div class="founder-content">
@@ -1392,8 +1911,6 @@ section {
 
     <div class="pricing-grid">
 
-      <!-- BASIC -->
-
       <article class="price-card">
         <span class="price-tag">01 / One Custom Effect</span>
         <h3>Basic</h3>
@@ -1415,12 +1932,8 @@ section {
           <li>Complimentary revisions included</li>
         </ul>
 
-        <a href="#order" class="btn">
-          Choose Basic
-        </a>
+        <a href="#order" class="btn">Choose Basic</a>
       </article>
-
-      <!-- MULTI-STYLE -->
 
       <article class="price-card featured">
         <span class="price-tag">02 / Two Custom Effects</span>
@@ -1444,20 +1957,14 @@ section {
           <li>Complimentary revisions included</li>
         </ul>
 
-        <a href="#order" class="btn">
-          Choose Multi-Style
-        </a>
+        <a href="#order" class="btn">Choose Multi-Style</a>
       </article>
-
-      <!-- PREMIUM -->
 
       <article class="price-card">
         <span class="price-tag">03 / Original Face Style</span>
         <h3>Premium</h3>
 
-        <div class="price-value">
-          €100<small>+</small>
-        </div>
+        <div class="price-value">€100<small>+</small></div>
 
         <p class="price-subtitle">
           One original custom effect featuring
@@ -1476,9 +1983,7 @@ section {
           <li>Complimentary revisions included</li>
         </ul>
 
-        <a href="#order" class="btn">
-          Discuss Your Project
-        </a>
+        <a href="#order" class="btn">Discuss Your Project</a>
       </article>
 
     </div>
@@ -1863,11 +2368,8 @@ section {
         </div>
       </aside>
 
-      <form
-        class="order-form"
-        id="customOrderForm"
-        action="https://formspree.io/f/meakrgkv"
-        method="POST">
+      <form class="order-form" id="customOrderForm"
+        action="https://formspree.io/f/meakrgkv" method="POST">
 
         <div class="form-intro">
           <h3>Custom Effect Request</h3>
@@ -1877,47 +2379,29 @@ section {
           </p>
         </div>
 
-        <!-- CUSTOMER DETAILS -->
-
         <div class="form-row">
           <div class="form-field">
             <label for="customerName">Full Name *</label>
-            <input
-              type="text"
-              id="customerName"
-              name="Full Name"
-              placeholder="Your name"
-              required>
+            <input type="text" id="customerName"
+              name="Full Name" placeholder="Your name" required>
           </div>
 
           <div class="form-field">
             <label for="customerEmail">Email Address *</label>
-            <input
-              type="email"
-              id="customerEmail"
-              name="Email"
-              placeholder="your@email.com"
-              required>
+            <input type="email" id="customerEmail"
+              name="Email" placeholder="your@email.com" required>
           </div>
         </div>
 
         <div class="form-field">
           <label for="customerTikTok">TikTok Username</label>
-          <input
-            type="text"
-            id="customerTikTok"
-            name="TikTok Username"
-            placeholder="@username">
+          <input type="text" id="customerTikTok"
+            name="TikTok Username" placeholder="@username">
         </div>
-
-        <!-- PACKAGE SELECTION -->
 
         <div class="form-field">
           <label for="package">Choose Your Package *</label>
-          <select
-            id="package"
-            name="Selected Package"
-            required>
+          <select id="package" name="Selected Package" required>
             <option value="">Select a package</option>
             <option value="Basic - €35">Basic — €35</option>
             <option value="Multi-Style - €55">Multi-Style — €55</option>
@@ -1941,62 +2425,42 @@ section {
 
             <div class="face-choice-grid">
               <div class="face-choice">
-                <input
-                  type="radio"
-                  id="basicDoll"
-                  name="Basic Face Style"
-                  value="Doll Face">
+                <input type="radio" id="basicDoll"
+                  name="Basic Face Style" value="Doll Face">
                 <label for="basicDoll">Doll Face</label>
               </div>
 
               <div class="face-choice">
-                <input
-                  type="radio"
-                  id="basicBratz"
-                  name="Basic Face Style"
-                  value="Bratz Face">
+                <input type="radio" id="basicBratz"
+                  name="Basic Face Style" value="Bratz Face">
                 <label for="basicBratz">Bratz Face</label>
               </div>
 
               <div class="face-choice">
-                <input
-                  type="radio"
-                  id="basicCute"
-                  name="Basic Face Style"
-                  value="Cute Face">
+                <input type="radio" id="basicCute"
+                  name="Basic Face Style" value="Cute Face">
                 <label for="basicCute">Cute Face</label>
               </div>
 
               <div class="face-choice">
-                <input
-                  type="radio"
-                  id="basicBabe"
-                  name="Basic Face Style"
-                  value="Babe Face">
+                <input type="radio" id="basicBabe"
+                  name="Basic Face Style" value="Babe Face">
                 <label for="basicBabe">Babe Face</label>
               </div>
 
               <div class="face-choice">
-                <input
-                  type="radio"
-                  id="basicNatural"
-                  name="Basic Face Style"
-                  value="Natural Face">
+                <input type="radio" id="basicNatural"
+                  name="Basic Face Style" value="Natural Face">
                 <label for="basicNatural">Natural Face</label>
               </div>
             </div>
           </div>
 
           <div class="form-field">
-            <label for="basicCustomization">
-              Your Customizations *
-            </label>
-
-            <textarea
-              id="basicCustomization"
+            <label for="basicCustomization">Your Customizations *</label>
+            <textarea id="basicCustomization"
               name="Basic Customizations"
-              placeholder="Describe all the details you would like: eye color, lashes, freckles, aesthetic, decorative elements, visual inspiration and any other ideas..."
-            ></textarea>
+              placeholder="Describe all the details you would like: eye color, lashes, freckles, aesthetic, decorative elements, visual inspiration and any other ideas..."></textarea>
 
             <span class="form-helper">
               You are free to describe your ideas and
@@ -2019,13 +2483,8 @@ section {
           </div>
 
           <div class="form-field">
-            <label for="multiFirst">
-              First Effect — Face Style
-            </label>
-
-            <select
-              id="multiFirst"
-              name="Multi-Style First Face Style">
+            <label for="multiFirst">First Effect — Face Style</label>
+            <select id="multiFirst" name="Multi-Style First Face Style">
               <option value="">Choose a Face Style</option>
               <option value="Doll Face">Doll Face</option>
               <option value="Bratz Face">Bratz Face</option>
@@ -2037,25 +2496,15 @@ section {
           </div>
 
           <div class="form-field">
-            <label for="multiFirstDetails">
-              First Effect — Your Ideas *
-            </label>
-
-            <textarea
-              id="multiFirstDetails"
+            <label for="multiFirstDetails">First Effect — Your Ideas *</label>
+            <textarea id="multiFirstDetails"
               name="First Effect Details"
-              placeholder="Describe your first effect, including facial style, beauty details, colors, name, images, decorations and any other ideas..."
-            ></textarea>
+              placeholder="Describe your first effect, including facial style, beauty details, colors, name, images, decorations and any other ideas..."></textarea>
           </div>
 
           <div class="form-field">
-            <label for="multiSecond">
-              Second Effect — Face Style
-            </label>
-
-            <select
-              id="multiSecond"
-              name="Multi-Style Second Face Style">
+            <label for="multiSecond">Second Effect — Face Style</label>
+            <select id="multiSecond" name="Multi-Style Second Face Style">
               <option value="">Choose a Face Style</option>
               <option value="Doll Face">Doll Face</option>
               <option value="Bratz Face">Bratz Face</option>
@@ -2067,15 +2516,10 @@ section {
           </div>
 
           <div class="form-field">
-            <label for="multiSecondDetails">
-              Second Effect — Your Ideas *
-            </label>
-
-            <textarea
-              id="multiSecondDetails"
+            <label for="multiSecondDetails">Second Effect — Your Ideas *</label>
+            <textarea id="multiSecondDetails"
               name="Second Effect Details"
-              placeholder="Describe your second effect and all the details you would like..."
-            ></textarea>
+              placeholder="Describe your second effect and all the details you would like..."></textarea>
           </div>
 
           <p class="form-helper">
@@ -2097,51 +2541,31 @@ section {
           </div>
 
           <div class="form-field">
-            <label for="premiumConcept">
-              Your Original Concept *
-            </label>
-
-            <textarea
-              id="premiumConcept"
+            <label for="premiumConcept">Your Original Concept *</label>
+            <textarea id="premiumConcept"
               name="Premium Original Concept"
-              placeholder="Describe the face style you imagine. What makes it unique? What kind of aesthetic would you like to create?"
-            ></textarea>
+              placeholder="Describe the face style you imagine. What makes it unique? What kind of aesthetic would you like to create?"></textarea>
           </div>
 
           <div class="form-field">
-            <label for="premiumFace">
-              Facial Features *
-            </label>
-
-            <textarea
-              id="premiumFace"
+            <label for="premiumFace">Facial Features *</label>
+            <textarea id="premiumFace"
               name="Premium Facial Features"
-              placeholder="Describe your preferred face shape, proportions, nose, eyes, lips, facial features and other characteristics..."
-            ></textarea>
+              placeholder="Describe your preferred face shape, proportions, nose, eyes, lips, facial features and other characteristics..."></textarea>
           </div>
 
           <div class="form-field">
-            <label for="premiumDetails">
-              Beauty Details & Creative Ideas
-            </label>
-
-            <textarea
-              id="premiumDetails"
+            <label for="premiumDetails">Beauty Details & Creative Ideas</label>
+            <textarea id="premiumDetails"
               name="Premium Beauty Details"
-              placeholder="Describe colors, lashes, freckles, decorative elements, filter name, visual references and anything else you have in mind..."
-            ></textarea>
+              placeholder="Describe colors, lashes, freckles, decorative elements, filter name, visual references and anything else you have in mind..."></textarea>
           </div>
 
           <div class="form-field">
-            <label for="premiumReferences">
-              Inspiration & References
-            </label>
-
-            <textarea
-              id="premiumReferences"
+            <label for="premiumReferences">Inspiration & References</label>
+            <textarea id="premiumReferences"
               name="Premium References"
-              placeholder="Share links to images, Pinterest references, TikTok effects or other inspirations that can help explain your idea..."
-            ></textarea>
+              placeholder="Share links to images, Pinterest references, TikTok effects or other inspirations that can help explain your idea..."></textarea>
           </div>
 
           <p class="form-helper">
@@ -2152,23 +2576,13 @@ section {
           </p>
         </div>
 
-        <!-- ADDITIONAL INFORMATION -->
-
         <div class="form-field">
-          <label for="additionalInfo">
-            Additional Information
-          </label>
-
-          <textarea
-            id="additionalInfo"
-            name="Additional Information"
-            placeholder="Anything else you would like us to know?"
-          ></textarea>
+          <label for="additionalInfo">Additional Information</label>
+          <textarea id="additionalInfo" name="Additional Information"
+            placeholder="Anything else you would like us to know?"></textarea>
         </div>
 
-        <button
-          type="submit"
-          class="order-submit">
+        <button type="submit" class="order-submit">
           Submit Your Request
         </button>
 
@@ -2350,8 +2764,6 @@ section {
 }
 </style>
 
-<!-- CONTACT -->
-
 <section class="contact" id="contact">
   <div class="container contact-inner">
     <div class="contact-content">
@@ -2385,9 +2797,7 @@ section {
 
       <div class="contact-item">
         <span>Custom Effect Requests</span>
-        <a href="#order">
-          Start Your Project →
-        </a>
+        <a href="#order">Start Your Project →</a>
       </div>
 
       <div class="contact-item">
@@ -2399,8 +2809,6 @@ section {
     </div>
   </div>
 </section>
-
-<!-- FOOTER -->
 
 <footer class="footer">
   <div class="container">
@@ -2419,12 +2827,14 @@ section {
 
       <nav class="footer-nav">
         <a href="#home">Home</a>
+        <a href="#ready-to-order-preview">Ready-to-Order</a>
         <a href="#face-styles">Face Styles</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#customization-gallery">Customizations</a>
         <a href="#about">Founder</a>
         <a href="#pricing">Pricing</a>
         <a href="#order">Custom Effects</a>
-        <a href="ready-to-order.html">Ready-to-Order</a>
+        <a href="ready-to-order.html">Explore Collection</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -2443,10 +2853,7 @@ section {
   </div>
 </footer>
 
-<!-- JAVASCRIPT -->
-
 <script>
-
 /* MOBILE NAVIGATION */
 
 const menuToggle = document.getElementById("menuToggle");
@@ -2479,7 +2886,6 @@ const multiFields = document.getElementById("multiFields");
 const premiumFields = document.getElementById("premiumFields");
 
 function updatePackageFields() {
-
   const selectedPackage = packageSelect.value;
 
   const sections = [
@@ -2503,20 +2909,14 @@ function updatePackageFields() {
 
   if (selectedPackage === "Basic - €35") {
     activeSection = basicFields;
-    document.getElementById("basicDoll").required = true;
-    document.getElementById("basicCustomization").required = true;
   }
 
   if (selectedPackage === "Multi-Style - €55") {
     activeSection = multiFields;
-    document.getElementById("multiFirstDetails").required = true;
-    document.getElementById("multiSecondDetails").required = true;
   }
 
   if (selectedPackage === "Premium - from €100") {
     activeSection = premiumFields;
-    document.getElementById("premiumConcept").required = true;
-    document.getElementById("premiumFace").required = true;
   }
 
   if (activeSection) {
@@ -2547,7 +2947,6 @@ function updatePackageFields() {
 
 packageSelect.addEventListener("change", updatePackageFields);
 updatePackageFields();
-
 </script>
 
 </main>
