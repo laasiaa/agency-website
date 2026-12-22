@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -130,9 +129,7 @@ section{position:relative}
 .portfolio-content p{margin-top:22px;color:var(--muted);font-size:13px;line-height:1.9}
 .portfolio-stat{margin-top:35px;padding-top:25px;border-top:1px solid var(--border)}
 .portfolio-stat strong{display:block;color:var(--gold);font-family:var(--serif);font-size:clamp(48px,6vw,72px);font-weight:400;line-height:1}
-.portfolio-stat span{display:block;margin-top:12px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
-
-/* CUSTOMIZATION GALLERY */
+.portfolio-stat span{display:block;margin-top:12px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase}/* CUSTOMIZATION GALLERY */
 .custom-gallery{padding:120px 0;background:var(--white)}
 .custom-gallery-heading{display:grid;grid-template-columns:1fr .8fr;gap:65px;align-items:end;margin-bottom:55px}
 .custom-gallery-heading .section-heading{margin-top:18px}
@@ -243,6 +240,25 @@ section{position:relative}
 .order-submit{width:100%;min-height:57px;border:1px solid var(--gold);background:var(--gold);color:var(--black);font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;transition:.3s}
 .order-submit:hover{background:var(--black);color:var(--gold)}
 .form-privacy{color:var(--muted);font-size:10px;line-height:1.8}
+
+/* NEW ORDER FORM CONTROLS */
+.eyelash-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.eyelash-option{position:relative;min-width:0}
+.eyelash-option input{position:absolute;opacity:0;pointer-events:none}
+.eyelash-option label{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:10px 6px;border:1px solid #ded9ce;background:var(--white);cursor:pointer;text-align:center;transition:.2s}
+.eyelash-option input:checked+label{border-color:var(--gold);background:#eee8dc;box-shadow:inset 0 0 0 1px var(--gold)}
+.eyelash-option input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+.lash-preview{display:block;width:100%;max-width:105px;height:62px}
+.eyelash-option strong{font-size:9px;line-height:1.4;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.beauty-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-hint{margin-top:-3px;color:var(--muted);font-size:10px;line-height:1.7}
+.conditional-field{display:none}
+.conditional-field.visible{display:flex}
+@media(max-width:600px){
+  .eyelash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eyelash-option:last-child{grid-column:1/-1}
+  .beauty-choice-row{grid-template-columns:1fr}
+}
 
 /* CONTACT AND FOOTER */
 .contact{padding:110px 0;background:var(--ivory)}
@@ -493,9 +509,7 @@ section{position:relative}
       </div>
     </div>
   </div>
-</section>
-
-<section class="custom-gallery" id="customization-gallery">
+</section><section class="custom-gallery" id="customization-gallery">
   <div class="container">
     <div class="custom-gallery-heading">
       <div><span class="eyebrow">Explore the Details</span><h2 class="section-heading">Make it<br><span class="gold-text">uniquely yours.</span></h2></div>
@@ -544,7 +558,7 @@ section{position:relative}
           <li>One custom TikTok effect</li>
           <li>Choose one existing Face Style</li>
           <li>Choose your eye color, including heterochromia</li>
-          <li>Selected predefined beauty options</li>
+          <li>Personalized predefined beauty details</li>
           <li>No facial structure modifications</li>
           <li>No combination of Face Styles</li>
           <li>2 complimentary revisions</li>
@@ -575,8 +589,8 @@ section{position:relative}
         <div class="price-divider"></div>
         <ul class="price-features">
           <li>Two custom TikTok effects</li>
-          <li>Combine a maximum of two Face Styles for each effect</li>
-          <li>Mandatory detailed customization brief for each effect</li>
+          <li>Maximum two Face Styles for each effect</li>
+          <li>Independent customization brief for each effect</li>
           <li>Individual personalized name for each effect</li>
           <li>Separate reference image upload for each effect</li>
           <li>Proposed TikTok cover image for each effect, subject to approval</li>
@@ -634,15 +648,13 @@ section{position:relative}
   <div class="container">
     <div class="process-heading"><span class="eyebrow">How It Works</span><h2 class="section-heading">From your idea<br>to <span class="gold-text">your effect.</span></h2></div>
     <div class="process-grid">
-      <article class="process-step"><span class="process-number">01</span><h3>Choose Your Package</h3><p>Select Basic, Multi-Style or Premium according to the type of effect you want to create.</p></article>
+      <article class="process-step"><span class="process-number">01</span><h3>Choose Your Package</h3><p>Select the package that best matches the type of effect you want to create.</p></article>
       <article class="process-step"><span class="process-number">02</span><h3>Share Your Vision</h3><p>Tell us about your preferred styles, beauty details, visual references and personal ideas.</p></article>
       <article class="process-step"><span class="process-number">03</span><h3>Project Development</h3><p>Your project is developed according to the agreed creative direction and requirements.</p></article>
       <article class="process-step"><span class="process-number">04</span><h3>Your Custom Effect</h3><p>Your personalized TikTok effect is prepared and made available according to the agreed project.</p></article>
     </div>
   </div>
-</section>
-
-<section class="order" id="order">
+</section><section class="order" id="order">
   <div class="container">
     <div class="order-heading">
       <span class="eyebrow">Start Your Project</span>
@@ -662,14 +674,26 @@ section{position:relative}
       </aside>
 
       <form class="order-form" id="customOrderForm" action="https://formspree.io/f/meakrgkv" method="POST" enctype="multipart/form-data">
-        <div class="form-intro"><h3>Custom Effect Request</h3><p>Complete the form below to tell us what you would like to create.</p></div>
-
-        <div class="form-row">
-          <div class="form-field"><label for="customerName">Full Name *</label><input type="text" id="customerName" name="Full Name" placeholder="Your name" required></div>
-          <div class="form-field"><label for="customerEmail">Email Address *</label><input type="email" id="customerEmail" name="Email" placeholder="your@email.com" required></div>
+        <div class="form-intro">
+          <h3>Custom Effect Request</h3>
+          <p>Complete the form below to tell us what you would like to create.</p>
         </div>
 
-        <div class="form-field"><label for="customerTikTok">TikTok Username</label><input type="text" id="customerTikTok" name="TikTok Username" placeholder="@username"></div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="customerName">Full Name *</label>
+            <input type="text" id="customerName" name="Full Name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label for="customerEmail">Email Address *</label>
+            <input type="email" id="customerEmail" name="Email" placeholder="your@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="customerTikTok">TikTok Username</label>
+          <input type="text" id="customerTikTok" name="TikTok Username" placeholder="@username">
+        </div>
 
         <div class="form-field">
           <label for="package">Choose Your Package *</label>
@@ -685,7 +709,11 @@ section{position:relative}
 
         <!-- MINI -->
         <div class="form-section" id="miniFields">
-          <div class="form-section-title"><h4>MINI — €25</h4><p>Choose one existing Face Style and personalize it using the predefined options available in this package. Facial structure modifications and Face Style combinations are not included.</p></div>
+          <div class="form-section-title">
+            <h4>MINI — €25</h4>
+            <p>Choose one existing Face Style and personalize it using the available beauty options. Facial structure modifications and Face Style combinations are not included.</p>
+          </div>
+
           <div class="form-field">
             <span class="form-label">Choose One Face Style *</span>
             <div class="face-choice-grid">
@@ -696,9 +724,10 @@ section{position:relative}
               <div class="face-choice"><input type="radio" id="miniNatural" name="MINI Face Style" value="Natural Face"><label for="miniNatural">Natural Face</label></div>
             </div>
           </div>
+
           <div class="form-subsection">
             <h5>Eye Colors</h5>
-            <p>Choose the same eye color for both eyes or select two different colors for heterochromia.</p>
+            <p>Choose one color for both eyes or two different colors for heterochromia.</p>
             <div class="eye-mode">
               <label><input type="radio" name="MINI Eye Mode" value="same" checked> Same color</label>
               <label><input type="radio" name="MINI Eye Mode" value="different"> Different colors / Heterochromia</label>
@@ -708,147 +737,194 @@ section{position:relative}
               <div class="form-field"><label for="miniRightEye">Right Eye</label><select id="miniRightEye" name="MINI Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
             </div>
           </div>
-          <div class="form-field"><label for="miniBeauty">Available Beauty Options *</label><textarea id="miniBeauty" name="MINI Beauty Options" placeholder="Describe your preferred predefined beauty details, such as lashes, blush, freckles or other available options." data-required="true"></textarea></div>
-          <p class="revision-note">MINI includes 2 complimentary revisions. Facial structure modifications and combinations of multiple Face Styles are not included in this package.</p>
+
+          <div class="form-subsection">
+            <h5>Eyelash Type</h5>
+            <p>Choose one predefined eyelash style.</p>
+            <div class="eyelash-grid" data-lash-group="mini">
+              <div class="eyelash-option"><input type="radio" id="miniLash1" name="MINI Eyelash Type" value="Natural / No Added"><label for="miniLash1"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="miniLash2" name="MINI Eyelash Type" value="Soft"><label for="miniLash2"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="miniLash3" name="MINI Eyelash Type" value="Normal"><label for="miniLash3"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="miniLash4" name="MINI Eyelash Type" value="Cat"><label for="miniLash4"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="miniLash5" name="MINI Eyelash Type" value="Extra Volume"><label for="miniLash5"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/><path d="M18 42 L11 29 M31 36 L26 24 M45 31 L43 20 M59 29 L60 18 M73 31 L77 20 M86 36 L94 24" stroke="#282722" stroke-width="1.5"/></svg><strong>Extra Volume</strong></label></div>
+            </div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Freckles</h5>
+            <div class="form-field">
+              <label for="miniFreckles">Freckles Preference</label>
+              <select id="miniFreckles" name="MINI Freckles">
+                <option value="">Choose an option</option>
+                <option value="No freckles">No freckles</option>
+                <option value="Very subtle">Very subtle</option>
+                <option value="Soft and natural">Soft and natural</option>
+                <option value="Defined">Defined</option>
+                <option value="Visible / Doll-inspired">Visible / Doll-inspired</option>
+                <option value="Custom request">Custom request (explain below)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Blush</h5>
+            <div class="form-field">
+              <label for="miniBlush">Blush Preference</label>
+              <select id="miniBlush" name="MINI Blush">
+                <option value="">Choose an option</option>
+                <option value="No blush">No blush</option>
+                <option value="Soft blush">Soft blush</option>
+                <option value="Pink blush">Pink blush</option>
+                <option value="Peach blush">Peach blush</option>
+                <option value="Doll blush">Doll blush</option>
+                <option value="Custom shade">Custom shade (explain below)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="miniBeauty">Additional Beauty Details</label>
+            <textarea id="miniBeauty" name="MINI Beauty Details" placeholder="Describe any additional predefined beauty details you would like."></textarea>
+          </div>
+          <p class="revision-note">MINI includes 2 complimentary revisions. Facial structure modifications and combinations of multiple Face Styles are not included.</p>
         </div>
 
         <!-- BASIC -->
         <div class="form-section" id="basicFields">
-          <div class="form-section-title"><h4>BASIC — €35</h4><p>Choose one existing Face Style and personalize the beauty details. Minor facial feature modifications are permitted.</p></div>
+          <div class="form-section-title">
+            <h4>BASIC — €35</h4>
+            <p>Choose one existing Face Style and personalize the beauty details. Minor facial feature modifications are permitted.</p>
+          </div>
+
           <div class="form-field">
             <span class="form-label">Choose One Face Style *</span>
             <div class="face-choice-grid">
-              <div class="face-choice"><input type="radio" id="basicDoll" name="Basic Face Style" value="Doll Face" data-required="true"><label for="basicDoll">Doll Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicBratz" name="Basic Face Style" value="Bratz Face"><label for="basicBratz">Bratz Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicCute" name="Basic Face Style" value="Cute Face"><label for="basicCute">Cute Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicBabe" name="Basic Face Style" value="Babe Face"><label for="basicBabe">Babe Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicNatural" name="Basic Face Style" value="Natural Face"><label for="basicNatural">Natural Face</label></div>
+              <div class="face-choice"><input type="radio" id="basicDoll" name="BASIC Face Style" value="Doll Face" data-required="true"><label for="basicDoll">Doll Face</label></div>
+              <div class="face-choice"><input type="radio" id="basicBratz" name="BASIC Face Style" value="Bratz Face"><label for="basicBratz">Bratz Face</label></div>
+              <div class="face-choice"><input type="radio" id="basicCute" name="BASIC Face Style" value="Cute Face"><label for="basicCute">Cute Face</label></div>
+              <div class="face-choice"><input type="radio" id="basicBabe" name="BASIC Face Style" value="Babe Face"><label for="basicBabe">Babe Face</label></div>
+              <div class="face-choice"><input type="radio" id="basicNatural" name="BASIC Face Style" value="Natural Face"><label for="basicNatural">Natural Face</label></div>
             </div>
           </div>
+
           <div class="form-subsection">
-            <h5>Eye Colors</h5><p>Choose one color for both eyes or two different colors.</p>
-            <div class="eye-mode"><label><input type="radio" name="BASIC Eye Mode" value="same" checked> Same color</label><label><input type="radio" name="BASIC Eye Mode" value="different"> Different colors / Heterochromia</label></div>
+            <h5>Eye Colors</h5>
+            <p>Choose one color for both eyes or two different colors for heterochromia.</p>
+            <div class="eye-mode">
+              <label><input type="radio" name="BASIC Eye Mode" value="same" checked> Same color</label>
+              <label><input type="radio" name="BASIC Eye Mode" value="different"> Different colors / Heterochromia</label>
+            </div>
             <div class="form-row">
               <div class="form-field"><label for="basicLeftEye">Left Eye</label><select id="basicLeftEye" name="BASIC Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
               <div class="form-field"><label for="basicRightEye">Right Eye</label><select id="basicRightEye" name="BASIC Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
             </div>
           </div>
-          <div class="form-field"><label for="basicCustomization">Your Customizations *</label><textarea id="basicCustomization" name="Basic Customizations" placeholder="Describe your preferred beauty details, eye appearance, lashes, freckles, blush, aesthetic and any minor facial feature modifications you would like." data-required="true"></textarea></div>
-          <p class="revision-note">BASIC includes 3 complimentary revisions. Corrections needed because the work does not match the agreed specifications do not count as revisions.</p>
+
+          <div class="form-subsection">
+            <h5>Eyelash Type</h5>
+            <div class="eyelash-grid">
+              <div class="eyelash-option"><input type="radio" id="basicLash1" name="BASIC Eyelash Type" value="Natural / No Added"><label for="basicLash1"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="basicLash2" name="BASIC Eyelash Type" value="Soft"><label for="basicLash2"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="basicLash3" name="BASIC Eyelash Type" value="Normal"><label for="basicLash3"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="basicLash4" name="BASIC Eyelash Type" value="Cat"><label for="basicLash4"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="basicLash5" name="BASIC Eyelash Type" value="Extra Volume"><label for="basicLash5"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
+            </div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Freckles</h5>
+            <div class="form-field"><label for="basicFreckles">Freckles Preference</label><select id="basicFreckles" name="BASIC Freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Blush</h5>
+            <div class="form-field"><label for="basicBlush">Blush Style</label><select id="basicBlush" name="BASIC Blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
+            <div class="form-field"><label for="basicBlushIntensity">Blush Intensity</label><select id="basicBlushIntensity" name="BASIC Blush Intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option></select></div>
+          </div>
+
+          <div class="form-field"><label for="basicCustomization">Additional Customizations and Facial Details *</label><textarea id="basicCustomization" name="BASIC Customizations" data-required="true" placeholder="Describe your preferred aesthetic, minor facial modifications, eye appearance and any additional beauty details."></textarea></div>
+          <p class="revision-note">BASIC includes 3 complimentary revisions. Corrections needed because the work does not match the agreed specifications do not count as customer revisions.</p>
         </div>
 
-        <!-- MULTI STYLE: TWO INDEPENDENT EFFECTS -->
+        <!-- MULTI-STYLE AND TRIPLE SET EFFECTS ARE GENERATED FROM THIS TEMPLATE -->
         <div class="form-section" id="multiFields">
           <div class="form-section-title">
             <h4>MULTI-STYLE — €55</h4>
-            <p>This package includes TWO independent custom TikTok effects. Complete the details separately for each effect. Each effect can combine a maximum of two existing Face Styles.</p>
+            <p>This package includes TWO independent custom TikTok effects. Each effect has its own complete customization choices, reference image and optional cover proposal. Each can combine a maximum of two Face Styles.</p>
           </div>
-
-          <!-- MULTI EFFECT 1 -->
-          <div class="form-subsection">
-            <h5>Custom Effect 1</h5>
-            <p>Provide the creative direction and customization details for your first effect.</p>
-            <div class="form-field"><label for="multiName1">Effect 1 — Custom Name *</label><input id="multiName1" name="MULTI-STYLE Effect 1 Custom Name" type="text" placeholder="Your desired first effect name" data-required="true"></div>
-            <div class="form-field"><label for="multiFirst1">Effect 1 — Face Style 1 *</label><select id="multiFirst1" name="MULTI-STYLE Effect 1 Face Style 1" data-required="true"><option value="">Choose a Face Style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="multiSecond1">Effect 1 — Face Style 2 (Optional)</label><select id="multiSecond1" name="MULTI-STYLE Effect 1 Face Style 2"><option value="">No second style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-subsection">
-              <h5>Effect 1 — Eye Colors</h5>
-              <p>Choose the same color for both eyes or two different colors for heterochromia.</p>
-              <div class="eye-mode">
-                <label><input type="radio" name="MULTI Effect 1 Eye Mode" value="same" checked> Same color</label>
-                <label><input type="radio" name="MULTI Effect 1 Eye Mode" value="different"> Different colors / Heterochromia</label>
-              </div>
-              <div class="form-row">
-                <div class="form-field"><label for="multiLeftEye1">Left Eye</label><select id="multiLeftEye1" name="MULTI Effect 1 Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-                <div class="form-field"><label for="multiRightEye1">Right Eye</label><select id="multiRightEye1" name="MULTI Effect 1 Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-              </div>
-            </div>
-            <div class="form-field"><label for="multiDetails1">Effect 1 — Detailed Customization Brief *</label><textarea id="multiDetails1" name="MULTI-STYLE Effect 1 Detailed Brief" placeholder="Explain how you want the selected Face Styles to be combined. Describe the facial features, beauty details, proportions, colors and overall aesthetic." data-required="true"></textarea></div>
-            <div class="form-field"><label for="multiReference1">Effect 1 — Reference Image</label><input type="file" id="multiReference1" name="MULTI-STYLE Effect 1 Reference Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Upload an image that communicates the aesthetic or visual direction you want for your first effect. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-            <div class="form-field"><label for="multiCover1">Effect 1 — Proposed TikTok Cover Image</label><input type="file" id="multiCover1" name="MULTI-STYLE Effect 1 Proposed TikTok Cover Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Optional proposal for the public cover image of your first effect. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-          </div>
-
-          <!-- MULTI EFFECT 2 -->
-          <div class="form-subsection">
-            <h5>Custom Effect 2</h5>
-            <p>Provide a separate creative direction and customization brief for your second effect. It can have a completely different aesthetic from Effect 1.</p>
-            <div class="form-field"><label for="multiName2">Effect 2 — Custom Name *</label><input id="multiName2" name="MULTI-STYLE Effect 2 Custom Name" type="text" placeholder="Your desired second effect name" data-required="true"></div>
-            <div class="form-field"><label for="multiFirst2">Effect 2 — Face Style 1 *</label><select id="multiFirst2" name="MULTI-STYLE Effect 2 Face Style 1" data-required="true"><option value="">Choose a Face Style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="multiSecond2">Effect 2 — Face Style 2 (Optional)</label><select id="multiSecond2" name="MULTI-STYLE Effect 2 Face Style 2"><option value="">No second style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-subsection">
-              <h5>Effect 2 — Eye Colors</h5>
-              <p>Choose the same color for both eyes or two different colors for heterochromia.</p>
-              <div class="eye-mode">
-                <label><input type="radio" name="MULTI Effect 2 Eye Mode" value="same" checked> Same color</label>
-                <label><input type="radio" name="MULTI Effect 2 Eye Mode" value="different"> Different colors / Heterochromia</label>
-              </div>
-              <div class="form-row">
-                <div class="form-field"><label for="multiLeftEye2">Left Eye</label><select id="multiLeftEye2" name="MULTI Effect 2 Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-                <div class="form-field"><label for="multiRightEye2">Right Eye</label><select id="multiRightEye2" name="MULTI Effect 2 Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-              </div>
-            </div>
-            <div class="form-field"><label for="multiDetails2">Effect 2 — Detailed Customization Brief *</label><textarea id="multiDetails2" name="MULTI-STYLE Effect 2 Detailed Brief" placeholder="Explain how you want the selected Face Styles to be combined. Describe the facial features, beauty details, proportions, colors and overall aesthetic for your second effect." data-required="true"></textarea></div>
-            <div class="form-field"><label for="multiReference2">Effect 2 — Reference Image</label><input type="file" id="multiReference2" name="MULTI-STYLE Effect 2 Reference Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Upload an image that communicates the aesthetic or visual direction you want for your second effect. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-            <div class="form-field"><label for="multiCover2">Effect 2 — Proposed TikTok Cover Image</label><input type="file" id="multiCover2" name="MULTI-STYLE Effect 2 Proposed TikTok Cover Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Optional proposal for the public cover image of your second effect. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-          </div>
-
+          <div id="multiEffectsContainer"></div>
           <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
-          <p class="revision-note">MULTI-STYLE includes 5 complimentary revisions for the package. The package includes two separate custom TikTok effects. Corrections needed because the work does not match the specifications originally agreed do not count as customer revisions. Additional revisions require prior agreement and may involve an additional charge.</p>
+          <p class="revision-note">MULTI-STYLE includes 5 complimentary revisions for the package. Corrections needed because the work does not match the specifications originally agreed do not count as customer revisions. Additional revisions require prior agreement and may involve an additional charge.</p>
         </div>
 
-        <!-- TRIPLE SET -->
         <div class="form-section" id="tripleFields">
-          <div class="form-section-title"><h4>TRIPLE SET — €75</h4><p>Three independent effects. Complete each project separately, including its Face Styles, custom name, detailed description and image proposals.</p></div>
-
-          <div class="form-subsection">
-            <h5>Effect 1</h5>
-            <div class="form-field"><label for="tripleName1">Effect 1 Name *</label><input id="tripleName1" name="TRIPLE SET Effect 1 Name" placeholder="Name of your first effect" data-required="true"></div>
-            <div class="form-field"><label for="tripleStyle1a">Face Style 1 *</label><select id="tripleStyle1a" name="TRIPLE SET Effect 1 Face Style 1" data-required="true"><option value="">Choose a Face Style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleStyle1b">Face Style 2 (Optional)</label><select id="tripleStyle1b" name="TRIPLE SET Effect 1 Face Style 2"><option value="">No second style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleDetails1">Effect 1 — Detailed Description *</label><textarea id="tripleDetails1" name="TRIPLE SET Effect 1 Description" data-required="true" placeholder="Describe the combination, modifications, beauty details and aesthetic of your first effect."></textarea></div>
-            <div class="form-field"><label for="tripleReference1">Effect 1 — Reference Image</label><input type="file" id="tripleReference1" name="TRIPLE SET Effect 1 Reference Image" accept=".jpg,.jpeg,.png,.webp"></div>
-            <div class="form-field"><label for="tripleCover1">Effect 1 — Proposed TikTok Cover</label><input type="file" id="tripleCover1" name="TRIPLE SET Effect 1 Proposed Cover" accept=".jpg,.jpeg,.png,.webp"></div>
+          <div class="form-section-title">
+            <h4>TRIPLE SET — €75</h4>
+            <p>Three independent custom effects. Each effect has its own complete customization choices, reference image and optional cover proposal. Each can combine a maximum of two Face Styles.</p>
           </div>
-
-          <div class="form-subsection">
-            <h5>Effect 2</h5>
-            <div class="form-field"><label for="tripleName2">Effect 2 Name *</label><input id="tripleName2" name="TRIPLE SET Effect 2 Name" placeholder="Name of your second effect" data-required="true"></div>
-            <div class="form-field"><label for="tripleStyle2a">Face Style 1 *</label><select id="tripleStyle2a" name="TRIPLE SET Effect 2 Face Style 1" data-required="true"><option value="">Choose a Face Style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleStyle2b">Face Style 2 (Optional)</label><select id="tripleStyle2b" name="TRIPLE SET Effect 2 Face Style 2"><option value="">No second style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleDetails2">Effect 2 — Detailed Description *</label><textarea id="tripleDetails2" name="TRIPLE SET Effect 2 Description" data-required="true" placeholder="Describe the combination, modifications, beauty details and aesthetic of your second effect."></textarea></div>
-            <div class="form-field"><label for="tripleReference2">Effect 2 — Reference Image</label><input type="file" id="tripleReference2" name="TRIPLE SET Effect 2 Reference Image" accept=".jpg,.jpeg,.png,.webp"></div>
-            <div class="form-field"><label for="tripleCover2">Effect 2 — Proposed TikTok Cover</label><input type="file" id="tripleCover2" name="TRIPLE SET Effect 2 Proposed Cover" accept=".jpg,.jpeg,.png,.webp"></div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Effect 3</h5>
-            <div class="form-field"><label for="tripleName3">Effect 3 Name *</label><input id="tripleName3" name="TRIPLE SET Effect 3 Name" placeholder="Name of your third effect" data-required="true"></div>
-            <div class="form-field"><label for="tripleStyle3a">Face Style 1 *</label><select id="tripleStyle3a" name="TRIPLE SET Effect 3 Face Style 1" data-required="true"><option value="">Choose a Face Style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleStyle3b">Face Style 2 (Optional)</label><select id="tripleStyle3b" name="TRIPLE SET Effect 3 Face Style 2"><option value="">No second style</option><option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option></select></div>
-            <div class="form-field"><label for="tripleDetails3">Effect 3 — Detailed Description *</label><textarea id="tripleDetails3" name="TRIPLE SET Effect 3 Description" data-required="true" placeholder="Describe the combination, modifications, beauty details and aesthetic of your third effect."></textarea></div>
-            <div class="form-field"><label for="tripleReference3">Effect 3 — Reference Image</label><input type="file" id="tripleReference3" name="TRIPLE SET Effect 3 Reference Image" accept=".jpg,.jpeg,.png,.webp"></div>
-            <div class="form-field"><label for="tripleCover3">Effect 3 — Proposed TikTok Cover</label><input type="file" id="tripleCover3" name="TRIPLE SET Effect 3 Proposed Cover" accept=".jpg,.jpeg,.png,.webp"></div>
-          </div>
+          <div id="tripleEffectsContainer"></div>
           <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
-          <p class="revision-note">TRIPLE SET includes 5 complimentary revisions for the package. Each effect is an independent project with its own customization details.</p>
+          <p class="revision-note">TRIPLE SET includes 5 complimentary revisions for the package. Corrections needed because the work does not match the specifications originally agreed do not count as customer revisions.</p>
         </div>
 
         <!-- PREMIUM -->
         <div class="form-section" id="premiumFields">
-          <div class="form-section-title"><h4>PREMIUM — From €100</h4><p>Propose a completely original Face Style. This package is not based on combining the predefined Face Styles; the new concept is developed from your own creative direction.</p></div>
+          <div class="form-section-title">
+            <h4>PREMIUM — From €100</h4>
+            <p>Propose a completely original Face Style. This package is not based on combining the predefined Face Styles; the new concept is developed from your own creative direction.</p>
+          </div>
+
           <div class="form-field"><label for="premiumName">Custom Effect Name *</label><input id="premiumName" name="PREMIUM Custom Effect Name" placeholder="Your desired effect name" data-required="true"></div>
           <div class="form-field"><label for="premiumConcept">Your Original Concept *</label><textarea id="premiumConcept" name="PREMIUM Original Concept" data-required="true" placeholder="Describe the original Face Style you imagine. What makes it unique? What aesthetic would you like to create?"></textarea></div>
           <div class="form-field"><label for="premiumFace">Facial Features *</label><textarea id="premiumFace" name="PREMIUM Facial Features" data-required="true" placeholder="Describe your preferred face shape, proportions, nose, eyes, lips and other facial characteristics."></textarea></div>
-          <div class="form-field"><label for="premiumDetails">Beauty Details and Creative Ideas</label><textarea id="premiumDetails" name="PREMIUM Beauty Details" placeholder="Describe colors, lashes, freckles, blush, decorative elements and other details."></textarea></div>
+
+          <div class="form-subsection">
+            <h5>Eye Colors</h5>
+            <div class="eye-mode">
+              <label><input type="radio" name="PREMIUM Eye Mode" value="same" checked> Same color</label>
+              <label><input type="radio" name="PREMIUM Eye Mode" value="different"> Different colors / Heterochromia</label>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label for="premiumLeftEye">Left Eye</label><select id="premiumLeftEye" name="PREMIUM Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
+              <div class="form-field"><label for="premiumRightEye">Right Eye</label><select id="premiumRightEye" name="PREMIUM Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
+            </div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Eyelash Type</h5>
+            <div class="eyelash-grid">
+              <div class="eyelash-option"><input type="radio" id="premiumLash1" name="PREMIUM Eyelash Type" value="Natural / No Added"><label for="premiumLash1"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="premiumLash2" name="PREMIUM Eyelash Type" value="Soft"><label for="premiumLash2"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="premiumLash3" name="PREMIUM Eyelash Type" value="Normal"><label for="premiumLash3"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="premiumLash4" name="PREMIUM Eyelash Type" value="Cat"><label for="premiumLash4"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
+              <div class="eyelash-option"><input type="radio" id="premiumLash5" name="PREMIUM Eyelash Type" value="Extra Volume"><label for="premiumLash5"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
+            </div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Freckles</h5>
+            <div class="form-field"><label for="premiumFreckles">Freckles Preference</label><select id="premiumFreckles" name="PREMIUM Freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
+          </div>
+
+          <div class="form-subsection">
+            <h5>Blush</h5>
+            <div class="form-field"><label for="premiumBlush">Blush Style</label><select id="premiumBlush" name="PREMIUM Blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
+            <div class="form-field"><label for="premiumBlushIntensity">Blush Intensity</label><select id="premiumBlushIntensity" name="PREMIUM Blush Intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option><option>Intense</option></select></div>
+          </div>
+
+          <div class="form-field"><label for="premiumDetails">Additional Beauty Details *</label><textarea id="premiumDetails" name="PREMIUM Beauty Details" data-required="true" placeholder="Describe colors, makeup, lashes, freckles, blush, decorative elements and other details of your original design."></textarea></div>
           <div class="form-field"><label for="premiumReferences">Inspiration and References</label><textarea id="premiumReferences" name="PREMIUM Inspiration References" placeholder="Share links or describe visual references that can help explain your idea."></textarea></div>
-          <div class="form-field"><label for="premiumReference">Reference Image</label><input type="file" id="premiumReference" name="PREMIUM Reference Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Upload an image that communicates your desired aesthetic. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-          <div class="form-field"><label for="premiumCover">Proposed TikTok Cover Image</label><input type="file" id="premiumCover" name="PREMIUM Proposed TikTok Cover Image" accept=".jpg,.jpeg,.png,.webp"></div>
+          <div class="form-field"><label for="premiumReference">Reference Image</label><input type="file" id="premiumReference" name="PREMIUM Reference Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">JPG, PNG or WEBP. Maximum 10 MB.</span></div>
+          <div class="form-field"><label for="premiumCover">Proposed TikTok Cover Image</label><input type="file" id="premiumCover" name="PREMIUM Proposed TikTok Cover Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Optional proposed cover image. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
           <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
           <p class="form-helper">Premium projects are discussed individually. The final price is agreed according to the complexity of the original facial design before development begins.</p>
           <p class="revision-note">PREMIUM includes 5 complimentary revisions.</p>
         </div>
 
-        <div class="form-field"><label for="additionalInfo">Additional Information</label><textarea id="additionalInfo" name="Additional Information" placeholder="Anything else you would like us to know?"></textarea></div>
+        <div class="form-field">
+          <label for="additionalInfo">Additional Information</label>
+          <textarea id="additionalInfo" name="Additional Information" placeholder="Anything else you would like us to know?"></textarea>
+        </div>
 
         <button type="submit" class="order-submit">Submit Your Request</button>
         <p class="form-privacy">By submitting this form, you are sending a project inquiry. Submission does not constitute payment or confirmation of an order. Project details, availability and any applicable additional costs will be discussed before work begins.</p>
@@ -857,7 +933,92 @@ section{position:relative}
   </div>
 </section>
 
-<section class="contact" id="contact">
+<!-- TEMPLATE: EACH MULTI-STYLE / TRIPLE SET EFFECT -->
+<template id="effectTemplate">
+  <div class="form-subsection effect-card">
+    <h5 class="effect-heading">Custom Effect</h5>
+    <p>Customize this effect independently. Its choices will not affect the other effects in your package.</p>
+
+    <div class="form-field">
+      <label class="effect-name-label">Custom Effect Name *</label>
+      <input type="text" class="effect-name" data-required="true" placeholder="Your desired effect name">
+    </div>
+
+    <div class="form-field">
+      <label class="effect-style1-label">Face Style 1 *</label>
+      <select class="effect-style1" data-required="true">
+        <option value="">Choose a Face Style</option>
+        <option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label class="effect-style2-label">Face Style 2 (Optional)</label>
+      <select class="effect-style2">
+        <option value="">No second style</option>
+        <option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option>
+      </select>
+    </div>
+
+    <div class="form-field conditional-field">
+      <label class="combination-label">Describe the Face Style Combination *</label>
+      <textarea class="effect-combination" placeholder="Explain how you want the two Face Styles to be combined."></textarea>
+      <span class="form-helper">This description becomes required only when you select a second Face Style.</span>
+    </div>
+
+    <div class="form-subsection">
+      <h5 class="effect-eye-heading">Eye Colors</h5>
+      <p>Choose the same color for both eyes or two different colors for heterochromia.</p>
+      <div class="eye-mode">
+        <label><input type="radio" class="effect-eye-same" value="same" checked> Same color</label>
+        <label><input type="radio" class="effect-eye-different" value="different"> Different colors / Heterochromia</label>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label class="effect-left-label">Left Eye</label><select class="effect-left-eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
+        <div class="form-field"><label class="effect-right-label">Right Eye</label><select class="effect-right-eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
+      </div>
+    </div>
+
+    <div class="form-subsection">
+      <h5>Eyelash Type</h5>
+      <div class="eyelash-grid">
+        <div class="eyelash-option"><input type="radio" class="lash-natural" value="Natural / No Added"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
+        <div class="eyelash-option"><input type="radio" class="lash-soft" value="Soft"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
+        <div class="eyelash-option"><input type="radio" class="lash-normal" value="Normal"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
+        <div class="eyelash-option"><input type="radio" class="lash-cat" value="Cat"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
+        <div class="eyelash-option"><input type="radio" class="lash-volume" value="Extra Volume"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
+      </div>
+    </div>
+
+    <div class="form-subsection">
+      <h5>Freckles</h5>
+      <div class="form-field"><label class="freckles-label">Freckles Preference</label><select class="effect-freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
+    </div>
+
+    <div class="form-subsection">
+      <h5>Blush</h5>
+      <div class="form-field"><label class="blush-label">Blush Style</label><select class="effect-blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
+      <div class="form-field"><label class="intensity-label">Blush Intensity</label><select class="effect-intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option><option>Intense</option></select></div>
+    </div>
+
+    <div class="form-field">
+      <label class="details-label">Detailed Customization Brief *</label>
+      <textarea class="effect-details" data-required="true" placeholder="Describe the facial features, beauty details, proportions, colors and overall aesthetic you want for this effect."></textarea>
+    </div>
+
+    <div class="form-field">
+      <label class="reference-label">Reference Image</label>
+      <input type="file" class="effect-reference" accept=".jpg,.jpeg,.png,.webp">
+      <span class="form-helper">JPG, PNG or WEBP. Maximum 10 MB.</span>
+    </div>
+
+    <div class="form-field">
+      <label class="cover-label">Proposed TikTok Cover Image</label>
+      <input type="file" class="effect-cover" accept=".jpg,.jpeg,.png,.webp">
+      <span class="form-helper">Optional proposal. JPG, PNG or WEBP. Maximum 10 MB.</span>
+    </div>
+  </div>
+</template><section class="contact" id="contact">
   <div class="container contact-inner">
     <div class="contact-content">
       <span class="eyebrow">Get In Touch</span>
@@ -913,8 +1074,10 @@ document.querySelectorAll("#mainNav a").forEach(function(link) {
 /* CURRENT YEAR */
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-/* DYNAMIC PACKAGE SECTIONS */
+/* PACKAGE SECTIONS */
 const packageSelect = document.getElementById("package");
+const orderForm = document.getElementById("customOrderForm");
+
 const formSections = {
   "MINI - €25": document.getElementById("miniFields"),
   "BASIC - €35": document.getElementById("basicFields"),
@@ -923,43 +1086,206 @@ const formSections = {
   "PREMIUM - from €100": document.getElementById("premiumFields")
 };
 
-function updatePackageFields() {
-  Object.values(formSections).forEach(function(section) {
-    section.classList.remove("active");
-    section.querySelectorAll("input,select,textarea").forEach(function(field) {
-      field.disabled = true;
-      field.required = false;
+/* EFFECT TEMPLATE GENERATOR */
+function generateEffectCards(containerId, count, packageName) {
+  const container = document.getElementById(containerId);
+  const template = document.getElementById("effectTemplate");
+
+  if (!container || !template) return;
+
+  container.innerHTML = "";
+
+  for (let index = 1; index <= count; index++) {
+    const number = index;
+    const clone = template.content.cloneNode(true);
+    const card = clone.querySelector(".effect-card");
+
+    card.dataset.effectNumber = number;
+    card.querySelector(".effect-heading").textContent = "Custom Effect " + number;
+
+    const prefix = packageName + " Effect " + number;
+
+    function setField(selector, id, name, labelText) {
+      const field = card.querySelector(selector);
+      if (!field) return;
+
+      field.id = id;
+      field.name = name;
+
+      const label = field.closest(".form-field").querySelector("label");
+      if (label) {
+        label.htmlFor = id;
+        if (labelText) label.textContent = labelText;
+      }
+    }
+
+    setField(
+      ".effect-name",
+      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Name" + number,
+      prefix + " Custom Name",
+      "Effect " + number + " — Custom Name *"
+    );
+
+    setField(
+      ".effect-style1",
+      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Style1" + number,
+      prefix + " Face Style 1",
+      "Effect " + number + " — Face Style 1 *"
+    );
+
+    setField(
+      ".effect-style2",
+      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Style2" + number,
+      prefix + " Face Style 2",
+      "Effect " + number + " — Face Style 2 (Optional)"
+    );
+
+    const combination = card.querySelector(".effect-combination");
+    combination.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Combination" + number;
+    combination.name = prefix + " Face Style Combination";
+
+    const combinationLabel = card.querySelector(".combination-label");
+    combinationLabel.htmlFor = combination.id;
+
+    const combinationField = combination.closest(".conditional-field");
+    combinationField.querySelector("label").textContent =
+      "Effect " + number + " — Describe the Face Style Combination *";
+
+    const same = card.querySelector(".effect-eye-same");
+    const different = card.querySelector(".effect-eye-different");
+    const eyeGroupName = prefix + " Eye Mode";
+
+    same.name = eyeGroupName;
+    different.name = eyeGroupName;
+
+    const eyeLeft = card.querySelector(".effect-left-eye");
+    const eyeRight = card.querySelector(".effect-right-eye");
+
+    eyeLeft.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "LeftEye" + number;
+    eyeRight.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "RightEye" + number;
+    eyeLeft.name = prefix + " Left Eye";
+    eyeRight.name = prefix + " Right Eye";
+
+    card.querySelector(".effect-left-label").htmlFor = eyeLeft.id;
+    card.querySelector(".effect-right-label").htmlFor = eyeRight.id;
+
+    const lashOptions = [
+      ["lash-natural", "Natural / No Added"],
+      ["lash-soft", "Soft"],
+      ["lash-normal", "Normal"],
+      ["lash-cat", "Cat"],
+      ["lash-volume", "Extra Volume"]
+    ];
+
+    lashOptions.forEach(function(option, lashIndex) {
+      const input = card.querySelector("." + option[0]);
+      const label = input.closest("label");
+      const inputId = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") +
+        "Lash" + number + "_" + (lashIndex + 1);
+
+      input.id = inputId;
+      input.name = prefix + " Eyelash Type";
+      input.value = option[1];
+      label.htmlFor = inputId;
     });
-  });
 
-  const activeSection = formSections[packageSelect.value];
-  if (!activeSection) {
-    refreshAllEyeSelectors();
-    return;
+    const freckles = card.querySelector(".effect-freckles");
+    freckles.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Freckles" + number;
+    freckles.name = prefix + " Freckles";
+    card.querySelector(".freckles-label").htmlFor = freckles.id;
+
+    const blush = card.querySelector(".effect-blush");
+    blush.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Blush" + number;
+    blush.name = prefix + " Blush";
+    card.querySelector(".blush-label").htmlFor = blush.id;
+
+    const intensity = card.querySelector(".effect-intensity");
+    intensity.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Intensity" + number;
+    intensity.name = prefix + " Blush Intensity";
+    card.querySelector(".intensity-label").htmlFor = intensity.id;
+
+    const details = card.querySelector(".effect-details");
+    details.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Details" + number;
+    details.name = prefix + " Detailed Customization Brief";
+    card.querySelector(".details-label").htmlFor = details.id;
+
+    const reference = card.querySelector(".effect-reference");
+    reference.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Reference" + number;
+    reference.name = prefix + " Reference Image";
+    card.querySelector(".reference-label").htmlFor = reference.id;
+
+    const cover = card.querySelector(".effect-cover");
+    cover.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Cover" + number;
+    cover.name = prefix + " Proposed TikTok Cover Image";
+    card.querySelector(".cover-label").htmlFor = cover.id;
+
+    const eyeHeading = card.querySelector(".effect-eye-heading");
+    eyeHeading.textContent = "Effect " + number + " — Eye Colors";
+
+    container.appendChild(clone);
+
+    const insertedCard = container.querySelector(
+      '.effect-card[data-effect-number="' + number + '"]'
+    );
+
+    setupEffectCard(insertedCard);
   }
-
-  activeSection.classList.add("active");
-
-  activeSection.querySelectorAll("input,select,textarea").forEach(function(field) {
-    field.disabled = false;
-    field.required = field.dataset.required === "true";
-  });
-
-  refreshAllEyeSelectors();
 }
 
-packageSelect.addEventListener("change", updatePackageFields);
-updatePackageFields();
+/* INDEPENDENT EYE AND FACE-STYLE SETTINGS */
+function setupEffectCard(card) {
+  const same = card.querySelector(".effect-eye-same");
+  const different = card.querySelector(".effect-eye-different");
+  const left = card.querySelector(".effect-left-eye");
+  const right = card.querySelector(".effect-right-eye");
 
-/* EYE COLOR: SAME OR HETEROCHROMIA */
-const eyeSelectorConfigs = [
-  ["miniFields", "MINI Eye Mode", "miniLeftEye", "miniRightEye"],
-  ["basicFields", "BASIC Eye Mode", "basicLeftEye", "basicRightEye"],
-  ["multiFields", "MULTI Effect 1 Eye Mode", "multiLeftEye1", "multiRightEye1"],
-  ["multiFields", "MULTI Effect 2 Eye Mode", "multiLeftEye2", "multiRightEye2"]
-];
+  const style2 = card.querySelector(".effect-style2");
+  const combinationField = card.querySelector(".conditional-field");
+  const combination = card.querySelector(".effect-combination");
 
-function setupEyeSelector(sectionId, modeName, leftId, rightId) {
+  function updateEyes() {
+    const isDifferent = different.checked;
+
+    right.disabled = !isDifferent;
+    right.required = isDifferent;
+
+    if (!isDifferent) {
+      right.value = left.value;
+    }
+  }
+
+  left.addEventListener("change", function() {
+    if (same.checked) {
+      right.value = left.value;
+    }
+  });
+
+  same.addEventListener("change", updateEyes);
+  different.addEventListener("change", updateEyes);
+
+  function updateCombination() {
+    const hasSecondStyle = Boolean(style2.value);
+
+    combinationField.classList.toggle("visible", hasSecondStyle);
+    combination.required = hasSecondStyle;
+
+    if (!hasSecondStyle) {
+      combination.value = "";
+    }
+  }
+
+  style2.addEventListener("change", updateCombination);
+
+  updateEyes();
+  updateCombination();
+}
+
+/* CREATE INDEPENDENT EFFECTS */
+generateEffectCards("multiEffectsContainer", 2, "MULTI-STYLE");
+generateEffectCards("tripleEffectsContainer", 3, "TRIPLE SET");
+
+/* EYE SELECTORS FOR MINI, BASIC AND PREMIUM */
+function setupStandardEyeSelector(sectionId, modeName, leftId, rightId) {
   const section = document.getElementById(sectionId);
   const left = document.getElementById(leftId);
   const right = document.getElementById(rightId);
@@ -968,13 +1294,12 @@ function setupEyeSelector(sectionId, modeName, leftId, rightId) {
 
   const modes = section.querySelectorAll('input[name="' + modeName + '"]');
 
-  function updateEyeMode() {
+  function update() {
     const selected = section.querySelector('input[name="' + modeName + '"]:checked');
     const different = selected && selected.value === "different";
-    const sectionIsActive = section.classList.contains("active");
 
-    right.disabled = !sectionIsActive || !different;
-    right.required = sectionIsActive && Boolean(different);
+    right.disabled = !different;
+    right.required = Boolean(different);
 
     if (!different) {
       right.value = left.value;
@@ -989,36 +1314,99 @@ function setupEyeSelector(sectionId, modeName, leftId, rightId) {
   });
 
   modes.forEach(function(mode) {
-    mode.addEventListener("change", updateEyeMode);
+    mode.addEventListener("change", update);
   });
 
-  updateEyeMode();
+  update();
 }
 
-eyeSelectorConfigs.forEach(function(config) {
-  setupEyeSelector(config[0], config[1], config[2], config[3]);
-});
+setupStandardEyeSelector("miniFields", "MINI Eye Mode", "miniLeftEye", "miniRightEye");
+setupStandardEyeSelector("basicFields", "BASIC Eye Mode", "basicLeftEye", "basicRightEye");
+setupStandardEyeSelector("premiumFields", "PREMIUM Eye Mode", "premiumLeftEye", "premiumRightEye");
 
-function refreshAllEyeSelectors() {
-  eyeSelectorConfigs.forEach(function(config) {
+/* DYNAMIC PACKAGE VISIBILITY AND REQUIRED FIELDS */
+function updatePackageFields() {
+  Object.values(formSections).forEach(function(section) {
+    section.classList.remove("active");
+
+    section.querySelectorAll("input, select, textarea").forEach(function(field) {
+      field.disabled = true;
+      field.required = false;
+    });
+  });
+
+  const activeSection = formSections[packageSelect.value];
+
+  if (!activeSection) return;
+
+  activeSection.classList.add("active");
+
+  activeSection.querySelectorAll("input, select, textarea").forEach(function(field) {
+    field.disabled = false;
+    field.required = field.dataset.required === "true";
+  });
+
+  /* Reapply conditional fields after enabling the selected package. */
+  activeSection.querySelectorAll(".effect-card").forEach(function(card) {
+    const style2 = card.querySelector(".effect-style2");
+    const combination = card.querySelector(".effect-combination");
+    const combinationField = card.querySelector(".conditional-field");
+
+    if (style2 && combination) {
+      const hasSecond = Boolean(style2.value);
+      combinationField.classList.toggle("visible", hasSecond);
+      combination.disabled = !hasSecond;
+      combination.required = hasSecond;
+    }
+
+    const same = card.querySelector(".effect-eye-same");
+    const right = card.querySelector(".effect-right-eye");
+
+    if (same && right) {
+      right.disabled = card.querySelector(".effect-eye-different").checked === false;
+    }
+  });
+
+  activeSection.querySelectorAll(".effect-card").forEach(function(card) {
+    const right = card.querySelector(".effect-right-eye");
+    const different = card.querySelector(".effect-eye-different");
+
+    if (right && different) {
+      right.disabled = !different.checked;
+      right.required = different.checked;
+      if (!different.checked) {
+        right.value = card.querySelector(".effect-left-eye").value;
+      }
+    }
+  });
+
+  const standardEyeConfigs = [
+    ["miniFields", "MINI Eye Mode", "miniLeftEye", "miniRightEye"],
+    ["basicFields", "BASIC Eye Mode", "basicLeftEye", "basicRightEye"],
+    ["premiumFields", "PREMIUM Eye Mode", "premiumLeftEye", "premiumRightEye"]
+  ];
+
+  standardEyeConfigs.forEach(function(config) {
     const section = document.getElementById(config[0]);
     const left = document.getElementById(config[2]);
     const right = document.getElementById(config[3]);
+
     if (!section || !left || !right) return;
 
     const selected = section.querySelector('input[name="' + config[1] + '"]:checked');
     const different = selected && selected.value === "different";
-    const active = section.classList.contains("active");
 
-    right.disabled = !active || !different;
-    right.required = active && Boolean(different);
+    right.disabled = !different;
+    right.required = Boolean(different);
 
     if (!different) right.value = left.value;
   });
 }
 
+packageSelect.addEventListener("change", updatePackageFields);
+updatePackageFields();
+
 /* FILE VALIDATION */
-const orderForm = document.getElementById("customOrderForm");
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 
@@ -1043,20 +1431,49 @@ function validateFile(input) {
   return true;
 }
 
-orderForm.querySelectorAll('input[type="file"]').forEach(function(input) {
-  input.addEventListener("change", function() {
-    validateFile(input);
-  });
+orderForm.addEventListener("change", function(event) {
+  if (event.target.matches('input[type="file"]')) {
+    validateFile(event.target);
+  }
 });
 
+/* FACE STYLE COMBINATION VALIDATION */
+function validateEffectStylePairs(activeSection) {
+  const cards = activeSection.querySelectorAll(".effect-card");
+
+  for (const card of cards) {
+    const first = card.querySelector(".effect-style1");
+    const second = card.querySelector(".effect-style2");
+
+    if (second.value && first.value === second.value) {
+      alert("Please select two different Face Styles for each effect, or leave Face Style 2 empty.");
+      second.focus();
+      return false;
+    }
+
+    if (second.value && !card.querySelector(".effect-combination").value.trim()) {
+      alert("Please describe how the two selected Face Styles should be combined.");
+      card.querySelector(".effect-combination").focus();
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/* FINAL FORM VALIDATION */
 orderForm.addEventListener("submit", function(event) {
-  const activeSection = Object.values(formSections).find(function(section) {
-    return section.classList.contains("active");
-  });
+  const activeSection = formSections[packageSelect.value];
 
-  if (!activeSection) return;
+  if (!activeSection) {
+    event.preventDefault();
+    alert("Please select a package before submitting your request.");
+    packageSelect.focus();
+    return;
+  }
 
-  const fileInputs = activeSection.querySelectorAll('input[type="file"]');
+  /* Only validate files belonging to the selected package. */
+  const fileInputs = activeSection.querySelectorAll('input[type="file"]:not(:disabled)');
 
   for (const input of fileInputs) {
     if (!validateFile(input)) {
@@ -1065,55 +1482,15 @@ orderForm.addEventListener("submit", function(event) {
       return;
     }
   }
-});
 
-/* FACE STYLE COMBINATION VALIDATION */
-function validateDifferentStyles(selectA, selectB) {
-  const first = document.getElementById(selectA);
-  const second = document.getElementById(selectB);
-
-  if (!first || !second) return true;
-  if (!second.value) return true;
-
-  if (first.value === second.value) {
-    alert("Please select two different Face Styles, or leave Face Style 2 empty.");
-    second.focus();
-    return false;
-  }
-
-  return true;
-}
-
-orderForm.addEventListener("submit", function(event) {
-  const multiActive = formSections["MULTI-STYLE - €55"].classList.contains("active");
-  const tripleActive = formSections["TRIPLE SET - €75"].classList.contains("active");
-
-  if (multiActive) {
-    const pairs = [
-      ["multiFirst1", "multiSecond1"],
-      ["multiFirst2", "multiSecond2"]
-    ];
-
-    for (const pair of pairs) {
-      if (!validateDifferentStyles(pair[0], pair[1])) {
-        event.preventDefault();
-        return;
-      }
-    }
-  }
-
-  if (tripleActive) {
-    const pairs = [
-      ["tripleStyle1a", "tripleStyle1b"],
-      ["tripleStyle2a", "tripleStyle2b"],
-      ["tripleStyle3a", "tripleStyle3b"]
-    ];
-
-    for (const pair of pairs) {
-      if (!validateDifferentStyles(pair[0], pair[1])) {
-        event.preventDefault();
-        return;
-      }
+  /* Validate independent Face Style combinations in MULTI and TRIPLE. */
+  if (
+    packageSelect.value === "MULTI-STYLE - €55" ||
+    packageSelect.value === "TRIPLE SET - €75"
+  ) {
+    if (!validateEffectStylePairs(activeSection)) {
+      event.preventDefault();
+      return;
     }
   }
 });
