@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -790,9 +791,16 @@ section{position:relative}
 
           <div class="form-field">
             <label for="miniBeauty">Additional Beauty Details</label>
-            <textarea id="miniBeauty" name="MINI Beauty Details" placeholder="Describe any additional beauty details you would like."></textarea>
+            <textarea id="miniBeauty" name="MINI Beauty Details" placeholder="Describe any additional beauty details you would like. Keep in mind that MINI includes predefined options and does not include facial structure modifications or combinations of Face Styles."></textarea>
+            <span class="form-helper">Optional. Use this field only for small details that are not already covered by the selections above.</span>
           </div>
-          <p class="revision-note">MINI includes 2 complimentary revisions. Facial structure modifications and combinations of multiple Face Styles are not included.</p>
+
+          <div class="form-field">
+            <label for="miniReference">Reference Image</label>
+            <input type="file" id="miniReference" name="MINI Reference Image" accept=".jpg,.jpeg,.png,.webp">
+            <span class="form-helper">Optional. Upload one image that helps communicate your preferred aesthetic. JPG, PNG or WEBP. Maximum 10 MB.</span>
+          </div>
+          <p class="revision-note">MINI includes 2 complimentary revisions. Facial structure modifications and combinations of multiple Face Styles are not included. Corrections needed to match the specifications submitted in this form do not count as revisions.</p>
         </div>
 
         <!-- BASIC -->
@@ -1005,6 +1013,7 @@ section{position:relative}
       <h5>Blush</h5>
       <div class="form-field"><label class="blush-label">Blush Style</label><select class="effect-blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
       <div class="form-field"><label class="intensity-label">Blush Intensity</label><select class="effect-intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option><option>Intense</option></select></div>
+
     </div>
 
     <div class="form-field">      <label class="details-label">Detailed Customization Brief *</label>
@@ -1513,3 +1522,13 @@ orderForm.addEventListener("submit", function(event) {
 </main>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
