@@ -207,107 +207,97 @@ section{position:relative}
 .order-aside p{margin-top:18px;color:#b7b0a2;font-size:12px;line-height:1.9}
 .order-aside-line{height:1px;margin:30px 0;background:rgba(181,155,112,.35)}
 .order-aside-contact{color:var(--gold-light);font-size:11px;line-height:2}
-.order-form{display:flex;flex-direction:column;gap:25px}
+.order-form{display:flex;flex-direction:column;gap:25px;min-width:0}
 .form-intro{padding-bottom:22px;border-bottom:1px solid var(--border)}
 .form-intro h3{font-family:var(--serif);font-size:30px;font-weight:400}
 .form-intro p{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.8}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .form-field{display:flex;flex-direction:column;gap:9px;min-width:0}
 .form-field label,.form-label{color:var(--text);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-.form-field input,.form-field select,.form-field textarea{width:100%;min-height:49px;padding:13px 15px;border:1px solid #ded9ce;border-radius:0;outline:none;background:#fffefa;color:var(--text);font-size:12px;transition:border-color .25s}
+.form-field input:not([type="radio"]):not([type="checkbox"]),.form-field select,.form-field textarea{width:100%;min-height:49px;padding:13px 15px;border:1px solid #ded9ce;border-radius:0;outline:none;background:#fffefa;color:var(--text);font-size:12px;transition:border-color .25s}
 .form-field textarea{min-height:120px;resize:vertical;line-height:1.8}
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold)}
 .form-field input::placeholder,.form-field textarea::placeholder{color:#aaa59a}
-.form-section{display:none;flex-direction:column;gap:22px;padding:25px;background:var(--ivory);border:1px solid var(--border)}
+.form-section{display:none;flex-direction:column;gap:22px;padding:25px;background:var(--ivory);border:1px solid var(--border);min-width:0}
 .form-section.active{display:flex}
 .form-section-title{padding-bottom:15px;border-bottom:1px solid var(--border)}
-.form-section-title h4{font-family:var(--serif);font-size:23px;font-weight:400}
-.form-section-title p{margin-top:7px;color:var(--muted);font-size:11px;line-height:1.8}
-.form-helper{color:var(--muted);font-size:10px;line-height:1.8}
-.face-choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.face-choice{position:relative}
-.face-choice input{position:absolute;opacity:0;pointer-events:none}
-.face-choice label{display:flex;align-items:center;min-height:49px;padding:12px 14px;border:1px solid #ded9ce;background:var(--white);color:var(--text);cursor:pointer;font-size:11px;transition:.2s}
-.face-choice input:checked+label{border-color:var(--gold);background:#eee8dc}
-.face-choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
-.form-subsection{display:flex;flex-direction:column;gap:18px;padding:20px;background:rgba(255,254,250,.75);border:1px solid var(--border)}
-.form-subsection h5{font-family:var(--serif);font-size:20px;font-weight:400}
-.form-subsection>p{color:var(--muted);font-size:10px;line-height:1.8}
-.eye-mode{display:flex;flex-wrap:wrap;gap:12px}
+.form-section-title h4{font-family:var(--serif);font-size:26px;font-weight:400}
+.form-section-title p{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.8}
+.form-helper{color:var(--muted);font-size:11px;line-height:1.8}
+.form-subsection{display:flex;flex-direction:column;gap:18px;padding:20px;background:rgba(255,254,250,.75);border:1px solid var(--border);min-width:0}
+.form-subsection h5{font-family:var(--serif);font-size:21px;font-weight:400}
+.form-subsection>p{color:var(--muted);font-size:11px;line-height:1.8}
+.eye-mode{display:flex;flex-wrap:wrap;gap:14px}
 .eye-mode label{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text);cursor:pointer}
 .eye-mode input{accent-color:var(--gold)}
-.upload-note{padding:14px;background:#eee8dc;color:#686257;font-size:10px;line-height:1.8}
-.cover-notice{padding:16px;border:1px solid var(--border);background:#fffefa;color:#686257;font-size:10px;line-height:1.9}
-.revision-note{padding:16px;border-left:2px solid var(--gold);background:#fffefa;color:#686257;font-size:10px;line-height:1.9}
+.upload-note{padding:14px;background:#eee8dc;color:#686257;font-size:11px;line-height:1.8}
+.cover-notice{padding:16px;border:1px solid var(--border);background:#fffefa;color:#686257;font-size:11px;line-height:1.9}
+.revision-note{padding:16px;border-left:2px solid var(--gold);background:#fffefa;color:#686257;font-size:11px;line-height:1.9}
 .order-submit{width:100%;min-height:57px;border:1px solid var(--gold);background:var(--gold);color:var(--black);font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;transition:.3s}
 .order-submit:hover{background:var(--black);color:var(--gold)}
+.order-submit:disabled{opacity:.5;cursor:not-allowed}
 .form-privacy{color:var(--muted);font-size:10px;line-height:1.8}
 
-/* NEW ORDER FORM CONTROLS */
-.eyelash-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.mini-eyelash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.eyelash-option{position:relative;min-width:0}
-.eyelash-option input{position:absolute;opacity:0;pointer-events:none}
-.eyelash-option label{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:10px 6px;border:1px solid #ded9ce;background:var(--white);cursor:pointer;text-align:center;transition:.2s}
-.eyelash-option input:checked+label{border-color:var(--gold);background:#eee8dc;box-shadow:inset 0 0 0 1px var(--gold)}
-.eyelash-option input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
-.lash-preview{display:block;width:100%;max-width:105px;height:62px}
-.eyelash-option strong{font-size:9px;line-height:1.4;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.beauty-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* UPDATED CONFIGURATOR */
+[hidden]{display:none!important}
+.order-form input[type="radio"],
+.order-form input[type="checkbox"]{accent-color:var(--gold)}
+.order-form :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.package-summary{display:flex;flex-direction:column;gap:9px;padding:24px;background:var(--black);color:var(--ivory);border:1px solid var(--gold)}
+.package-summary small{color:var(--gold-light);font-size:9px;text-transform:uppercase;letter-spacing:2px}
+.package-summary-main{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.package-summary-main strong{font-family:var(--serif);font-size:26px;font-weight:400}
+.package-summary-main span{color:var(--gold-light);font-family:var(--serif);font-size:25px}
+.package-summary p{color:#c3beb2;font-size:11px}
+.effect-container{display:flex;flex-direction:column;gap:25px}
+.effect-card{display:flex;flex-direction:column;gap:20px;min-width:0}
+.effect-heading{padding:19px 21px;background:var(--black);border:1px solid var(--gold);color:var(--ivory)}
+.effect-heading h5{font-family:var(--serif);font-size:24px;font-weight:400}
+.effect-heading p{margin-top:5px;color:#b7b0a2;font-size:11px}
+.choice-fieldset{border:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.choice-fieldset legend{margin-bottom:12px;color:var(--text);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.face-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eyelash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.visual-choice{position:relative;min-width:0}
+.visual-choice input{position:absolute;opacity:0;width:1px;height:1px;left:8px;top:8px}
+.visual-choice label{display:flex;flex-direction:column;align-items:center;height:100%;gap:8px;padding:9px;border:1px solid #ded9ce;background:var(--white);cursor:pointer;text-align:center;transition:.2s}
+.visual-choice label:hover{border-color:var(--gold)}
+.visual-choice input:checked+label{border-color:var(--gold);background:#eee8dc;box-shadow:inset 0 0 0 1px var(--gold)}
+.visual-choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+.visual-choice strong{font-size:10px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;letter-spacing:0;text-transform:none}
+.visual-choice small{font-size:10px;line-height:1.5;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+.visual-choice .face-option-image{width:100%;aspect-ratio:3/4;object-fit:cover;background:#e8e3d9}
+.lash-preview{display:block;width:100%;height:65px}
+.feature-preview{display:block;width:100%;height:auto;max-height:110px;background:#f3e7dd}
+.beauty-choice-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .form-hint{margin-top:-3px;color:var(--muted);font-size:10px;line-height:1.7}
-.conditional-field{display:none}
-.conditional-field.visible{display:flex}
-@media(max-width:600px){
-  .eyelash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mini-eyelash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .eyelash-option:last-child{grid-column:1/-1}
-  .beauty-choice-row{grid-template-columns:1fr}
-}
-
-
-/* PROFESSIONAL ORDER EXPERIENCE — progressive guidance, clarity and feedback */
-#miniFields .mini-advanced-options{display:none}
-.order-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 2px}
-.order-progress-step{display:flex;align-items:center;gap:8px;padding:10px 8px;border-bottom:2px solid #ded9ce;color:#8b867b;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;transition:.2s}
-.order-progress-step span{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border:1px solid #d5cfc2;border-radius:50%;font-size:9px}
-.order-progress-step.is-current{border-color:var(--gold);color:var(--text)}
-.order-progress-step.is-current span,.order-progress-step.is-complete span{border-color:var(--gold);background:var(--gold);color:var(--black)}
-.order-progress-step.is-complete{border-color:var(--gold);color:var(--text)}
-.package-summary{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:17px 19px;border:1px solid var(--border);background:#f8f5ee}
-.package-summary[hidden]{display:none}
-.package-summary-label{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
-.package-summary-name{display:block;margin-top:3px;color:var(--text);font-family:var(--serif);font-size:22px;line-height:1.2}
-.package-summary-meta{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.6}
-.package-summary-price{color:var(--gold);font-family:var(--serif);font-size:25px;white-space:nowrap}
-.form-progress{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:10px}
-.form-progress-track{height:4px;margin-top:-16px;overflow:hidden;background:#e8e3d9}
-.form-progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s ease}
-.form-section-title{display:flex;flex-direction:column;gap:3px}
-.form-section-title:before{content:'PACKAGE CONFIGURATION';color:var(--gold);font-size:8px;font-weight:700;letter-spacing:2px}
-.form-subsection{border-radius:2px}
-.form-subsection h5{display:flex;align-items:center;gap:9px}
-.form-subsection h5:after{content:'';height:1px;flex:1;background:var(--border)}
-.form-field input:focus-visible,.form-field select:focus-visible,.form-field textarea:focus-visible{outline:2px solid rgba(181,155,112,.3);outline-offset:1px}
-.form-field input:disabled,.form-field select:disabled,.form-field textarea:disabled{opacity:.55;cursor:not-allowed}
-.face-choice label:hover,.eyelash-option label:hover{border-color:var(--gold)}
-.face-choice input:checked+label:after{content:'✓';margin-left:auto;color:#8d7048;font-weight:700}
-.eyelash-option input:checked+label strong{color:#8d7048}
-.effect-card{scroll-margin-top:110px}
-.effect-card>.effect-heading{font-size:23px}
-.effect-card>.effect-heading:before{content:'CUSTOM EFFECT';display:block;margin-bottom:5px;color:var(--gold);font-family:var(--sans);font-size:8px;font-weight:700;letter-spacing:2px}
-.file-feedback{display:block;min-height:15px;color:var(--muted);font-size:10px;line-height:1.5}
-.file-feedback.is-error{color:#a34236}
-.form-field.has-error input,.form-field.has-error select,.form-field.has-error textarea{border-color:#a34236}
-.form-error-summary{padding:13px 15px;border:1px solid #d9b7ae;background:#fbf1ee;color:#873d32;font-size:11px;line-height:1.7}
-.form-error-summary[hidden]{display:none}
-.order-submit:disabled{opacity:.7;cursor:wait}
-@media(max-width:600px){
- .order-progress{grid-template-columns:repeat(2,1fr)}
- .order-progress-step{font-size:8px}
- .package-summary{padding:14px}
- .package-summary-name{font-size:19px}
- .package-summary-price{font-size:22px}
-}
+.eye-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eye-selectors.single{grid-template-columns:1fr}
+.eye-color-row{display:flex;align-items:center;gap:10px}
+.eye-color-row select{flex:1;min-width:0}
+.eye-swatch{width:30px;height:30px;border-radius:50%;border:1px solid #c9c1b4;background:#e8e3d9;flex-shrink:0;position:relative}
+.eye-swatch:after{content:"";position:absolute;inset:30%;border-radius:50%;background:#272522}
+.eye-swatch.original:after{display:none}
+.intensity-field{padding:15px;background:#f6f3eb;border-left:2px solid var(--gold)}
+.choice-group{display:flex;flex-direction:column;gap:11px}
+.choice-group label{display:flex;align-items:flex-start;gap:9px;font-size:12px;cursor:pointer}
+.choice-group input{margin-top:4px;flex-shrink:0}
+.approval-notice{padding:15px;background:#eee8dc;color:#686257;font-size:11px;line-height:1.8}
+.file-field input[type="file"]{font-size:11px;background:var(--white);overflow:hidden}
+.file-field input::file-selector-button{padding:8px 11px;background:var(--white);border:1px solid var(--gold);font-family:var(--sans);font-size:10px;margin-right:8px;cursor:pointer}
+.file-status{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.conditions{display:flex;flex-direction:column;gap:20px;padding:24px;background:var(--ivory);border:1px solid var(--border)}
+.conditions h4{font-family:var(--serif);font-size:24px;font-weight:400}
+.condition-item{display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.condition-item:last-child{padding-bottom:0;border-bottom:0}
+.condition-item h5{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.condition-item p{color:var(--muted);font-size:11px;line-height:1.8}
+.consent-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:11px;line-height:1.8}
+.consent-choice input{margin-top:4px;flex-shrink:0;width:15px;height:15px}
+.form-error{padding:14px;border:1px solid #bb8680;background:#fff4f1;color:#873d37;font-size:12px;line-height:1.6}
+.form-error:empty{display:none}
+.noscript-message{padding:20px;border:1px solid var(--gold);font-size:12px;background:var(--ivory)}
 
 /* CONTACT AND FOOTER */
 .contact{padding:110px 0;background:var(--ivory)}
@@ -413,7 +403,6 @@ section{position:relative}
   .order-heading{margin-bottom:40px}
   .form-row{grid-template-columns:1fr}
   .form-section{padding:19px}
-  .face-choice-grid{grid-template-columns:1fr 1fr}
   .order-aside{padding:29px}
   .contact{padding:85px 0}
   .contact-inner{grid-template-columns:1fr;gap:40px}
@@ -422,11 +411,27 @@ section{position:relative}
   .footer-top{flex-direction:column;gap:35px}
   .footer-nav{gap:18px 22px}
   .footer-bottom{flex-direction:column;gap:12px}
+  .order-form input:not([type="radio"]):not([type="checkbox"]),
+  .order-form select,
+  .order-form textarea{font-size:16px}
+}
+@media(max-width:600px){
+  .face-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eyelash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beauty-choice-row{grid-template-columns:1fr}
+  .eye-selectors{grid-template-columns:1fr}
 }
 @media(max-width:420px){
   .pricing-grid{grid-template-columns:1fr}
-  .form-section{padding:15px}
-  .form-subsection{padding:14px}
+  .form-section{padding:14px}
+  .form-subsection{padding:13px}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conditions{padding:16px}
+  .package-summary{padding:18px}
+  .package-summary-main strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -470,9 +475,7 @@ section{position:relative}
       <p class="hero-note">Beauty is personal. Make it yours.</p>
     </div>
   </div>
-</section>
-
-<section class="intro" id="about-studio">
+</section><section class="intro" id="about-studio">
   <div class="container intro-grid">
     <div>
       <span class="eyebrow intro-label">The Studio</span>
@@ -498,92 +501,197 @@ section{position:relative}
     </div>
     <div class="ready-preview-grid">
       <a href="ready-to-order.html#porcelain-muse" class="ready-preview-card">
-        <div class="ready-preview-image"><img src="assets/images/PORCELAIN%20MUSE.jpg" alt="PORCELAIN MUSE ready-to-order beauty effect" loading="lazy"></div>
-        <div class="ready-preview-info"><div><h3>PORCELAIN MUSE</h3><p>Signature Collection</p></div><span class="ready-preview-price">€22.00</span></div>
+        <div class="ready-preview-image">
+          <img src="assets/images/PORCELAIN%20MUSE.jpg" alt="PORCELAIN MUSE ready-to-order beauty effect" loading="lazy">
+        </div>
+        <div class="ready-preview-info">
+          <div>
+            <h3>PORCELAIN MUSE</h3>
+            <p>Signature Collection</p>
+          </div>
+          <span class="ready-preview-price">€22.00</span>
+        </div>
       </a>
       <a href="ready-to-order.html#apple-baby" class="ready-preview-card">
-        <div class="ready-preview-image"><img src="assets/images/APPLE%20BABY.jpg" alt="APPLE BABY ready-to-order beauty effect" loading="lazy"></div>
-        <div class="ready-preview-info"><div><h3>APPLE BABY</h3><p>Signature Collection</p></div><span class="ready-preview-price">€22.00</span></div>
+        <div class="ready-preview-image">
+          <img src="assets/images/APPLE%20BABY.jpg" alt="APPLE BABY ready-to-order beauty effect" loading="lazy">
+        </div>
+        <div class="ready-preview-info">
+          <div>
+            <h3>APPLE BABY</h3>
+            <p>Signature Collection</p>
+          </div>
+          <span class="ready-preview-price">€22.00</span>
+        </div>
       </a>
     </div>
-    <div class="ready-preview-bottom"><a href="ready-to-order.html" class="btn">Explore Ready-to-Order Collection</a></div>
+    <div class="ready-preview-bottom">
+      <a href="ready-to-order.html" class="btn">Explore Ready-to-Order Collection</a>
+    </div>
   </div>
 </section>
 
 <section class="face-styles" id="face-styles">
   <div class="container">
     <div class="face-heading">
-      <div><span class="eyebrow">Find Your Signature</span><h2 class="section-heading">Five styles.<br><span class="gold-text">Endless possibilities.</span></h2></div>
+      <div>
+        <span class="eyebrow">Find Your Signature</span>
+        <h2 class="section-heading">Five styles.<br><span class="gold-text">Endless possibilities.</span></h2>
+      </div>
       <p class="section-description">Discover five different beauty directions. Choose the style that inspires you and make it your own with personalized beauty details.</p>
     </div>
     <div class="face-grid">
       <article class="face-card">
-        <div class="face-image"><span class="face-number">01 / 05</span><img src="assets/images/GVGS9389%5B1%5D.WEBP" alt="Doll Face beauty style" loading="lazy"></div>
-        <h3>Doll Face</h3><p>A delicate, doll-inspired transformation. A slimmer facial appearance, a smaller and more delicate nose, and a refined Barbie-inspired aesthetic.</p><a href="#order" class="face-link">Create this style →</a>
+        <div class="face-image">
+          <span class="face-number">01 / 05</span>
+          <img src="assets/images/GVGS9389%5B1%5D.WEBP" alt="Doll Face beauty style" loading="lazy">
+        </div>
+        <h3>Doll Face</h3>
+        <p>A delicate, doll-inspired transformation. A slimmer facial appearance, a smaller and more delicate nose, and a refined Barbie-inspired aesthetic.</p>
+        <a href="#order" class="face-link">Create this style →</a>
       </article>
       <article class="face-card">
-        <div class="face-image"><span class="face-number">02 / 05</span><img src="assets/images/bratzface%20(2).WEBP" alt="Bratz Face beauty style" loading="lazy"></div>
-        <h3>Bratz Face</h3><p>Bold beauty, inspired by Bratz dolls. A distinctive beauty aesthetic inspired by the iconic Bratz doll look.</p><a href="#order" class="face-link">Create this style →</a>
+        <div class="face-image">
+          <span class="face-number">02 / 05</span>
+          <img src="assets/images/bratzface%20(2).WEBP" alt="Bratz Face beauty style" loading="lazy">
+        </div>
+        <h3>Bratz Face</h3>
+        <p>Bold beauty, inspired by Bratz dolls. A distinctive beauty aesthetic inspired by the iconic Bratz doll look.</p>
+        <a href="#order" class="face-link">Create this style →</a>
       </article>
       <article class="face-card">
-        <div class="face-image"><span class="face-number">03 / 05</span><img src="assets/images/cutefacee.WEBP" alt="Cute Face beauty style" loading="lazy"></div>
-        <h3>Cute Face</h3><p>Soft features, enhanced beauty. Fuller-looking lips and subtle facial enhancements for a sweet, feminine appearance.</p><a href="#order" class="face-link">Create this style →</a>
+        <div class="face-image">
+          <span class="face-number">03 / 05</span>
+          <img src="assets/images/cutefacee.WEBP" alt="Cute Face beauty style" loading="lazy">
+        </div>
+        <h3>Cute Face</h3>
+        <p>Soft features, enhanced beauty. Fuller-looking lips and subtle facial enhancements for a sweet, feminine appearance.</p>
+        <a href="#order" class="face-link">Create this style →</a>
       </article>
       <article class="face-card">
-        <div class="face-image"><span class="face-number">04 / 05</span><img src="assets/images/babeface.WEBP" alt="Babe Face beauty style" loading="lazy"></div>
-        <h3>Babe Face</h3><p>Fuller lips. Effortless beauty. A lip-focused enhancement designed to create a fuller-looking appearance while preserving the original facial structure.</p><a href="#order" class="face-link">Create this style →</a>
+        <div class="face-image">
+          <span class="face-number">04 / 05</span>
+          <img src="assets/images/babeface.WEBP" alt="Babe Face beauty style" loading="lazy">
+        </div>
+        <h3>Babe Face</h3>
+        <p>Fuller lips. Effortless beauty. A lip-focused enhancement designed to create a fuller-looking appearance while preserving the original facial structure.</p>
+        <a href="#order" class="face-link">Create this style →</a>
       </article>
       <article class="face-card">
-        <div class="face-image"><span class="face-number">05 / 05</span><img src="assets/images/naturalface.WEBP" alt="Natural Face beauty style" loading="lazy"></div>
-        <h3>Natural Face</h3><p>Your natural beauty, refined. A natural-looking finish that preserves the original facial structure without major transformations.</p><a href="#order" class="face-link">Create this style →</a>
+        <div class="face-image">
+          <span class="face-number">05 / 05</span>
+          <img src="assets/images/naturalface.WEBP" alt="Natural Face beauty style" loading="lazy">
+        </div>
+        <h3>Natural Face</h3>
+        <p>Your natural beauty, refined. A natural-looking finish that preserves the original facial structure without major transformations.</p>
+        <a href="#order" class="face-link">Create this style →</a>
       </article>
     </div>
-    <div class="face-bottom"><p>These five Face Styles are the starting points for custom effects. You can personalize your chosen style with your own beauty details and creative ideas.</p><a href="#order" class="btn">Start Your Custom Project</a></div>
+    <div class="face-bottom">
+      <p>These five Face Styles are the starting points for custom effects. You can personalize your chosen style with your own beauty details and creative ideas.</p>
+      <a href="#order" class="btn">Start Your Custom Project</a>
+    </div>
   </div>
 </section>
 
 <section class="portfolio" id="portfolio">
   <div class="container">
     <div class="portfolio-top">
-      <div><span class="eyebrow">Selected Work</span><h2 class="section-heading">Creativity with<br><span class="gold-text">real impact.</span></h2></div>
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-heading">Creativity with<br><span class="gold-text">real impact.</span></h2>
+      </div>
       <p class="section-description">A selection of digital beauty creations developed by LAASIAA BEAUTY. One of the studio's most recognizable creations has reached millions of TikTok video publications.</p>
     </div>
-    <div class="portfolio-feature">      <div class="portfolio-image"><img src="assets/images/doll%20freackles.jpg" alt="Doll Freackles TikTok beauty effect" loading="lazy"></div>
+    <div class="portfolio-feature">
+      <div class="portfolio-image">
+        <img src="assets/images/doll%20freackles.jpg" alt="Doll Freackles TikTok beauty effect" loading="lazy">
+      </div>
       <div class="portfolio-content">
-        <span class="eyebrow">Featured Creation</span><h3>Doll<br>Freackles.</h3>
+        <span class="eyebrow">Featured Creation</span>
+        <h3>Doll<br>Freackles.</h3>
         <p>A distinctive beauty effect created for a playful, delicate and recognizable look. Doll Freackles became one of LAASIAA BEAUTY's standout creations on TikTok.</p>
-        <div class="portfolio-stat"><strong>34M+</strong><span>Video Publications on TikTok</span></div>
+        <div class="portfolio-stat">
+          <strong>34M+</strong>
+          <span>Video Publications on TikTok</span>
+        </div>
         <p>A milestone that reflects the reach and creative potential of digital beauty.</p>
       </div>
     </div>
   </div>
-</section><section class="custom-gallery" id="customization-gallery">
+</section>
+
+<section class="custom-gallery" id="customization-gallery">
   <div class="container">
     <div class="custom-gallery-heading">
-      <div><span class="eyebrow">Explore the Details</span><h2 class="section-heading">Make it<br><span class="gold-text">uniquely yours.</span></h2></div>
+      <div>
+        <span class="eyebrow">Explore the Details</span>
+        <h2 class="section-heading">Make it<br><span class="gold-text">uniquely yours.</span></h2>
+      </div>
       <p class="section-description">Discover the beauty details that can be incorporated into your Custom Effect. Explore each category to see the available styles and find inspiration for your own personalized design.</p>
     </div>
     <div class="custom-gallery-grid">
-      <article class="custom-example"><div class="custom-example-image"><img src="assets/images/customizations/eye-colors-after.jpg" alt="Eye color customization example" loading="lazy"></div><div class="custom-example-info"><h3>Eye Colors</h3><p>Discover different eye colors, from soft natural shades to more distinctive and expressive tones.</p><a class="custom-explore-link" href="eye-colors.html">Explore</a></div></article>
-      <article class="custom-example"><div class="custom-example-image"><img src="assets/images/customizations/blush-after.jpg" alt="Blush beauty customization example" loading="lazy"></div><div class="custom-example-info"><h3>Blush</h3><p>Discover different blush shades and finishes to add warmth, color and dimension to your look.</p><a class="custom-explore-link" href="blush.html">Explore</a></div></article>
-      <article class="custom-example"><div class="custom-example-image"><img src="assets/images/customizations/freckles-after.jpg" alt="Freckles beauty customization example" loading="lazy"></div><div class="custom-example-info"><h3>Freckles</h3><p>Explore different freckles aesthetics, from delicate and barely visible details to more noticeable, trend-inspired styles.</p><a class="custom-explore-link" href="freckles.html">Explore</a></div></article>
-      <article class="custom-example"><div class="custom-example-image"><img src="assets/images/customizations/eyelashes-after.jpg" alt="Eyelashes beauty customization example" loading="lazy"></div><div class="custom-example-info"><h3>Eyelashes</h3><p>Explore different lash styles, from soft and natural definition to fuller, more dramatic looks.</p><a class="custom-explore-link" href="eyelashes.html">Explore</a></div></article>
+      <article class="custom-example">
+        <div class="custom-example-image">
+          <img src="assets/images/customizations/eye-colors-after.jpg" alt="Eye color customization example" loading="lazy">
+        </div>
+        <div class="custom-example-info">
+          <h3>Eye Colors</h3>
+          <p>Discover different eye colors, from soft natural shades to more distinctive and expressive tones.</p>
+          <a class="custom-explore-link" href="eye-colors.html">Explore</a>
+        </div>
+      </article>
+      <article class="custom-example">
+        <div class="custom-example-image">
+          <img src="assets/images/customizations/blush-after.jpg" alt="Blush beauty customization example" loading="lazy">
+        </div>
+        <div class="custom-example-info">
+          <h3>Blush</h3>
+          <p>Discover different blush shades and finishes to add warmth, color and dimension to your look.</p>
+          <a class="custom-explore-link" href="blush.html">Explore</a>
+        </div>
+      </article>
+      <article class="custom-example">
+        <div class="custom-example-image">
+          <img src="assets/images/customizations/freckles-after.jpg" alt="Freckles beauty customization example" loading="lazy">
+        </div>
+        <div class="custom-example-info">
+          <h3>Freckles</h3>
+          <p>Explore different freckles aesthetics, from delicate and barely visible details to more noticeable, trend-inspired styles.</p>
+          <a class="custom-explore-link" href="freckles.html">Explore</a>
+        </div>
+      </article>
+      <article class="custom-example">
+        <div class="custom-example-image">
+          <img src="assets/images/customizations/eyelashes-after.jpg" alt="Eyelashes beauty customization example" loading="lazy">
+        </div>
+        <div class="custom-example-info">
+          <h3>Eyelashes</h3>
+          <p>Explore different lash styles, from soft and natural definition to fuller, more dramatic looks.</p>
+          <a class="custom-explore-link" href="eyelashes.html">Explore</a>
+        </div>
+      </article>
     </div>
     <p class="custom-gallery-note">This gallery is an inspiration showcase, not a product catalogue. Every detail can be discussed and personalized as part of a Custom Effect request.</p>
-    <div class="custom-gallery-cta"><a href="#order" class="btn">Create Your Custom Effect</a></div>
+    <div class="custom-gallery-cta">
+      <a href="#order" class="btn">Create Your Custom Effect</a>
+    </div>
   </div>
 </section>
 
 <section class="founder" id="about">
   <div class="container founder-grid">
-    <div class="founder-image"><img src="assets/images/IMG_7831%5B1%5D.JPG" alt="Founder of LAASIAA BEAUTY" loading="lazy"></div>
+    <div class="founder-image">
+      <img src="assets/images/IMG_7831%5B1%5D.JPG" alt="Founder of LAASIAA BEAUTY" loading="lazy">
+    </div>
     <div class="founder-content">
       <span class="eyebrow">Meet the Founder</span>
       <h2 class="section-heading">A personal vision.<br><span class="gold-text">A beauty universe.</span></h2>
       <p>LAASIAA BEAUTY was created from a passion for beauty, creativity and digital self-expression.</p>
       <p>Every effect begins with an idea and becomes a personalized beauty experience. The goal is to create digital looks that allow everyone to express their own aesthetic and individuality.</p>
       <p>From predefined beauty styles to completely original concepts, each project is approached with attention to detail and a personal creative vision.</p>
-      <div class="founder-signature">Asia</div><span class="founder-role">Founder & Creative Creator</span>
+      <div class="founder-signature">Asia</div>
+      <span class="founder-role">Founder & Creative Creator</span>
     </div>
   </div>
 </section>
@@ -599,7 +707,8 @@ section{position:relative}
     <div class="pricing-grid">
       <article class="price-card">
         <span class="price-tag">01 / Starter Customization</span>
-        <h3>MINI</h3><div class="price-value">€25</div>
+        <h3>MINI</h3>
+        <div class="price-value">€25</div>
         <p class="price-subtitle">A simple personalized effect using one of our existing Face Styles.</p>
         <div class="price-divider"></div>
         <ul class="price-features">
@@ -611,12 +720,13 @@ section{position:relative}
           <li>No combination of Face Styles</li>
           <li>2 complimentary revisions</li>
         </ul>
-        <a href="#order" class="btn" data-select-package="MINI - €25">Choose MINI</a>
+        <a href="#customOrderForm" class="btn package-button" data-package="MINI - €25">Choose MINI</a>
       </article>
 
       <article class="price-card">
         <span class="price-tag">02 / One Custom Effect</span>
-        <h3>BASIC</h3><div class="price-value">€35</div>
+        <h3>BASIC</h3>
+        <div class="price-value">€35</div>
         <p class="price-subtitle">One personalized TikTok effect based on one existing Face Style.</p>
         <div class="price-divider"></div>
         <ul class="price-features">
@@ -627,12 +737,13 @@ section{position:relative}
           <li>Minor facial feature modifications permitted</li>
           <li>3 complimentary revisions</li>
         </ul>
-        <a href="#order" class="btn" data-select-package="BASIC - €35">Choose BASIC</a>
+        <a href="#customOrderForm" class="btn package-button" data-package="BASIC - €35">Choose BASIC</a>
       </article>
 
       <article class="price-card featured">
         <span class="price-tag">03 / Two Custom Effects</span>
-        <h3>MULTI-STYLE</h3><div class="price-value">€55</div>
+        <h3>MULTI-STYLE</h3>
+        <div class="price-value">€55</div>
         <p class="price-subtitle">Two personalized TikTok effects, each with its own creative direction.</p>
         <div class="price-divider"></div>
         <ul class="price-features">
@@ -644,12 +755,13 @@ section{position:relative}
           <li>Proposed TikTok cover image for each effect, subject to approval</li>
           <li>5 complimentary revisions</li>
         </ul>
-        <a href="#order" class="btn" data-select-package="MULTI-STYLE - €55">Choose MULTI-STYLE</a>
+        <a href="#customOrderForm" class="btn package-button" data-package="MULTI-STYLE - €55">Choose MULTI-STYLE</a>
       </article>
 
       <article class="price-card">
         <span class="price-tag">04 / Three-Effect Set</span>
-        <h3>TRIPLE SET</h3><div class="price-value">€75</div>
+        <h3>TRIPLE SET</h3>
+        <div class="price-value">€75</div>
         <p class="price-subtitle">Three independent custom effects, each with its own creative direction.</p>
         <div class="price-divider"></div>
         <ul class="price-features">
@@ -661,12 +773,13 @@ section{position:relative}
           <li>Cover images subject to approval</li>
           <li>5 complimentary revisions</li>
         </ul>
-        <a href="#order" class="btn" data-select-package="TRIPLE SET - €75">Choose TRIPLE SET</a>
+        <a href="#customOrderForm" class="btn package-button" data-package="TRIPLE SET - €75">Choose TRIPLE SET</a>
       </article>
 
       <article class="price-card">
         <span class="price-tag">05 / Original Face Style</span>
-        <h3>PREMIUM</h3><div class="price-value">€100<small>+</small></div>
+        <h3>PREMIUM</h3>
+        <div class="price-value">€100<small>+</small></div>
         <p class="price-subtitle">An entirely original Face Style developed from your own concept.</p>
         <div class="price-divider"></div>
         <ul class="price-features">
@@ -679,7 +792,7 @@ section{position:relative}
           <li>Price agreed according to complexity</li>
           <li>5 complimentary revisions</li>
         </ul>
-        <a href="#order" class="btn" data-select-package="PREMIUM - from €100">Discuss Your Project</a>
+        <a href="#customOrderForm" class="btn package-button" data-package="PREMIUM - from €100">Discuss Your Project</a>
       </article>
     </div>
 
@@ -694,14 +807,37 @@ section{position:relative}
 
 <section class="process" id="process">
   <div class="container">
-    <div class="process-heading"><span class="eyebrow">How It Works</span><h2 class="section-heading">From your idea<br>to <span class="gold-text">your effect.</span></h2></div>
-    <div class="process-grid">
-      <article class="process-step"><span class="process-number">01</span><h3>Choose Your Package</h3><p>Select the package that best matches the type of effect you want to create.</p></article>
-      <article class="process-step"><span class="process-number">02</span><h3>Share Your Vision</h3><p>Tell us about your preferred styles, beauty details, visual references and personal ideas.</p></article>
-      <article class="process-step"><span class="process-number">03</span><h3>Project Development</h3><p>Your project is developed according to the agreed creative direction and requirements.</p></article>
-      <article class="process-step"><span class="process-number">04</span><h3>Your Custom Effect</h3><p>Your personalized TikTok effect is prepared and made available according to the agreed project.</p></article>
+    <div class="process-heading">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="section-heading">From your idea<br>to <span class="gold-text">your effect.</span></h2>
     </div>
-  </div></section><section class="order" id="order">
+    <div class="process-grid">
+      <article class="process-step">
+        <span class="process-number">01</span>
+        <h3>Choose Your Package</h3>
+        <p>Select the package that best matches the type of effect you want to create.</p>
+      </article>
+      <article class="process-step">
+        <span class="process-number">02</span>
+        <h3>Share Your Vision</h3>
+        <p>Tell us about your preferred styles, beauty details, visual references and personal ideas.</p>
+      </article>
+      <article class="process-step">
+        <span class="process-number">03</span>
+        <h3>Project Development</h3>
+        <p>Your project is developed according to the agreed creative direction and requirements.</p>
+      </article>
+      <article class="process-step">
+        <span class="process-number">04</span>
+        <h3>Your Custom Effect</h3>
+        <p>Your personalized TikTok effect is prepared and made available according to the agreed project.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM EFFECT ORDER FORM -->
+<section class="order" id="order">
   <div class="container">
     <div class="order-heading">
       <span class="eyebrow">Start Your Project</span>
@@ -717,41 +853,26 @@ section{position:relative}
         <div class="order-aside-line"></div>
         <p>Every package includes a defined number of complimentary revisions. Corrections needed to bring the work in line with the agreed specifications are not counted as customer revisions.</p>
         <div class="order-aside-line"></div>
-        <div class="order-aside-contact">Orders & Customer Support<br>laasiaabeautyshop@gmail.com</div>
+        <p>All custom effects will be publicly available on TikTok following publication approval. Custom effects are not private or exclusive products.</p>
+        <div class="order-aside-line"></div>
+        <div class="order-aside-contact">
+          Orders & Customer Support<br>
+          laasiaabeautyshop@gmail.com
+        </div>
       </aside>
 
-      <form class="order-form" id="customOrderForm" action="https://formspree.io/f/meakrgkv" method="POST" enctype="multipart/form-data">
+      <form class="order-form" id="customOrderForm"
+        action="https://formspree.io/f/meakrgkv"
+        method="POST" enctype="multipart/form-data">
+
         <div class="form-intro">
           <h3>Custom Effect Request</h3>
-          <p>Complete the form below to tell us what you would like to create.</p>
-        </div>
-
-        <div class="order-progress" aria-label="Order form progress">
-          <div class="order-progress-step is-current" data-progress-step="1"><span>1</span>Contact</div>
-          <div class="order-progress-step" data-progress-step="2"><span>2</span>Package</div>
-          <div class="order-progress-step" data-progress-step="3"><span>3</span>Customize</div>
-          <div class="order-progress-step" data-progress-step="4"><span>4</span>Review</div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-field">
-            <label for="customerName">Full Name *</label>
-            <input type="text" id="customerName" name="Full Name" placeholder="Your name" required>
-          </div>
-          <div class="form-field">
-            <label for="customerEmail">Email Address *</label>
-            <input type="email" id="customerEmail" name="Email" placeholder="your@email.com" required>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="customerTikTok">TikTok Username</label>
-          <input type="text" id="customerTikTok" name="TikTok Username" placeholder="@username">
+          <p>Configure your requested effect and share your creative preferences with LAASIAA BEAUTY.</p>
         </div>
 
         <div class="form-field">
           <label for="package">Choose Your Package *</label>
-          <select id="package" name="Selected Package" required aria-describedby="packageSummary">
+          <select id="package" name="Selected Package" required>
             <option value="">Select a package</option>
             <option value="MINI - €25">MINI — €25</option>
             <option value="BASIC - €35">BASIC — €35</option>
@@ -762,492 +883,206 @@ section{position:relative}
         </div>
 
         <div class="package-summary" id="packageSummary" hidden aria-live="polite">
-          <div><span class="package-summary-label">Your selected service</span><strong class="package-summary-name" id="summaryPackageName">Select a package</strong><p class="package-summary-meta" id="summaryPackageMeta"></p></div>
-          <strong class="package-summary-price" id="summaryPackagePrice"></strong>
+          <small>Selected Package</small>
+          <div class="package-summary-main">
+            <strong id="summaryName"></strong>
+            <span id="summaryPrice"></span>
+          </div>
+          <p id="summaryDetails"></p>
         </div>
-        <div class="form-progress" id="formProgress" hidden><span id="formProgressText">Complete the required fields</span><strong id="formProgressCount">0%</strong></div>
-        <div class="form-progress-track" id="formProgressTrack" hidden><div class="form-progress-fill" id="formProgressFill"></div></div>
-        <div class="form-error-summary" id="formErrorSummary" role="alert" hidden></div>
+
+        <div class="form-subsection">
+          <h5>Contact Information</h5>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="customerName">Full Name *</label>
+              <input type="text" id="customerName" name="Full Name"
+                autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="form-field">
+              <label for="customerEmail">Email Address *</label>
+              <input type="email" id="customerEmail" name="Email"
+                autocomplete="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="customerTikTok">TikTok Username</label>
+            <input type="text" id="customerTikTok" name="TikTok Username"
+              placeholder="@username">
+          </div>
+        </div>
 
         <!-- MINI -->
         <div class="form-section" id="miniFields">
           <div class="form-section-title">
             <h4>MINI — €25</h4>
-            <p>Choose one existing Face Style and personalize it using the available beauty options. Facial structure modifications and Face Style combinations are not included.</p>
+            <p>One existing Face Style with predefined beauty options. No additional facial structure changes or intensity adjustments are included.</p>
           </div>
-
-          <div class="form-field">
-            <span class="form-label">Choose One Face Style *</span>
-            <div class="face-choice-grid">
-              <div class="face-choice"><input type="radio" id="miniDoll" name="MINI Face Style" value="Doll Face" data-required="true"><label for="miniDoll">Doll Face</label></div>
-              <div class="face-choice"><input type="radio" id="miniBratz" name="MINI Face Style" value="Bratz Face"><label for="miniBratz">Bratz Face</label></div>
-              <div class="face-choice"><input type="radio" id="miniCute" name="MINI Face Style" value="Cute Face"><label for="miniCute">Cute Face</label></div>
-              <div class="face-choice"><input type="radio" id="miniBabe" name="MINI Face Style" value="Babe Face"><label for="miniBabe">Babe Face</label></div>
-              <div class="face-choice"><input type="radio" id="miniNatural" name="MINI Face Style" value="Natural Face"><label for="miniNatural">Natural Face</label></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Eye Colors</h5>
-            <p>Choose one color for both eyes or two different colors for heterochromia.</p>
-            <div class="eye-mode">
-              <label><input type="radio" name="MINI Eye Mode" value="same" checked> Same color</label>
-              <label><input type="radio" name="MINI Eye Mode" value="different"> Different colors / Heterochromia</label>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="miniLeftEye">Left Eye</label><select id="miniLeftEye" name="MINI Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-              <div class="form-field"><label for="miniRightEye">Right Eye</label><select id="miniRightEye" name="MINI Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Eyelash Type</h5>
-            <p>Choose one predefined eyelash style.</p>
-            <div class="eyelash-grid mini-eyelash-grid" data-lash-group="mini">
-              <div class="eyelash-option"><input type="radio" id="miniLashNone" name="MINI Eyelash Type" value="None"><label for="miniLashNone"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 Q55 25 90 38" fill="none" stroke="#282722" stroke-width="1.3" stroke-linecap="round"/></svg><strong>None</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="miniLashNormal" name="MINI Eyelash Type" value="Normal"><label for="miniLashNormal"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.7" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="miniLashCat" name="MINI Eyelash Type" value="Catlashes"><label for="miniLashCat"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Catlashes</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="miniLashSoftCat" name="MINI Eyelash Type" value="Soft Catlashes"><label for="miniLashSoftCat"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft Catlashes</strong></label></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Freckles</h5>
-            <div class="form-field">
-              <label for="miniFreckles">Freckles Preference</label>
-              <select id="miniFreckles" name="MINI Freckles">
-                <option value="">Choose an option</option>
-                <option value="None">None</option>
-                <option value="Normal">Normal</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Blush</h5>
-            <div class="form-field">
-              <label for="miniBlush">Blush Preference</label>
-              <select id="miniBlush" name="MINI Blush">
-                <option value="">Choose an option</option>
-                <option value="None">None</option>
-                <option value="Normal">Normal</option>
-                <option value="Rosy">Rosy</option>
-                <option value="Red">Red</option>
-                <option value="Peach">Peach</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Skin</h5>
-            <p>Choose the skin finish for your effect.</p>
-            <div class="eye-mode mini-skin-options">
-              <label><input type="radio" name="MINI Skin" value="Natural Skin" data-required="true"> Natural Skin</label>
-              <label><input type="radio" name="MINI Skin" value="Smooth Skin"> Smooth Skin</label>
-            </div>
-          </div>
-
-
-          <div class="form-subsection expanded-beauty-options mini-advanced-options">
-            <h5>Eye Makeup</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="miniEyeliner">Eyeliner Style</label><select id="miniEyeliner" name="MINI Eyeliner"><option value="">No preference</option><option>None</option><option>Thin natural liner</option><option>Classic black liner</option><option>Soft brown liner</option><option>Short wing</option><option>Fox-eye wing</option><option>Smoky liner</option><option>Graphic liner</option></select></div>
-              <div class="form-field"><label for="miniEyeshadow">Eyeshadow</label><select id="miniEyeshadow" name="MINI Eyeshadow"><option value="">No preference</option><option>None</option><option>Natural nude</option><option>Soft pink</option><option>Peach</option><option>Champagne shimmer</option><option>Brown soft glam</option><option>Smoky brown</option><option>Black smoky</option><option>Cut crease</option><option>Custom colors</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="miniEyeShape">Eye Appearance</label><select id="miniEyeShape" name="MINI Eye Appearance"><option value="">No preference</option><option>Keep original eye shape</option><option>Subtle lifted appearance</option><option>Almond-inspired</option><option>Round / doll-inspired</option><option>Soft cat-eye appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="miniWaterline">Waterline / Inner Corner</label><select id="miniWaterline" name="MINI Waterline"><option value="">No preference</option><option>None</option><option>Nude waterline</option><option>White waterline</option><option>Dark waterline</option><option>Inner-corner highlight</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Lips</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="miniLipStyle">Lip Style</label><select id="miniLipStyle" name="MINI Lip Style"><option value="">No preference</option><option>Natural lips</option><option>Softly defined</option><option>Glossy lips</option><option>Matte lips</option><option>Juicy / glass lips</option><option>Gradient lips</option><option>Overlined appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="miniLipColor">Lip Color</label><select id="miniLipColor" name="MINI Lip Color"><option value="">No preference</option><option>None / natural</option><option>Nude beige</option><option>Pink nude</option><option>Baby pink</option><option>Rose</option><option>Peach</option><option>Coral</option><option>Red</option><option>Berry</option><option>Brown nude</option><option>Custom shade</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Complexion & Details</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="miniHighlight">Highlighter</label><select id="miniHighlight" name="MINI Highlighter"><option value="">No preference</option><option>None</option><option>Subtle natural glow</option><option>Champagne glow</option><option>Pink glow</option><option>Strong highlight</option></select></div>
-              <div class="form-field"><label for="miniContour">Contour / Bronzer</label><select id="miniContour" name="MINI Contour"><option value="">No preference</option><option>None</option><option>Soft contour</option><option>Defined contour</option><option>Warm bronzer</option><option>Cool-toned contour</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="miniSkinTexture">Skin Texture</label><select id="miniSkinTexture" name="MINI Skin Texture"><option value="">No preference</option><option>Natural texture</option><option>Soft smoothing</option><option>Very smooth / porcelain</option><option>Soft-focus finish</option></select></div>
-              <div class="form-field"><label for="miniBeautyMarks">Beauty Marks</label><select id="miniBeautyMarks" name="MINI Beauty Marks"><option value="">No preference</option><option>None</option><option>One subtle beauty mark</option><option>Multiple beauty marks</option><option>Custom placement</option></select></div>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="miniBeauty">Additional Beauty Details</label>
-            <textarea id="miniBeauty" name="MINI Beauty Details" placeholder="Describe any additional beauty details you would like."></textarea>
-          </div>
-          <p class="revision-note">MINI includes 2 complimentary revisions. Facial structure modifications and combinations of multiple Face Styles are not included.</p>
+          <div class="effect-container" id="miniEffectsContainer"></div>
+          <p class="revision-note">
+            MINI includes 2 complimentary revisions.
+            Facial structure modifications and Face Style combinations are not included.
+          </p>
         </div>
 
         <!-- BASIC -->
         <div class="form-section" id="basicFields">
           <div class="form-section-title">
             <h4>BASIC — €35</h4>
-            <p>Choose one existing Face Style and personalize the beauty details. Minor facial feature modifications are permitted.</p>
+            <p>One personalized effect with an existing Face Style, minor facial adjustments, eye color intensity and additional beauty choices.</p>
           </div>
-
-          <div class="form-field">
-            <span class="form-label">Choose One Face Style *</span>
-            <div class="face-choice-grid">
-              <div class="face-choice"><input type="radio" id="basicDoll" name="BASIC Face Style" value="Doll Face" data-required="true"><label for="basicDoll">Doll Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicBratz" name="BASIC Face Style" value="Bratz Face"><label for="basicBratz">Bratz Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicCute" name="BASIC Face Style" value="Cute Face"><label for="basicCute">Cute Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicBabe" name="BASIC Face Style" value="Babe Face"><label for="basicBabe">Babe Face</label></div>
-              <div class="face-choice"><input type="radio" id="basicNatural" name="BASIC Face Style" value="Natural Face"><label for="basicNatural">Natural Face</label></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Eye Colors</h5>
-            <p>Choose one color for both eyes or two different colors for heterochromia.</p>
-            <div class="eye-mode">
-              <label><input type="radio" name="BASIC Eye Mode" value="same" checked> Same color</label>
-              <label><input type="radio" name="BASIC Eye Mode" value="different"> Different colors / Heterochromia</label>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="basicLeftEye">Left Eye</label><select id="basicLeftEye" name="BASIC Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-              <div class="form-field"><label for="basicRightEye">Right Eye</label><select id="basicRightEye" name="BASIC Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Eyelash Type</h5>
-            <div class="eyelash-grid">
-              <div class="eyelash-option"><input type="radio" id="basicLashNone" name="basic Eyelash Type" value="None"><label for="basicLashNone"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 Q55 25 90 38" fill="none" stroke="#282722" stroke-width="1.3" stroke-linecap="round"/></svg><strong>None</strong></label></div><div class="eyelash-option"><input type="radio" id="basicLash1" name="BASIC Eyelash Type" value="Natural / No Added"><label for="basicLash1"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="basicLash2" name="BASIC Eyelash Type" value="Soft"><label for="basicLash2"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="basicLash3" name="BASIC Eyelash Type" value="Normal"><label for="basicLash3"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="basicLash4" name="BASIC Eyelash Type" value="Cat"><label for="basicLash4"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="basicLash5" name="BASIC Eyelash Type" value="Extra Volume"><label for="basicLash5"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
-            </div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Freckles</h5>
-            <div class="form-field"><label for="basicFreckles">Freckles Preference</label><select id="basicFreckles" name="BASIC Freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Blush</h5>
-            <div class="form-field"><label for="basicBlush">Blush Style</label><select id="basicBlush" name="BASIC Blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
-            <div class="form-field"><label for="basicBlushIntensity">Blush Intensity</label><select id="basicBlushIntensity" name="BASIC Blush Intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option></select></div>
-          </div>
-
-
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Eye Makeup</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="basicEyeliner">Eyeliner Style</label><select id="basicEyeliner" name="BASIC Eyeliner"><option value="">No preference</option><option>None</option><option>Thin natural liner</option><option>Classic black liner</option><option>Soft brown liner</option><option>Short wing</option><option>Fox-eye wing</option><option>Smoky liner</option><option>Graphic liner</option></select></div>
-              <div class="form-field"><label for="basicEyeshadow">Eyeshadow</label><select id="basicEyeshadow" name="BASIC Eyeshadow"><option value="">No preference</option><option>None</option><option>Natural nude</option><option>Soft pink</option><option>Peach</option><option>Champagne shimmer</option><option>Brown soft glam</option><option>Smoky brown</option><option>Black smoky</option><option>Cut crease</option><option>Custom colors</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="basicEyeShape">Eye Appearance</label><select id="basicEyeShape" name="BASIC Eye Appearance"><option value="">No preference</option><option>Keep original eye shape</option><option>Subtle lifted appearance</option><option>Almond-inspired</option><option>Round / doll-inspired</option><option>Soft cat-eye appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="basicWaterline">Waterline / Inner Corner</label><select id="basicWaterline" name="BASIC Waterline"><option value="">No preference</option><option>None</option><option>Nude waterline</option><option>White waterline</option><option>Dark waterline</option><option>Inner-corner highlight</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Lips</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="basicLipStyle">Lip Style</label><select id="basicLipStyle" name="BASIC Lip Style"><option value="">No preference</option><option>Natural lips</option><option>Softly defined</option><option>Glossy lips</option><option>Matte lips</option><option>Juicy / glass lips</option><option>Gradient lips</option><option>Overlined appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="basicLipColor">Lip Color</label><select id="basicLipColor" name="BASIC Lip Color"><option value="">No preference</option><option>None / natural</option><option>Nude beige</option><option>Pink nude</option><option>Baby pink</option><option>Rose</option><option>Peach</option><option>Coral</option><option>Red</option><option>Berry</option><option>Brown nude</option><option>Custom shade</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Complexion & Details</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="basicHighlight">Highlighter</label><select id="basicHighlight" name="BASIC Highlighter"><option value="">No preference</option><option>None</option><option>Subtle natural glow</option><option>Champagne glow</option><option>Pink glow</option><option>Strong highlight</option></select></div>
-              <div class="form-field"><label for="basicContour">Contour / Bronzer</label><select id="basicContour" name="BASIC Contour"><option value="">No preference</option><option>None</option><option>Soft contour</option><option>Defined contour</option><option>Warm bronzer</option><option>Cool-toned contour</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="basicSkinTexture">Skin Texture</label><select id="basicSkinTexture" name="BASIC Skin Texture"><option value="">No preference</option><option>Natural texture</option><option>Soft smoothing</option><option>Very smooth / porcelain</option><option>Soft-focus finish</option></select></div>
-              <div class="form-field"><label for="basicBeautyMarks">Beauty Marks</label><select id="basicBeautyMarks" name="BASIC Beauty Marks"><option value="">No preference</option><option>None</option><option>One subtle beauty mark</option><option>Multiple beauty marks</option><option>Custom placement</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Additional Facial Customization</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="basicBrows">Eyebrow Style</label><select id="basicBrows" name="BASIC Eyebrow Style"><option value="">No preference</option><option>Keep natural brows</option><option>Soft straight brows</option><option>Soft arched brows</option><option>Defined brows</option><option>Fluffy brows</option><option>Thin Y2K brows</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="basicUnderEye">Under-eye Detail</label><select id="basicUnderEye" name="BASIC Under-eye Detail"><option value="">No preference</option><option>Natural</option><option>Soft brightening</option><option>Concealed / smooth</option><option>Subtle aegyo-sal</option><option>Defined aegyo-sal</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="basicFaceFinish">Overall Finish</label><select id="basicFaceFinish" name="BASIC Overall Finish"><option value="">No preference</option><option>Natural everyday</option><option>Clean girl</option><option>Soft glam</option><option>Full glam</option><option>Y2K</option><option>Barbie / doll</option><option>Bratz-inspired</option><option>Editorial</option></select></div>
-              <div class="form-field"><label for="basicIntensity">Overall Makeup Intensity</label><select id="basicIntensity" name="BASIC Makeup Intensity"><option value="">No preference</option><option>Very subtle</option><option>Soft</option><option>Medium</option><option>Bold</option><option>Very dramatic</option></select></div>
-            </div>
-          </div>
-
-                    <div class="form-field"><label for="basicCustomization">Additional Customizations and Facial Details *</label><textarea id="basicCustomization" name="BASIC Customizations" data-required="true" placeholder="Describe your preferred aesthetic, minor facial modifications, eye appearance and any additional beauty details."></textarea></div>
-          <p class="revision-note">BASIC includes 3 complimentary revisions. Corrections needed because the work does not match the agreed specifications do not count as customer revisions.</p>
+          <div class="effect-container" id="basicEffectsContainer"></div>
+          <p class="revision-note">
+            BASIC includes 3 complimentary revisions.
+            Corrections needed because the work does not match the agreed specifications do not count as customer revisions.
+          </p>
         </div>
 
-        <!-- MULTI-STYLE AND TRIPLE SET EFFECTS ARE GENERATED FROM THIS TEMPLATE -->
+        <!-- MULTI-STYLE -->
         <div class="form-section" id="multiFields">
           <div class="form-section-title">
             <h4>MULTI-STYLE — €55</h4>
-            <p>This package includes TWO independent custom TikTok effects. Each effect has its own complete customization choices, reference image and optional cover proposal. Each can combine a maximum of two Face Styles.</p>
+            <p>Create two independent TikTok effects. Each effect can combine up to two Face Styles and includes individual customization options.</p>
           </div>
-          <div id="multiEffectsContainer"></div>
-          <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
-          <p class="revision-note">MULTI-STYLE includes 5 complimentary revisions for the package. Corrections needed because the work does not match the specifications originally agreed do not count as customer revisions. Additional revisions require prior agreement and may involve an additional charge.</p>
+          <div class="effect-container" id="multiEffectsContainer"></div>
+          <div class="cover-notice">
+            Proposed effect names and profile images are subject to approval by LAASIAA BEAUTY and compliance with TikTok requirements.
+            You will be contacted if adjustments or alternatives are needed.
+          </div>
+          <p class="revision-note">
+            MULTI-STYLE includes 5 complimentary revisions for the entire package.
+            Corrections needed because the work does not match the originally agreed specifications do not count as customer revisions.
+            Additional revisions require prior agreement and may involve an additional charge.
+          </p>
         </div>
 
+        <!-- TRIPLE SET -->
         <div class="form-section" id="tripleFields">
           <div class="form-section-title">
             <h4>TRIPLE SET — €75</h4>
-            <p>Three independent custom effects. Each effect has its own complete customization choices, reference image and optional cover proposal. Each can combine a maximum of two Face Styles.</p>
+            <p>Create three independent TikTok effects, each with its own Face Styles, facial adjustments, beauty details, proposed name and cover image.</p>
           </div>
-          <div id="tripleEffectsContainer"></div>
-          <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
-          <p class="revision-note">TRIPLE SET includes 5 complimentary revisions for the package. Corrections needed because the work does not match the specifications originally agreed do not count as customer revisions.</p>
+          <div class="effect-container" id="tripleEffectsContainer"></div>
+          <div class="cover-notice">
+            Proposed effect names and profile images are subject to approval by LAASIAA BEAUTY and compliance with TikTok requirements.
+            You will be contacted if adjustments or alternatives are needed.
+          </div>
+          <p class="revision-note">
+            TRIPLE SET includes 5 complimentary revisions for the entire package.
+            Corrections needed because the work does not match the originally agreed specifications do not count as customer revisions.
+          </p>
         </div>
 
         <!-- PREMIUM -->
         <div class="form-section" id="premiumFields">
           <div class="form-section-title">
             <h4>PREMIUM — From €100</h4>
-            <p>Propose a completely original Face Style. This package is not based on combining the predefined Face Styles; the new concept is developed from your own creative direction.</p>
+            <p>An entirely original Face Style developed from your own concept. This package is not based on combinations of the existing Face Styles.</p>
           </div>
-
-          <div class="form-field"><label for="premiumName">Custom Effect Name *</label><input id="premiumName" name="PREMIUM Custom Effect Name" placeholder="Your desired effect name" data-required="true"></div>
-          <div class="form-field"><label for="premiumConcept">Your Original Concept *</label><textarea id="premiumConcept" name="PREMIUM Original Concept" data-required="true" placeholder="Describe the original Face Style you imagine. What makes it unique? What aesthetic would you like to create?"></textarea></div>
-          <div class="form-field"><label for="premiumFace">Facial Features *</label><textarea id="premiumFace" name="PREMIUM Facial Features" data-required="true" placeholder="Describe your preferred face shape, proportions, nose, eyes, lips and other facial characteristics."></textarea></div>
-
-          <div class="form-subsection">
-            <h5>Eye Colors</h5>
-            <div class="eye-mode">
-              <label><input type="radio" name="PREMIUM Eye Mode" value="same" checked> Same color</label>
-              <label><input type="radio" name="PREMIUM Eye Mode" value="different"> Different colors / Heterochromia</label>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumLeftEye">Left Eye</label><select id="premiumLeftEye" name="PREMIUM Left Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-              <div class="form-field"><label for="premiumRightEye">Right Eye</label><select id="premiumRightEye" name="PREMIUM Right Eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-            </div>
+          <div class="effect-container" id="premiumEffectsContainer"></div>
+          <div class="cover-notice">
+            Proposed effect names and profile images are subject to approval by LAASIAA BEAUTY and compliance with TikTok requirements.
+            Approval is not guaranteed. Alternative names or images may be suggested.
           </div>
-
-          <div class="form-subsection">
-            <h5>Eyelash Type</h5>
-            <div class="eyelash-grid">
-              <div class="eyelash-option"><input type="radio" id="premiumLashNone" name="premium Eyelash Type" value="None"><label for="premiumLashNone"><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 Q55 25 90 38" fill="none" stroke="#282722" stroke-width="1.3" stroke-linecap="round"/></svg><strong>None</strong></label></div><div class="eyelash-option"><input type="radio" id="premiumLash1" name="PREMIUM Eyelash Type" value="Natural / No Added"><label for="premiumLash1"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="premiumLash2" name="PREMIUM Eyelash Type" value="Soft"><label for="premiumLash2"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="premiumLash3" name="PREMIUM Eyelash Type" value="Normal"><label for="premiumLash3"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="premiumLash4" name="PREMIUM Eyelash Type" value="Cat"><label for="premiumLash4"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
-              <div class="eyelash-option"><input type="radio" id="premiumLash5" name="PREMIUM Eyelash Type" value="Extra Volume"><label for="premiumLash5"><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
-            </div>
+          <div class="approval-notice">
+            <strong>Final Project Quotation</strong><br>
+            Premium projects start from €100. The final price depends on the complexity of the original concept and will be discussed and agreed upon before development begins.
           </div>
-
-          <div class="form-subsection">
-            <h5>Freckles</h5>
-            <div class="form-field"><label for="premiumFreckles">Freckles Preference</label><select id="premiumFreckles" name="PREMIUM Freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
-          </div>
-
-          <div class="form-subsection">
-            <h5>Blush</h5>
-            <div class="form-field"><label for="premiumBlush">Blush Style</label><select id="premiumBlush" name="PREMIUM Blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
-            <div class="form-field"><label for="premiumBlushIntensity">Blush Intensity</label><select id="premiumBlushIntensity" name="PREMIUM Blush Intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option><option>Intense</option></select></div>
-          </div>
-
-
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Eye Makeup</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumEyeliner">Eyeliner Style</label><select id="premiumEyeliner" name="PREMIUM Eyeliner"><option value="">No preference</option><option>None</option><option>Thin natural liner</option><option>Classic black liner</option><option>Soft brown liner</option><option>Short wing</option><option>Fox-eye wing</option><option>Smoky liner</option><option>Graphic liner</option></select></div>
-              <div class="form-field"><label for="premiumEyeshadow">Eyeshadow</label><select id="premiumEyeshadow" name="PREMIUM Eyeshadow"><option value="">No preference</option><option>None</option><option>Natural nude</option><option>Soft pink</option><option>Peach</option><option>Champagne shimmer</option><option>Brown soft glam</option><option>Smoky brown</option><option>Black smoky</option><option>Cut crease</option><option>Custom colors</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumEyeShape">Eye Appearance</label><select id="premiumEyeShape" name="PREMIUM Eye Appearance"><option value="">No preference</option><option>Keep original eye shape</option><option>Subtle lifted appearance</option><option>Almond-inspired</option><option>Round / doll-inspired</option><option>Soft cat-eye appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="premiumWaterline">Waterline / Inner Corner</label><select id="premiumWaterline" name="PREMIUM Waterline"><option value="">No preference</option><option>None</option><option>Nude waterline</option><option>White waterline</option><option>Dark waterline</option><option>Inner-corner highlight</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Lips</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumLipStyle">Lip Style</label><select id="premiumLipStyle" name="PREMIUM Lip Style"><option value="">No preference</option><option>Natural lips</option><option>Softly defined</option><option>Glossy lips</option><option>Matte lips</option><option>Juicy / glass lips</option><option>Gradient lips</option><option>Overlined appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="premiumLipColor">Lip Color</label><select id="premiumLipColor" name="PREMIUM Lip Color"><option value="">No preference</option><option>None / natural</option><option>Nude beige</option><option>Pink nude</option><option>Baby pink</option><option>Rose</option><option>Peach</option><option>Coral</option><option>Red</option><option>Berry</option><option>Brown nude</option><option>Custom shade</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Complexion & Details</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumHighlight">Highlighter</label><select id="premiumHighlight" name="PREMIUM Highlighter"><option value="">No preference</option><option>None</option><option>Subtle natural glow</option><option>Champagne glow</option><option>Pink glow</option><option>Strong highlight</option></select></div>
-              <div class="form-field"><label for="premiumContour">Contour / Bronzer</label><select id="premiumContour" name="PREMIUM Contour"><option value="">No preference</option><option>None</option><option>Soft contour</option><option>Defined contour</option><option>Warm bronzer</option><option>Cool-toned contour</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumSkinTexture">Skin Texture</label><select id="premiumSkinTexture" name="PREMIUM Skin Texture"><option value="">No preference</option><option>Natural texture</option><option>Soft smoothing</option><option>Very smooth / porcelain</option><option>Soft-focus finish</option></select></div>
-              <div class="form-field"><label for="premiumBeautyMarks">Beauty Marks</label><select id="premiumBeautyMarks" name="PREMIUM Beauty Marks"><option value="">No preference</option><option>None</option><option>One subtle beauty mark</option><option>Multiple beauty marks</option><option>Custom placement</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Additional Facial Customization</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumBrows">Eyebrow Style</label><select id="premiumBrows" name="PREMIUM Eyebrow Style"><option value="">No preference</option><option>Keep natural brows</option><option>Soft straight brows</option><option>Soft arched brows</option><option>Defined brows</option><option>Fluffy brows</option><option>Thin Y2K brows</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="premiumUnderEye">Under-eye Detail</label><select id="premiumUnderEye" name="PREMIUM Under-eye Detail"><option value="">No preference</option><option>Natural</option><option>Soft brightening</option><option>Concealed / smooth</option><option>Subtle aegyo-sal</option><option>Defined aegyo-sal</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumFaceFinish">Overall Finish</label><select id="premiumFaceFinish" name="PREMIUM Overall Finish"><option value="">No preference</option><option>Natural everyday</option><option>Clean girl</option><option>Soft glam</option><option>Full glam</option><option>Y2K</option><option>Barbie / doll</option><option>Bratz-inspired</option><option>Editorial</option></select></div>
-              <div class="form-field"><label for="premiumIntensity">Overall Makeup Intensity</label><select id="premiumIntensity" name="PREMIUM Makeup Intensity"><option value="">No preference</option><option>Very subtle</option><option>Soft</option><option>Medium</option><option>Bold</option><option>Very dramatic</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Original Design Direction</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="premiumProportions">Facial Proportions</label><select id="premiumProportions" name="PREMIUM Facial Proportions"><option value="">Describe below / no preference</option><option>Soft and rounded</option><option>Slender and delicate</option><option>Defined and sculpted</option><option>Heart-shaped appearance</option><option>Oval appearance</option><option>Keep close to reference</option></select></div>
-              <div class="form-field"><label for="premiumNose">Nose Direction</label><select id="premiumNose" name="PREMIUM Nose Direction"><option value="">Describe below / no preference</option><option>Natural / unchanged</option><option>Smaller and delicate</option><option>Soft upturned appearance</option><option>Straighter appearance</option><option>Defined bridge</option><option>Custom concept</option></select></div>
-            </div>
-            <div class="form-field"><label for="premiumSignature">Signature Details / Distinctive Features</label><textarea id="premiumSignature" name="PREMIUM Signature Details" placeholder="Describe any distinctive features, signature details, color palette or visual elements that should make this original style recognizable."></textarea></div>
-          </div>
-
-                    <div class="form-field"><label for="premiumDetails">Additional Beauty Details *</label><textarea id="premiumDetails" name="PREMIUM Beauty Details" data-required="true" placeholder="Describe colors, makeup, lashes, freckles, blush, decorative elements and other details of your original design."></textarea></div>
-          <div class="form-field"><label for="premiumReferences">Inspiration and References</label><textarea id="premiumReferences" name="PREMIUM Inspiration References" placeholder="Share links or describe visual references that can help explain your idea."></textarea></div>
-          <div class="form-field"><label for="premiumReference">Reference Image</label><input type="file" id="premiumReference" name="PREMIUM Reference Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-          <div class="form-field"><label for="premiumCover">Proposed TikTok Cover Image</label><input type="file" id="premiumCover" name="PREMIUM Proposed TikTok Cover Image" accept=".jpg,.jpeg,.png,.webp"><span class="form-helper">Optional proposed cover image. JPG, PNG or WEBP. Maximum 10 MB.</span></div>
-          <div class="cover-notice">TikTok cover images are proposals only. Publication is subject to approval. The customer will be informed by email of the approval outcome before publication.</div>
-          <p class="form-helper">Premium projects are discussed individually. The final price is agreed according to the complexity of the original facial design before development begins.</p>
-          <p class="revision-note">PREMIUM includes 5 complimentary revisions.</p>
+          <p class="revision-note">
+            PREMIUM includes 5 complimentary revisions.
+            Corrections needed because the work does not match the originally agreed specifications do not count as customer revisions.
+          </p>
         </div>
 
-        <div class="form-field">
-          <label for="additionalInfo">Additional Information</label>
-          <textarea id="additionalInfo" name="Additional Information" placeholder="Anything else you would like us to know?"></textarea>
+        <div class="form-field" id="additionalInfoField" hidden>
+          <label for="additionalInfo">Additional Information (Optional)</label>
+          <textarea id="additionalInfo" name="Additional Information"
+            placeholder="Anything else you would like us to know about your project?"></textarea>
         </div>
 
-        <button type="submit" class="order-submit">Submit Your Request</button>
-        <p class="form-privacy">By submitting this form, you are sending a project inquiry. Submission does not constitute payment or confirmation of an order. Project details, availability and any applicable additional costs will be discussed before work begins.</p>
+        <!-- ORDER CONDITIONS -->
+        <div class="conditions" id="orderConditions" hidden>
+          <h4>Important Information</h4>
+
+          <div class="condition-item">
+            <h5>Public Availability</h5>
+            <p>
+              All custom effects created by LAASIAA BEAUTY are intended for public publication on TikTok, subject to platform approval.
+              Once published, they will be available for use by all TikTok users.
+              Purchasing a custom effect does not grant private or exclusive access.
+            </p>
+            <label class="consent-choice">
+              <input type="checkbox" id="publicConsent"
+                name="Public Availability Accepted" value="Yes" data-required="true">
+              <span>I understand and accept that my custom effect will be publicly available on TikTok. *</span>
+            </label>
+          </div>
+
+          <div class="condition-item" id="approvalCondition" hidden>
+            <h5>Effect Name & Cover Approval</h5>
+            <p>
+              All proposed effect names and effect profile images are subject to approval by LAASIAA BEAUTY and must comply with TikTok requirements.
+              Adjustments or alternatives may be required before publication.
+            </p>
+            <label class="consent-choice">
+              <input type="checkbox" id="approvalConsent"
+                name="Name and Cover Approval Accepted" value="Yes">
+              <span>I understand and accept the effect name and cover approval conditions. *</span>
+            </label>
+          </div>
+
+          <div class="condition-item">
+            <h5>Revision Policy</h5>
+            <p id="revisionPolicyText">
+              Complimentary revisions are limited to the number included in your selected package.
+            </p>
+            <label class="consent-choice">
+              <input type="checkbox" id="revisionConsent"
+                name="Revision Policy Accepted" value="Yes" data-required="true">
+              <span>I understand and accept the revision policy. *</span>
+            </label>
+          </div>
+
+          <div class="condition-item" id="imagePermissionCondition" hidden>
+            <h5>Image Permissions</h5>
+            <p>
+              Reference images are provided to explain your creative preferences.
+              A proposed effect cover, if approved, may be displayed publicly as the effect's profile image.
+            </p>
+            <label class="consent-choice">
+              <input type="checkbox" id="imageConsent"
+                name="Image Permissions Confirmed" value="Yes">
+              <span>I confirm that I have the necessary rights and permissions to submit the images provided and, where applicable, authorize the public use of the approved effect cover. *</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-error" id="formError" role="alert"></div>
+
+        <button type="submit" class="order-submit" id="submitOrder" disabled>
+          Submit Your Request
+        </button>
+
+        <p class="form-privacy">
+          By submitting this form, you are sending a project inquiry.
+          Submission does not constitute payment or confirmation of an order.
+          Project details, availability and any applicable additional costs will be discussed before work begins.
+        </p>
+
+        <noscript>
+          <p class="noscript-message">
+            Please enable JavaScript to configure your custom effect.
+            Alternatively, contact laasiaabeautyshop@gmail.com.
+          </p>
+        </noscript>
+
       </form>
     </div>
   </div>
 </section>
 
-<!-- TEMPLATE: EACH MULTI-STYLE / TRIPLE SET EFFECT -->
-<template id="effectTemplate">
-  <div class="form-subsection effect-card">
-    <h5 class="effect-heading">Custom Effect</h5>
-    <p>Customize this effect independently. Its choices will not affect the other effects in your package.</p>
-
-    <div class="form-field">
-      <label class="effect-name-label">Custom Effect Name *</label>
-      <input type="text" class="effect-name" data-required="true" placeholder="Your desired effect name">
-    </div>
-
-    <div class="form-field">
-      <label class="effect-style1-label">Face Style 1 *</label>
-      <select class="effect-style1" data-required="true">
-        <option value="">Choose a Face Style</option>
-        <option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option>
-      </select>
-    </div>
-
-    <div class="form-field">
-      <label class="effect-style2-label">Face Style 2 (Optional)</label>
-      <select class="effect-style2">
-        <option value="">No second style</option>
-        <option>Doll Face</option><option>Bratz Face</option><option>Cute Face</option><option>Babe Face</option><option>Natural Face</option>
-      </select>
-    </div>
-
-    <div class="form-field conditional-field">
-      <label class="combination-label">Describe the Face Style Combination *</label>
-      <textarea class="effect-combination" placeholder="Explain how you want the two Face Styles to be combined."></textarea>
-      <span class="form-helper">This description becomes required only when you select a second Face Style.</span>
-    </div>
-
-    <div class="form-subsection">
-      <h5 class="effect-eye-heading">Eye Colors</h5>
-      <p>Choose the same color for both eyes or two different colors for heterochromia.</p>
-      <div class="eye-mode">
-        <label><input type="radio" class="effect-eye-same" value="same" checked> Same color</label>
-        <label><input type="radio" class="effect-eye-different" value="different"> Different colors / Heterochromia</label>
-      </div>
-      <div class="form-row">
-        <div class="form-field"><label class="effect-left-label">Left Eye</label><select class="effect-left-eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-        <div class="form-field"><label class="effect-right-label">Right Eye</label><select class="effect-right-eye"><option value="">Choose color</option><option>Blue</option><option>Green</option><option>Grey</option><option>Red</option><option>Light purple</option><option>Dark purple</option><option>Hazel</option><option>Black</option><option>Brown</option></select></div>
-      </div>
-    </div>
-
-    <div class="form-subsection">
-      <h5>Eyelash Type</h5>
-      <div class="eyelash-grid">
-        <div class="eyelash-option"><input type="radio" class="lash-none" value="None"><label><svg class="lash-preview" viewBox="0 0 110 62" aria-hidden="true"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 Q55 25 90 38" fill="none" stroke="#282722" stroke-width="1.3" stroke-linecap="round"/></svg><strong>None</strong></label></div><div class="eyelash-option"><input type="radio" class="lash-natural" value="Natural / No Added"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M20 38 L15 32 M31 33 L28 26 M43 29 L42 22 M55 27 L55 20 M67 29 L69 22 M79 33 L83 26 M90 38 L95 32" stroke="#282722" stroke-width="1.5" stroke-linecap="round"/></svg><strong>Natural / No Added</strong></label></div>
-        <div class="eyelash-option"><input type="radio" class="lash-soft" value="Soft"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M17 39 L10 29 M26 35 L20 23 M36 32 L32 19 M46 29 L44 16 M56 28 L56 15 M66 29 L69 16 M76 32 L81 19 M86 35 L93 23 M94 39 L101 29" stroke="#282722" stroke-width="1.8" stroke-linecap="round"/></svg><strong>Soft</strong></label></div>
-        <div class="eyelash-option"><input type="radio" class="lash-normal" value="Normal"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L7 25 M24 36 L17 19 M33 33 L27 15 M42 30 L38 12 M51 28 L49 10 M60 28 L62 10 M69 30 L73 12 M78 33 L84 15 M87 36 L94 19 M94 40 L103 25" stroke="#282722" stroke-width="2" stroke-linecap="round"/></svg><strong>Normal</strong></label></div>
-        <div class="eyelash-option"><input type="radio" class="lash-cat" value="Cat"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M15 40 L3 22 M23 36 L13 18 M32 33 L25 14 M42 30 L37 12 M52 28 L51 10 M63 28 L65 10 M73 30 L79 12 M82 33 L92 13 M90 37 L104 16 M96 41 L109 26" stroke="#282722" stroke-width="2.2" stroke-linecap="round"/></svg><strong>Cat</strong></label></div>
-        <div class="eyelash-option"><input type="radio" class="lash-volume" value="Extra Volume"><label><svg class="lash-preview" viewBox="0 0 110 62"><path d="M12 43 Q55 18 98 43" fill="none" stroke="#9c8060" stroke-width="2"/><path d="M16 40 L5 21 M22 38 L13 17 M29 35 L21 14 M36 32 L30 11 M44 30 L40 9 M52 28 L50 8 M60 28 L62 8 M68 30 L72 9 M76 32 L82 11 M83 35 L91 14 M90 38 L99 17 M96 41 L106 21" stroke="#282722" stroke-width="2.5" stroke-linecap="round"/></svg><strong>Extra Volume</strong></label></div>
-      </div>
-    </div>
-
-    <div class="form-subsection">
-      <h5>Freckles</h5>
-      <div class="form-field"><label class="freckles-label">Freckles Preference</label><select class="effect-freckles"><option value="">Choose an option</option><option>No freckles</option><option>Very subtle</option><option>Soft and natural</option><option>Defined</option><option>Visible / Doll-inspired</option><option>Custom request</option></select></div>
-    </div>
-
-    <div class="form-subsection">
-      <h5>Blush</h5>
-      <div class="form-field"><label class="blush-label">Blush Style</label><select class="effect-blush"><option value="">Choose an option</option><option>No blush</option><option>Soft blush</option><option>Pink blush</option><option>Peach blush</option><option>Doll blush</option><option>Custom shade</option></select></div>
-      <div class="form-field"><label class="intensity-label">Blush Intensity</label><select class="effect-intensity"><option value="">Choose intensity</option><option>Soft</option><option>Medium</option><option>Intense</option></select></div>
-    </div>
-
-    
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Eye Makeup</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="effectEyeliner">Eyeliner Style</label><select class="effect-eyeliner" ><option value="">No preference</option><option>None</option><option>Thin natural liner</option><option>Classic black liner</option><option>Soft brown liner</option><option>Short wing</option><option>Fox-eye wing</option><option>Smoky liner</option><option>Graphic liner</option></select></div>
-              <div class="form-field"><label for="effectEyeshadow">Eyeshadow</label><select class="effect-eyeshadow" ><option value="">No preference</option><option>None</option><option>Natural nude</option><option>Soft pink</option><option>Peach</option><option>Champagne shimmer</option><option>Brown soft glam</option><option>Smoky brown</option><option>Black smoky</option><option>Cut crease</option><option>Custom colors</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="effectEyeShape">Eye Appearance</label><select class="effect-eye-appearance" name="EFFECT Eye Appearance"><option value="">No preference</option><option>Keep original eye shape</option><option>Subtle lifted appearance</option><option>Almond-inspired</option><option>Round / doll-inspired</option><option>Soft cat-eye appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="effectWaterline">Waterline / Inner Corner</label><select class="effect-waterline" ><option value="">No preference</option><option>None</option><option>Nude waterline</option><option>White waterline</option><option>Dark waterline</option><option>Inner-corner highlight</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Lips</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="effectLipStyle">Lip Style</label><select class="effect-lip-style" name="EFFECT Lip Style"><option value="">No preference</option><option>Natural lips</option><option>Softly defined</option><option>Glossy lips</option><option>Matte lips</option><option>Juicy / glass lips</option><option>Gradient lips</option><option>Overlined appearance</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="effectLipColor">Lip Color</label><select class="effect-lip-color" name="EFFECT Lip Color"><option value="">No preference</option><option>None / natural</option><option>Nude beige</option><option>Pink nude</option><option>Baby pink</option><option>Rose</option><option>Peach</option><option>Coral</option><option>Red</option><option>Berry</option><option>Brown nude</option><option>Custom shade</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Complexion & Details</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="effectHighlight">Highlighter</label><select class="effect-highlighter" name="EFFECT Highlighter"><option value="">No preference</option><option>None</option><option>Subtle natural glow</option><option>Champagne glow</option><option>Pink glow</option><option>Strong highlight</option></select></div>
-              <div class="form-field"><label for="effectContour">Contour / Bronzer</label><select class="effect-contour" ><option value="">No preference</option><option>None</option><option>Soft contour</option><option>Defined contour</option><option>Warm bronzer</option><option>Cool-toned contour</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="effectSkinTexture">Skin Texture</label><select class="effect-skin-texture" name="EFFECT Skin Texture"><option value="">No preference</option><option>Natural texture</option><option>Soft smoothing</option><option>Very smooth / porcelain</option><option>Soft-focus finish</option></select></div>
-              <div class="form-field"><label for="effectBeautyMarks">Beauty Marks</label><select class="effect-beauty-marks" name="EFFECT Beauty Marks"><option value="">No preference</option><option>None</option><option>One subtle beauty mark</option><option>Multiple beauty marks</option><option>Custom placement</option></select></div>
-            </div>
-          </div>
-          <div class="form-subsection expanded-beauty-options">
-            <h5>Additional Facial Customization</h5>
-            <div class="form-row">
-              <div class="form-field"><label for="effectBrows">Eyebrow Style</label><select class="effect-brows" name="EFFECT Eyebrow Style"><option value="">No preference</option><option>Keep natural brows</option><option>Soft straight brows</option><option>Soft arched brows</option><option>Defined brows</option><option>Fluffy brows</option><option>Thin Y2K brows</option><option>Custom request</option></select></div>
-              <div class="form-field"><label for="effectUnderEye">Under-eye Detail</label><select class="effect-under-eye" name="EFFECT Under-eye Detail"><option value="">No preference</option><option>Natural</option><option>Soft brightening</option><option>Concealed / smooth</option><option>Subtle aegyo-sal</option><option>Defined aegyo-sal</option></select></div>
-            </div>
-            <div class="form-row">
-              <div class="form-field"><label for="effectFaceFinish">Overall Finish</label><select class="effect-face-finish" name="EFFECT Overall Finish"><option value="">No preference</option><option>Natural everyday</option><option>Clean girl</option><option>Soft glam</option><option>Full glam</option><option>Y2K</option><option>Barbie / doll</option><option>Bratz-inspired</option><option>Editorial</option></select></div>
-              <div class="form-field"><label for="effectIntensity">Overall Makeup Intensity</label><select class="effect-makeup-intensity" name="EFFECT Makeup Intensity"><option value="">No preference</option><option>Very subtle</option><option>Soft</option><option>Medium</option><option>Bold</option><option>Very dramatic</option></select></div>
-            </div>
-          </div>
-
-    <div class="form-field">      <label class="details-label">Detailed Customization Brief *</label>
-      <textarea class="effect-details" data-required="true" placeholder="Describe the facial features, beauty details, proportions, colors and overall aesthetic you want for this effect."></textarea>
-    </div>
-
-    <div class="form-field">
-      <label class="reference-label">Reference Image</label>
-      <input type="file" class="effect-reference" accept=".jpg,.jpeg,.png,.webp">
-      <span class="form-helper">JPG, PNG or WEBP. Maximum 10 MB.</span>
-    </div>
-
-    <div class="form-field">
-      <label class="cover-label">Proposed TikTok Cover Image</label>
-      <input type="file" class="effect-cover" accept=".jpg,.jpeg,.png,.webp">
-      <span class="form-helper">Optional proposal. JPG, PNG or WEBP. Maximum 10 MB.</span>
-    </div>
-  </div>
-</template><section class="contact" id="contact">
+<!-- CONTACT -->
+<section class="contact" id="contact">
   <div class="container contact-inner">
     <div class="contact-content">
       <span class="eyebrow">Get In Touch</span>
@@ -1255,23 +1090,49 @@ section{position:relative}
       <p>Have a question, a collaboration idea or a project in mind? Get in touch with LAASIAA BEAUTY. We would love to hear from you.</p>
     </div>
     <div class="contact-links">
-      <div class="contact-item"><span>General Inquiries & Collaborations</span><a href="mailto:laasiaabeauty@gmail.com">laasiaabeauty@gmail.com</a></div>
-      <div class="contact-item"><span>Orders & Customer Support</span><a href="mailto:laasiaabeautyshop@gmail.com">laasiaabeautyshop@gmail.com</a></div>
-      <div class="contact-item"><span>Custom Effect Requests</span><a href="#order">Start Your Project →</a></div>
-      <div class="contact-item"><span>Ready-to-Order Effects</span><a href="ready-to-order.html">Explore the Collection →</a></div>
+      <div class="contact-item">
+        <span>General Inquiries & Collaborations</span>
+        <a href="mailto:laasiaabeauty@gmail.com">laasiaabeauty@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span>Orders & Customer Support</span>
+        <a href="mailto:laasiaabeautyshop@gmail.com">laasiaabeautyshop@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span>Custom Effect Requests</span>
+        <a href="#order">Start Your Project →</a>
+      </div>
+      <div class="contact-item">
+        <span>Ready-to-Order Effects</span>
+        <a href="ready-to-order.html">Explore the Collection →</a>
+      </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#home" class="logo"><span class="logo-main">LAASIAA</span><span class="logo-sub">BEAUTY</span></a>
+        <a href="#home" class="logo">
+          <span class="logo-main">LAASIAA</span>
+          <span class="logo-sub">BEAUTY</span>
+        </a>
         <p>A digital beauty studio creating personalized TikTok effects and unique beauty experiences.</p>
       </div>
       <nav class="footer-nav">
-        <a href="#home">Home</a><a href="#ready-to-order-preview">Ready-to-Order</a><a href="#face-styles">Face Styles</a><a href="#portfolio">Portfolio</a><a href="#customization-gallery">Customizations</a><a href="#about">Founder</a><a href="#pricing">Pricing</a><a href="#order">Custom Effects</a><a href="ready-to-order.html">Explore Collection</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#ready-to-order-preview">Ready-to-Order</a>
+        <a href="#face-styles">Face Styles</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#customization-gallery">Customizations</a>
+        <a href="#about">Founder</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#order">Custom Effects</a>
+        <a href="ready-to-order.html">Explore Collection</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
     <div class="footer-bottom">
@@ -1279,586 +1140,1680 @@ section{position:relative}
       <span>Designed with creativity by <a href="#home">LAASIAA BEAUTY</a></span>
     </div>
   </div>
-</footer>
-<script>
+</footer><script>
+"use strict";
+
 /* MOBILE NAVIGATION */
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
-menuToggle.addEventListener("click", function () {
+menuToggle.addEventListener("click", function(){
   const isOpen = mainNav.classList.toggle("active");
-  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.textContent = isOpen ? "×" : "☰";
 });
 
-document.querySelectorAll("#mainNav a").forEach(function(link) {
-  link.addEventListener("click", function() {
+document.querySelectorAll("#mainNav a").forEach(function(link){
+  link.addEventListener("click", function(){
     mainNav.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-expanded","false");
     menuToggle.textContent = "☰";
   });
 });
 
-/* CURRENT YEAR */
-document.getElementById("currentYear").textContent = new Date().getFullYear();
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
 
-/* PACKAGE SECTIONS */
-const packageSelect = document.getElementById("package");
+/* MAIN FORM */
 const orderForm = document.getElementById("customOrderForm");
+const packageSelect = document.getElementById("package");
+const submitOrder = document.getElementById("submitOrder");
+const formError = document.getElementById("formError");
 
-const packageMeta = {
-  "MINI - €25": {name:"MINI",price:"€25",meta:"1 effect · 1 Face Style · 2 complimentary revisions"},
-  "BASIC - €35": {name:"BASIC",price:"€35",meta:"1 effect · 1 Face Style · expanded beauty customization · 3 complimentary revisions"},
-  "MULTI-STYLE - €55": {name:"MULTI-STYLE",price:"€55",meta:"2 independent effects · up to 2 Face Styles per effect · 5 complimentary revisions"},
-  "TRIPLE SET - €75": {name:"TRIPLE SET",price:"€75",meta:"3 independent effects · up to 2 Face Styles per effect · 5 complimentary revisions"},
-  "PREMIUM - from €100": {name:"PREMIUM",price:"From €100",meta:"1 original Face Style · final price agreed before development · 5 complimentary revisions"}
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = ["jpg","jpeg","png","webp"];
+
+/* PACKAGE CONFIGURATION */
+const packages = {
+  "MINI - €25": {
+    name:"MINI",
+    key:"mini",
+    price:"€25",
+    count:1,
+    revisions:2,
+    facial:false,
+    advancedFacial:false,
+    combination:false,
+    originalConcept:false,
+    eyeIntensity:false,
+    beautyIntensity:false,
+    customIdentity:false,
+    freckles:["None","Normal"]
+  },
+
+  "BASIC - €35": {
+    name:"BASIC",
+    key:"basic",
+    price:"€35",
+    count:1,
+    revisions:3,
+    facial:true,
+    advancedFacial:false,
+    combination:false,
+    originalConcept:false,
+    eyeIntensity:true,
+    beautyIntensity:false,
+    customIdentity:false,
+    freckles:["None","Normal","Trendy","Soft"]
+  },
+
+  "MULTI-STYLE - €55": {
+    name:"MULTI-STYLE",
+    key:"multi",
+    price:"€55",
+    count:2,
+    revisions:5,
+    facial:true,
+    advancedFacial:true,
+    combination:true,
+    originalConcept:false,
+    eyeIntensity:true,
+    beautyIntensity:true,
+    customIdentity:true,
+    freckles:["None","Normal","Trendy","Soft"]
+  },
+
+  "TRIPLE SET - €75": {
+    name:"TRIPLE SET",
+    key:"triple",
+    price:"€75",
+    count:3,
+    revisions:5,
+    facial:true,
+    advancedFacial:true,
+    combination:true,
+    originalConcept:false,
+    eyeIntensity:true,
+    beautyIntensity:true,
+    customIdentity:true,
+    freckles:["None","Normal","Trendy","Soft"]
+  },
+
+  "PREMIUM - from €100": {
+    name:"PREMIUM",
+    key:"premium",
+    price:"€100+",
+    count:1,
+    revisions:5,
+    facial:true,
+    advancedFacial:true,
+    combination:false,
+    originalConcept:true,
+    eyeIntensity:true,
+    beautyIntensity:true,
+    customIdentity:true,
+    freckles:["None","Normal","Trendy","Soft"]
+  }
 };
 
-function updateOrderOverview() {
-  const selected = packageMeta[packageSelect.value];
-  const summary = document.getElementById("packageSummary");
-  const progress = document.getElementById("formProgress");
-  const progressTrack = document.getElementById("formProgressTrack");
-  const errorSummary = document.getElementById("formErrorSummary");
-
-  summary.hidden = !selected;
-  progress.hidden = !selected;
-  progressTrack.hidden = !selected;
-  if (errorSummary) errorSummary.hidden = true;
-
-  if (selected) {
-    document.getElementById("summaryPackageName").textContent = selected.name;
-    document.getElementById("summaryPackagePrice").textContent = selected.price;
-    document.getElementById("summaryPackageMeta").textContent = selected.meta;
+/* EXACT AVAILABLE FACE STYLES */
+const faceStyles = [
+  {
+    name:"Doll Face",
+    image:"assets/images/GVGS9389%5B1%5D.WEBP"
+  },
+  {
+    name:"Bratz Face",
+    image:"assets/images/bratzface%20(2).WEBP"
+  },
+  {
+    name:"Cute Face",
+    image:"assets/images/cutefacee.WEBP"
+  },
+  {
+    name:"Babe Face",
+    image:"assets/images/babeface.WEBP"
+  },
+  {
+    name:"Natural Face",
+    image:"assets/images/naturalface.WEBP"
   }
-  updateFormProgress();
-}
+];
 
-function updateFormProgress() {
-  const selectedSection = formSections[packageSelect.value];
-  const progress = document.getElementById("formProgress");
-  if (!selectedSection || progress.hidden) return;
+const eyeColors = [
+  "Original Eye Color",
+  "Blue",
+  "Green",
+  "Grey",
+  "Red",
+  "Light Purple",
+  "Dark Purple",
+  "Hazel",
+  "Black",
+  "Brown"
+];
 
-  const required = Array.from(orderForm.querySelectorAll("[required]")).filter(function(field) {
-    return !field.disabled && field.type !== "submit";
-  });
-  const counted = new Set();
-  let total = 0;
-  let complete = 0;
-  required.forEach(function(field) {
-    const key = field.type === "radio" ? "radio:" + field.name : field.id || field.name;
-    if (counted.has(key)) return;
-    counted.add(key);
-    total++;
-    if (field.type === "radio") {
-      if (Array.from(orderForm.querySelectorAll('input[type="radio"]')).some(function(radio) { return radio.name === field.name && radio.checked; })) complete++;
-    } else if (field.type === "file") {
-      if (field.files && field.files.length) complete++;
-    } else if (String(field.value || "").trim()) {
-      complete++;
-    }
-  });
-  const percent = total ? Math.round((complete / total) * 100) : 0;
-  document.getElementById("formProgressText").textContent = complete === total ? "Required information complete" : "Required information completed";
-  document.getElementById("formProgressCount").textContent = percent + "%";
-  document.getElementById("formProgressFill").style.width = percent + "%";
-
-  const step = !orderForm.querySelector("#customerName").value.trim() || !orderForm.querySelector("#customerEmail").value.trim() ? 1 :
-    !packageSelect.value ? 2 : percent === 100 ? 4 : 3;
-  document.querySelectorAll("[data-progress-step]").forEach(function(item) {
-    const n = Number(item.dataset.progressStep);
-    item.classList.toggle("is-current", n === step);
-    item.classList.toggle("is-complete", n < step);
-  });
-}
-
-const formSections = {
-  "MINI - €25": document.getElementById("miniFields"),
-  "BASIC - €35": document.getElementById("basicFields"),
-  "MULTI-STYLE - €55": document.getElementById("multiFields"),
-  "TRIPLE SET - €75": document.getElementById("tripleFields"),
-  "PREMIUM - from €100": document.getElementById("premiumFields")
+const eyeColorSwatches = {
+  "Original Eye Color":"#e8e3d9",
+  "Blue":"#739ec9",
+  "Green":"#749775",
+  "Grey":"#a8adb5",
+  "Red":"#a33d46",
+  "Light Purple":"#b9a2db",
+  "Dark Purple":"#604579",
+  "Hazel":"#9d8749",
+  "Black":"#292729",
+  "Brown":"#79503a"
 };
 
-/* EFFECT TEMPLATE GENERATOR */
-function generateEffectCards(containerId, count, packageName) {
-  const container = document.getElementById(containerId);
-  const template = document.getElementById("effectTemplate");
+const blushTypes = [
+  "None",
+  "Normal",
+  "Rosy",
+  "Red",
+  "Peach"
+];
 
-  if (!container || !template) return;
+const eyeIntensities = [
+  "Soft",
+  "Medium",
+  "Intense"
+];
 
-  container.innerHTML = "";
+const beautyIntensities = [
+  "Normal",
+  "Medium",
+  "Very Visible"
+];
 
-  for (let index = 1; index <= count; index++) {
-    const number = index;
-    const clone = template.content.cloneNode(true);
-    const card = clone.querySelector(".effect-card");
+const frecklesDescriptions = {
+  "None":"No added freckles.",
+  "Normal":"Classic freckles distributed across the face.",
+  "Trendy":"Freckles concentrated across the nose.",
+  "Soft":"Very light and natural-looking freckles."
+};
 
-    card.dataset.effectNumber = number;
-    card.querySelector(".effect-heading").textContent = "Custom Effect " + number;
+const lashStyles = [
+  {
+    name:"None",
+    description:"No added eyelashes.",
+    path:""
+  },
+  {
+    name:"Doll",
+    description:"Classic eyelashes.",
+    path:"M15 40 L7 25 M24 36 L17 19 M33 32 L27 15 M42 29 L38 11 M51 27 L49 8 M60 27 L62 8 M69 29 L73 11 M78 32 L84 15 M87 36 L94 19 M95 40 L104 25"
+  },
+  {
+    name:"Cat",
+    description:"A combination of Doll and Soft Cat lashes.",
+    path:"M16 40 L10 29 M25 35 L18 22 M35 31 L29 17 M45 28 L41 12 M55 27 L55 10 M65 28 L69 9 M75 31 L84 10 M85 35 L100 14 M94 40 L108 20"
+  },
+  {
+    name:"Soft Cat",
+    description:"Light, elongated cat-eye lashes.",
+    path:"M19 38 L15 32 M31 33 L28 26 M43 29 L42 21 M55 27 L57 18 M67 29 L73 16 M79 33 L90 19 M90 38 L106 23"
+  },
+  {
+    name:"Angel Lashes",
+    description:"Separated, wispy lash clusters.",
+    path:"M18 40 Q13 32 10 26 M34 33 L28 12 M36 32 L34 21 M50 28 L47 7 M53 27 L53 16 M68 29 L73 7 M70 29 L76 19 M85 35 L97 16 M88 37 L99 25"
+  }
+];
 
-    const prefix = packageName + " Effect " + number;
+/* SAFE HTML UTILITIES */
+function escapeHTML(value){
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
 
-    function setField(selector, id, name, labelText) {
-      const field = card.querySelector(selector);
-      if (!field) return;
+function optionList(values, selected){
+  return values.map(function(value){
+    return '<option value="' + escapeHTML(value) + '"' +
+      (value === selected ? " selected" : "") +
+      '>' + escapeHTML(value) + '</option>';
+  }).join("");
+}
 
-      field.id = id;
-      field.name = name;
+function makeSelect(id,name,label,values,selected,extra){
+  return `
+    <div class="form-field">
+      <label for="${escapeHTML(id)}">${escapeHTML(label)}</label>
+      <select id="${escapeHTML(id)}"
+              name="${escapeHTML(name)}"
+              ${extra || ""}>
+        ${optionList(values,selected)}
+      </select>
+    </div>
+  `;
+}
 
-      const label = field.closest(".form-field").querySelector("label");
-      if (label) {
-        label.htmlFor = id;
-        if (labelText) label.textContent = labelText;
-      }
-    }
+function makeTextarea(id,name,label,placeholder,required){
+  return `
+    <div class="form-field">
+      <label for="${escapeHTML(id)}">${escapeHTML(label)}</label>
+      <textarea id="${escapeHTML(id)}"
+                name="${escapeHTML(name)}"
+                placeholder="${escapeHTML(placeholder)}"
+                ${required ? 'data-required="true"' : ""}></textarea>
+    </div>
+  `;
+}
 
-    setField(
-      ".effect-name",
-      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Name" + number,
-      prefix + " Custom Name",
-      "Effect " + number + " — Custom Name *"
+/* ILLUSTRATIVE EYELASH PREVIEWS */
+function lashIllustration(style){
+  return `
+    <svg class="lash-preview"
+         viewBox="0 0 110 62"
+         aria-hidden="true">
+      <path d="M12 43 Q55 12 98 43"
+            fill="none"
+            stroke="#947761"
+            stroke-width="1.7"/>
+      <path d="M12 43 Q55 60 98 43"
+            fill="none"
+            stroke="#d6b3a5"
+            stroke-width="1.1"/>
+      <ellipse cx="55" cy="40" rx="8" ry="9"
+               fill="#ae9a83" opacity=".8"/>
+      ${style.path ? `
+      <path d="${style.path}"
+            fill="none"
+            stroke="#282722"
+            stroke-width="${style.name === "Soft Cat" ? 1.5 : 2}"
+            stroke-linecap="round"/>
+      ` : ""}
+    </svg>
+  `;
+}
+
+/* ILLUSTRATIVE NOSE PREVIEWS */
+function noseIllustration(value){
+  const sizes = {
+    "Original":[1,1],
+    "Smaller":[.86,.91],
+    "Very Small":[.70,.81]
+  };
+
+  const size = sizes[value] || sizes.Original;
+
+  return `
+    <svg class="feature-preview"
+         viewBox="0 0 110 100"
+         aria-hidden="true">
+      <rect width="110" height="100" fill="#f3e7dd"/>
+      <g transform="translate(55 49) scale(${size[0]} ${size[1]}) translate(-55 -49)">
+        <path d="M43 7 Q45 30 35 50 Q21 68 36 74
+                 Q45 77 48 73 Q55 81 62 73 Q70 78 78 72
+                 Q87 64 75 50 Q65 30 67 7"
+              fill="#dfb9a2" opacity=".55"/>
+        <path d="M43 8 Q45 35 34 52 Q23 65 34 72 Q41 77 48 73
+                 M67 8 Q65 35 76 52 Q87 65 76 72 Q69 77 62 73"
+              fill="none"
+              stroke="#ae806e"
+              stroke-width="1.3"
+              stroke-linecap="round"/>
+        <path d="M33 68 Q39 62 46 69 M64 69 Q71 62 77 68"
+              fill="none"
+              stroke="#84594e"
+              stroke-width="2.4"
+              stroke-linecap="round"/>
+        <path d="M46 71 Q55 81 64 71"
+              fill="none"
+              stroke="#b48571"
+              stroke-width="1.5"/>
+        <ellipse cx="55" cy="58" rx="10" ry="7"
+                 fill="#f8ddd0" opacity=".8"/>
+      </g>
+    </svg>
+  `;
+}
+
+/* ILLUSTRATIVE LIP PREVIEWS */
+function lipsIllustration(value){
+  const sizes = {
+    "Original":1,
+    "Slightly Fuller":1.30,
+    "Slightly Thinner":.72
+  };
+
+  return `
+    <svg class="feature-preview"
+         viewBox="0 0 110 100"
+         aria-hidden="true">
+      <rect width="110" height="100" fill="#f3e7dd"/>
+      <g transform="translate(55 50) scale(1 ${sizes[value] || 1}) translate(-55 -50)">
+        <path d="M10 50 Q24 45 37 37 Q45 33 55 39
+                 Q65 33 73 37 Q87 45 100 50
+                 Q78 56 55 54 Q32 56 10 50"
+              fill="#b96f74"/>
+        <path d="M10 50 Q31 53 55 52 Q79 53 100 50
+                 Q83 69 55 69 Q27 69 10 50"
+              fill="#d88e91"/>
+        <path d="M10 50 Q34 53 45 51 Q55 55 65 51 Q76 53 100 50"
+              fill="none"
+              stroke="#8e4e53"
+              stroke-width="1.1"/>
+        <path d="M35 61 Q55 67 75 61"
+              fill="none"
+              stroke="#efb8b5"
+              stroke-width="2"
+              stroke-linecap="round"/>
+      </g>
+    </svg>
+  `;
+}
+
+/* VISUAL RADIO GROUP */
+function visualChoices(groupId,name,legend,choices,gridClass,required,selected){
+  return `
+    <fieldset class="choice-fieldset">
+      <legend>${escapeHTML(legend)}</legend>
+      <div class="${gridClass}">
+        ${choices.map(function(choice,index){
+          const id = groupId + "-" + index;
+
+          return `
+            <div class="visual-choice">
+              <input type="radio"
+                     id="${id}"
+                     name="${escapeHTML(name)}"
+                     value="${escapeHTML(choice.value)}"
+                     ${required ? 'data-required="true"' : ""}
+                     ${choice.value === selected ? "checked" : ""}>
+              <label for="${id}">
+                ${choice.preview}
+                <strong>${escapeHTML(choice.value)}</strong>
+                ${choice.description ? `<small>${escapeHTML(choice.description)}</small>` : ""}
+              </label>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </fieldset>
+  `;
+}
+
+/* FACE STYLE SELECTION */
+function faceStyleSection(id,prefix,config){
+  const choices = faceStyles.map(function(style){
+    return {
+      value:style.name,
+      preview:`<img class="face-option-image"
+                   src="${style.image}"
+                   alt=""
+                   loading="lazy">`
+    };
+  });
+
+  return `
+    <div class="form-subsection">
+      <h5>Face Style</h5>
+      <p>Select the existing Face Style that will be the starting point of your effect.</p>
+
+      ${visualChoices(
+        id + "-style1",
+        prefix + " Face Style 1",
+        "Choose Your Face Style *",
+        choices,
+        "face-choice-grid",
+        true,
+        ""
+      )}
+
+      ${config.combination ? `
+        ${makeSelect(
+          id + "-style2",
+          prefix + " Face Style 2",
+          "Second Face Style (Optional)",
+          ["No second style",...faceStyles.map(s => s.name)],
+          "No second style",
+          'data-role="second-style"'
+        )}
+
+        <div class="form-field"
+             data-conditional="combination"
+             hidden>
+          <label for="${id}-combination">
+            Describe the Face Style Combination *
+          </label>
+          <textarea id="${id}-combination"
+                    name="${prefix} Face Style Combination"
+                    placeholder="For example: Doll Face proportions combined with Bratz Face eyes."
+                    data-conditional-required="true"></textarea>
+          <span class="form-helper">
+            Explain exactly how the two selected Face Styles should be combined.
+          </span>
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+/* PREMIUM ORIGINAL CONCEPT */
+function originalConceptSection(id,prefix){
+  return `
+    <div class="form-subsection">
+      <h5>Original Face Style Concept</h5>
+      <p>
+        Describe the completely original facial aesthetic you would like LAASIAA BEAUTY to develop.
+      </p>
+
+      ${makeTextarea(
+        id + "-concept",
+        prefix + " Original Concept",
+        "Your Original Concept *",
+        "Describe the original Face Style you have in mind and what makes it unique.",
+        true
+      )}
+
+      ${makeTextarea(
+        id + "-original-face",
+        prefix + " Original Facial Features",
+        "Original Facial Features *",
+        "Describe your desired facial appearance, proportions and individual facial features.",
+        true
+      )}
+    </div>
+  `;
+}
+
+/* FACIAL FEATURES */
+function facialFeaturesSection(id,prefix,config){
+  if(!config.facial){
+    return "";
+  }
+
+  const noseValues = config.advancedFacial
+    ? ["Original","Smaller","Very Small"]
+    : ["Original","Smaller"];
+
+  const noseChoices = noseValues.map(function(value){
+    return {
+      value:value,
+      preview:noseIllustration(value),
+      description:value === "Original"
+        ? "No additional adjustment."
+        : value === "Smaller"
+          ? "Slightly smaller appearance."
+          : "More pronounced reduction."
+    };
+  });
+
+  const lipsChoices = [
+    "Original",
+    "Slightly Fuller",
+    "Slightly Thinner"
+  ].map(function(value){
+    return {
+      value:value,
+      preview:lipsIllustration(value),
+      description:value === "Original"
+        ? "No additional adjustment."
+        : value === "Slightly Fuller"
+          ? "Subtly enhanced volume."
+          : "Subtly reduced volume."
+    };
+  });
+
+  return `
+    <div class="form-subsection">
+      <h5>Facial Features</h5>
+      <p>Choose your preferred digital facial adjustments. All adjustments are optional.</p>
+
+      ${visualChoices(
+        id + "-nose",
+        prefix + " Nose Adjustment",
+        "Nose",
+        noseChoices,
+        "feature-grid",
+        false,
+        "Original"
+      )}
+
+      ${visualChoices(
+        id + "-lips",
+        prefix + " Lip Adjustment",
+        "Lips",
+        lipsChoices,
+        "feature-grid",
+        false,
+        "Original"
+      )}
+
+      <span class="form-helper">
+        Illustrations are indicative and do not represent an exact final result.
+        Original means no additional adjustment to the agreed Face Style.
+      </span>
+
+      ${makeTextarea(
+        id + "-facial-notes",
+        prefix + " Additional Facial Requests",
+        "Additional Facial Requests (Optional)",
+        "Can't find the facial adjustment you are looking for? Describe your preferences.",
+        false
+      )}
+
+      <span class="form-helper">
+        ${config.advancedFacial
+          ? "Additional facial requests are evaluated according to technical feasibility and the scope of the selected package."
+          : "Only minor additional facial adjustments are included in BASIC."}
+      </span>
+    </div>
+  `;
+}
+
+/* INDEPENDENT INTENSITY CONTROL */
+function intensityField(id,prefix,label,values,condition){
+  return `
+    <div class="form-field intensity-field"
+         data-conditional="${condition}"
+         hidden>
+      <label for="${id}">${escapeHTML(label)}</label>
+      <select id="${id}" name="${escapeHTML(prefix + " " + label)}">
+        ${optionList(values,values[0])}
+      </select>
+    </div>
+  `;
+}
+
+/* EYE COLOR SELECTOR */
+function eyeSelectField(id,name,label,role,condition){
+  return `
+    <div class="form-field"
+         ${condition ? `data-conditional="${condition}" hidden` : ""}>
+      <label for="${id}" data-eye-label>${label}</label>
+      <div class="eye-color-row">
+        <span class="eye-swatch original"
+              aria-hidden="true"></span>
+        <select id="${id}"
+                name="${escapeHTML(name)}"
+                data-role="${role}">
+          ${optionList(eyeColors,"Original Eye Color")}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function eyeColorSection(id,prefix,config){
+  return `
+    <div class="form-subsection">
+      <h5>Eye Colors</h5>
+      <p>Preserve your original eye color, choose one color for both eyes or customize each eye independently.</p>
+
+      <fieldset class="choice-fieldset">
+        <legend>Eye Color Preference</legend>
+        <div class="choice-group">
+          <label>
+            <input type="radio"
+                   name="${prefix} Eye Mode"
+                   value="Original Eye Color"
+                   data-role="eye-mode"
+                   checked>
+            Keep Original Eye Color
+          </label>
+          <label>
+            <input type="radio"
+                   name="${prefix} Eye Mode"
+                   value="Same Color"
+                   data-role="eye-mode">
+            Same Color for Both Eyes
+          </label>
+          <label>
+            <input type="radio"
+                   name="${prefix} Eye Mode"
+                   value="Heterochromia"
+                   data-role="eye-mode">
+            Different Colors / Heterochromia
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="eye-selectors single"
+           data-conditional="eye-colors"
+           hidden>
+
+        ${eyeSelectField(
+          id + "-left-eye",
+          prefix + " Left Eye",
+          "Eye Color",
+          "left-eye",
+          ""
+        )}
+
+        ${eyeSelectField(
+          id + "-right-eye",
+          prefix + " Right Eye",
+          "Right Eye",
+          "right-eye",
+          "right-eye"
+        )}
+      </div>
+
+      ${config.eyeIntensity
+        ? intensityField(
+            id + "-eye-intensity",
+            prefix,
+            "Eye Color Intensity",
+            eyeIntensities,
+            "eye-intensity"
+          )
+        : ""}
+    </div>
+  `;
+}
+
+/* EYELASH CONFIGURATION */
+function eyelashesSection(id,prefix,config){
+  const choices = lashStyles.map(function(style){
+    return {
+      value:style.name,
+      preview:lashIllustration(style),
+      description:style.description
+    };
+  });
+
+  return `
+    <div class="form-subsection">
+      <h5>Eyelashes</h5>
+      <p>Choose one eyelash style or select None to keep your natural eyelashes.</p>
+
+      <div data-role="lash-group">
+        ${visualChoices(
+          id + "-lashes",
+          prefix + " Eyelash Type",
+          "Eyelash Type",
+          choices,
+          "eyelash-grid",
+          false,
+          "None"
+        )}
+      </div>
+
+      ${config.beautyIntensity
+        ? intensityField(
+            id + "-lash-intensity",
+            prefix,
+            "Eyelash Intensity",
+            beautyIntensities,
+            "lash-intensity"
+          )
+        : ""}
+
+      <span class="form-helper">
+        Eyelash illustrations are intended as visual guidance.
+      </span>
+    </div>
+  `;
+}
+
+/* FRECKLES CONFIGURATION */
+function frecklesSection(id,prefix,config){
+  return `
+    <div class="form-subsection">
+      <h5>Freckles</h5>
+
+      ${makeSelect(
+        id + "-freckles",
+        prefix + " Freckles",
+        "Freckles Type",
+        config.freckles,
+        "None",
+        'data-role="freckles"'
+      )}
+
+      <p class="form-helper" data-role="freckles-description">
+        No added freckles.
+      </p>
+
+      ${config.beautyIntensity
+        ? intensityField(
+            id + "-freckles-intensity",
+            prefix,
+            "Freckles Intensity",
+            beautyIntensities,
+            "freckles-intensity"
+          )
+        : ""}
+    </div>
+  `;
+}
+
+/* BLUSH CONFIGURATION */
+function blushSection(id,prefix,config){
+  return `
+    <div class="form-subsection">
+      <h5>Blush</h5>
+
+      ${makeSelect(
+        id + "-blush",
+        prefix + " Blush",
+        "Blush Type",
+        blushTypes,
+        "None",
+        'data-role="blush"'
+      )}
+
+      ${config.beautyIntensity
+        ? intensityField(
+            id + "-blush-intensity",
+            prefix,
+            "Blush Intensity",
+            beautyIntensities,
+            "blush-intensity"
+          )
+        : ""}
+    </div>
+  `;
+}
+
+/* SKIN AND EYELINER */
+function skinAndEyelinerSection(id,prefix){
+  return `
+    <div class="form-subsection">
+      <h5>Skin & Eyeliner</h5>
+      <div class="beauty-choice-row">
+        ${makeSelect(
+          id + "-skin",
+          prefix + " Skin",
+          "Skin Preference",
+          ["Natural Skin","Smooth Skin"],
+          "Natural Skin",
+          ""
+        )}
+
+        ${makeSelect(
+          id + "-eyeliner",
+          prefix + " Eyeliner",
+          "Add Eyeliner",
+          ["No","Yes"],
+          "No",
+          ""
+        )}
+      </div>
+      <span class="form-helper">
+        Natural Skin preserves the original skin texture without added smoothing.
+        Smooth Skin adds a smoothing effect.
+      </span>
+    </div>
+  `;
+}
+
+/* IMAGE UPLOAD FIELD */
+function fileField(id,name,label,required){
+  return `
+    <div class="form-field file-field">
+      <label for="${id}">${escapeHTML(label)}</label>
+      <input type="file"
+             id="${id}"
+             name="${escapeHTML(name)}"
+             accept=".jpg,.jpeg,.png,.webp"
+             ${required ? 'data-conditional-required="true"' : ""}>
+      <span class="file-status" aria-live="polite">No image selected.</span>
+    </div>
+  `;
+}
+
+/* REFERENCE IMAGES: UP TO THREE PER EFFECT */
+function referencesSection(id,prefix){
+  return `
+    <div class="form-subsection">
+      <h5>Reference Images</h5>
+      <p>
+        You may upload up to three optional reference images for this effect.
+        These images are used to explain your creative preferences.
+      </p>
+
+      ${fileField(
+        id + "-reference-1",
+        prefix + " Reference Image 1",
+        "Reference Image 1 (Optional)",
+        false
+      )}
+
+      ${fileField(
+        id + "-reference-2",
+        prefix + " Reference Image 2",
+        "Reference Image 2 (Optional)",
+        false
+      )}
+
+      ${fileField(
+        id + "-reference-3",
+        prefix + " Reference Image 3",
+        "Reference Image 3 (Optional)",
+        false
+      )}
+
+      <div class="upload-note">
+        Accepted formats: JPG, JPEG, PNG and WEBP.<br>
+        Maximum size: 10 MB per image.
+      </div>
+    </div>
+  `;
+}
+
+/* CUSTOM EFFECT NAME AND PROFILE IMAGE */
+function identitySection(id,prefix){
+  return `
+    <div class="form-subsection">
+      <h5>Effect Name</h5>
+      <p>You may propose a personal name or allow LAASIAA BEAUTY to choose a suitable name.</p>
+
+      <div class="choice-group">
+        <label>
+          <input type="radio"
+                 name="${prefix} Name Preference"
+                 value="LAASIAA BEAUTY chooses"
+                 data-role="name-mode"
+                 checked>
+          Let LAASIAA BEAUTY choose the name
+        </label>
+        <label>
+          <input type="radio"
+                 name="${prefix} Name Preference"
+                 value="Customer proposed name"
+                 data-role="name-mode">
+          I would like to propose my own name
+        </label>
+      </div>
+
+      <div class="form-field"
+           data-conditional="custom-name"
+           hidden>
+        <label for="${id}-name">Proposed Effect Name *</label>
+        <input type="text"
+               id="${id}-name"
+               name="${prefix} Proposed Effect Name"
+               placeholder="Your preferred effect name"
+               data-conditional-required="true">
+      </div>
+
+      <span class="form-helper">
+        All proposed names are subject to approval by LAASIAA BEAUTY and compliance with TikTok requirements.
+      </span>
+    </div>
+
+    <div class="form-subsection">
+      <h5>Effect Cover / Profile Image</h5>
+      <p>
+        Choose whether you would like LAASIAA BEAUTY to create the effect's public profile image or submit your own proposal.
+      </p>
+
+      <div class="choice-group">
+        <label>
+          <input type="radio"
+                 name="${prefix} Cover Preference"
+                 value="LAASIAA BEAUTY creates cover"
+                 data-role="cover-mode"
+                 checked>
+          Let LAASIAA BEAUTY create the cover
+        </label>
+        <label>
+          <input type="radio"
+                 name="${prefix} Cover Preference"
+                 value="Customer proposed cover"
+                 data-role="cover-mode">
+          I would like to propose my own cover image
+        </label>
+      </div>
+
+      <div class="form-subsection"
+           data-conditional="custom-cover"
+           hidden>
+
+        ${fileField(
+          id + "-cover",
+          prefix + " Proposed TikTok Cover Image",
+          "Upload Your Proposed Cover Image *",
+          true
+        )}
+
+        <span class="form-helper">
+          One image. JPG, JPEG, PNG or WEBP. Maximum 10 MB.
+        </span>
+      </div>
+
+      <div class="approval-notice">
+        Your proposed cover image is separate from the reference images.
+        If approved, it may be publicly displayed on TikTok as the effect's profile image.
+        LAASIAA BEAUTY may request changes or suggest an alternative image.
+      </div>
+    </div>
+  `;
+}
+
+/* ADDITIONAL CUSTOMIZATION DETAILS */
+function additionalDetailsSection(id,prefix,config){
+  let placeholder = "Describe any additional preferences concerning the available beauty options.";
+
+  if(config.facial){
+    placeholder = "Describe any additional facial or beauty preferences that have not been covered by the available options.";
+  }
+
+  return `
+    <div class="form-subsection">
+      <h5>Additional Details</h5>
+
+      ${makeTextarea(
+        id + "-notes",
+        prefix + " Additional Customization Details",
+        "Additional Details (Optional)",
+        placeholder,
+        false
+      )}
+
+      ${config.originalConcept ? `
+        ${makeTextarea(
+          id + "-inspiration",
+          prefix + " Inspiration and References",
+          "Inspiration Links (Optional)",
+          "Share links or describe visual references that may help explain your original concept.",
+          false
+        )}
+      ` : ""}
+
+      <span class="form-helper">
+        Additional requests are subject to the customization possibilities included in your selected package.
+      </span>
+    </div>
+  `;
+}
+
+/* BUILD EACH INDEPENDENT EFFECT */
+function buildEffect(config,index){
+  const id = config.key + "-effect-" + index;
+
+  const prefix = config.count > 1
+    ? config.name + " Effect " + index
+    : config.name;
+
+  let html = `
+    <div class="effect-card"
+         id="${id}"
+         data-effect-card
+         data-prefix="${prefix}">
+
+      <div class="effect-heading">
+        <h5>${config.originalConcept
+          ? "Your Original Effect"
+          : "Custom Effect " + index}</h5>
+
+        <p>${config.count > 1
+          ? "Configure this effect independently of the other effects in your package."
+          : "Personalize your requested TikTok effect."}</p>
+      </div>
+
+      ${config.originalConcept
+        ? originalConceptSection(id,prefix)
+        : faceStyleSection(id,prefix,config)}
+
+      ${facialFeaturesSection(id,prefix,config)}
+
+      ${eyeColorSection(id,prefix,config)}
+
+      ${eyelashesSection(id,prefix,config)}
+
+      ${frecklesSection(id,prefix,config)}
+
+      ${blushSection(id,prefix,config)}
+
+      ${skinAndEyelinerSection(id,prefix)}
+
+      ${referencesSection(id,prefix)}
+
+      ${config.customIdentity
+        ? identitySection(id,prefix)
+        : ""}
+
+      ${additionalDetailsSection(id,prefix,config)}
+
+    </div>
+  `;
+
+  return html;
+}
+
+/* CREATE ALL FIVE PACKAGE MODULES */
+Object.values(packages).forEach(function(config){
+  const container = document.getElementById(
+    config.key + "EffectsContainer"
+  );
+
+  let markup = "";
+
+  for(let i = 1; i <= config.count; i++){
+    markup += buildEffect(config,i);
+  }
+
+  container.innerHTML = markup;
+});
+
+/* CONDITIONAL CONTROLS */
+function getCheckedValue(parent,selector){
+  const selected = parent.querySelector(selector + ":checked");
+  return selected ? selected.value : "";
+}
+
+function setCondition(card,key,visible){
+  const field = card.querySelector(
+    '[data-conditional="' + key + '"]'
+  );
+
+  if(field){
+    field.hidden = !visible;
+  }
+}
+
+/*
+  A field is enabled only when it belongs to the active
+  package and all of its conditional parents are visible.
+*/
+function syncControls(root,enabled){
+  root.querySelectorAll("input,select,textarea").forEach(function(field){
+    const hiddenParent = field.closest("[hidden]");
+    const inactiveSection = field.closest(".form-section:not(.active)");
+
+    const available =
+      enabled &&
+      !hiddenParent &&
+      !inactiveSection;
+
+    field.disabled = !available;
+
+    field.required = available && (
+      field.dataset.required === "true" ||
+      field.dataset.conditionalRequired === "true"
+    );
+  });
+}
+
+/* EYE COLOR SWATCHES */
+function updateEyeSwatches(card){
+  card.querySelectorAll(".eye-color-row").forEach(function(row){
+    const select = row.querySelector("select");
+    const swatch = row.querySelector(".eye-swatch");
+
+    swatch.style.background =
+      eyeColorSwatches[select.value] || "#e8e3d9";
+
+    swatch.classList.toggle(
+      "original",
+      select.value === "Original Eye Color"
+    );
+  });
+}
+
+/* UPDATE ONE EFFECT WITHOUT AFFECTING OTHER EFFECTS */
+function updateEffectCard(card){
+  const eyeMode = getCheckedValue(
+    card,
+    '[data-role="eye-mode"]'
+  );
+
+  const eyeLeft = card.querySelector('[data-role="left-eye"]');
+  const eyeRight = card.querySelector('[data-role="right-eye"]');
+  const eyeSelectors = card.querySelector(".eye-selectors");
+
+  const hasEyeColor = eyeMode !== "Original Eye Color";
+  const heterochromia = eyeMode === "Heterochromia";
+
+  setCondition(card,"eye-colors",hasEyeColor);
+  setCondition(card,"right-eye",heterochromia);
+
+  eyeSelectors.classList.toggle("single",!heterochromia);
+
+  const firstEyeLabel = eyeLeft
+    .closest(".form-field")
+    .querySelector("[data-eye-label]");
+
+  firstEyeLabel.textContent = heterochromia
+    ? "Left Eye"
+    : "Color for Both Eyes";
+
+  const eyeChanged =
+    hasEyeColor && (
+      eyeLeft.value !== "Original Eye Color" ||
+      (heterochromia &&
+        eyeRight.value !== "Original Eye Color")
     );
 
-    setField(
-      ".effect-style1",
-      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Style1" + number,
-      prefix + " Face Style 1",
-      "Effect " + number + " — Face Style 1 *"
+  setCondition(card,"eye-intensity",eyeChanged);
+
+  updateEyeSwatches(card);
+
+  /* LASH INTENSITY */
+  const lashValue = getCheckedValue(
+    card,
+    '[data-role="lash-group"] input[type="radio"]'
+  );
+
+  setCondition(
+    card,
+    "lash-intensity",
+    lashValue !== "" && lashValue !== "None"
+  );
+
+  /* FRECKLES INTENSITY */
+  const freckles = card.querySelector('[data-role="freckles"]');
+
+  setCondition(
+    card,
+    "freckles-intensity",
+    freckles.value !== "None"
+  );
+
+  card.querySelector('[data-role="freckles-description"]')
+    .textContent = frecklesDescriptions[freckles.value] || "";
+
+  /* BLUSH INTENSITY */
+  const blush = card.querySelector('[data-role="blush"]');
+
+  setCondition(
+    card,
+    "blush-intensity",
+    blush.value !== "None"
+  );
+
+  /* FACE STYLE COMBINATION */
+  const secondStyle = card.querySelector(
+    '[data-role="second-style"]'
+  );
+
+  if(secondStyle){
+    const firstStyle = getCheckedValue(
+      card,
+      'input[name="' + card.dataset.prefix + ' Face Style 1"]'
     );
 
-    setField(
-      ".effect-style2",
-      packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Style2" + number,
-      prefix + " Face Style 2",
-      "Effect " + number + " — Face Style 2 (Optional)"
-    );
-
-    const combination = card.querySelector(".effect-combination");
-    combination.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Combination" + number;
-    combination.name = prefix + " Face Style Combination";
-
-    const combinationLabel = card.querySelector(".combination-label");
-    combinationLabel.htmlFor = combination.id;
-
-    const combinationField = combination.closest(".conditional-field");
-    combinationField.querySelector("label").textContent =
-      "Effect " + number + " — Describe the Face Style Combination *";
-
-    const same = card.querySelector(".effect-eye-same");
-    const different = card.querySelector(".effect-eye-different");
-    const eyeGroupName = prefix + " Eye Mode";
-
-    same.name = eyeGroupName;
-    different.name = eyeGroupName;
-
-    const eyeLeft = card.querySelector(".effect-left-eye");
-    const eyeRight = card.querySelector(".effect-right-eye");
-
-    eyeLeft.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "LeftEye" + number;
-    eyeRight.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "RightEye" + number;
-    eyeLeft.name = prefix + " Left Eye";
-    eyeRight.name = prefix + " Right Eye";
-
-    card.querySelector(".effect-left-label").htmlFor = eyeLeft.id;
-    card.querySelector(".effect-right-label").htmlFor = eyeRight.id;
-
-    const lashOptions = [
-      ["lash-none", "None"],
-      ["lash-natural", "Natural / No Added"],
-      ["lash-soft", "Soft"],
-      ["lash-normal", "Normal"],
-      ["lash-cat", "Cat"],
-      ["lash-volume", "Extra Volume"]
-    ];
-
-    lashOptions.forEach(function(option, lashIndex) {
-      const input = card.querySelector("." + option[0]);
-      const label = input.parentElement.querySelector("label");
-      const inputId = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") +
-        "Lash" + number + "_" + (lashIndex + 1);
-
-      input.id = inputId;
-      input.name = prefix + " Eyelash Type";
-      input.value = option[1];
-      label.htmlFor = inputId;
+    Array.from(secondStyle.options).forEach(function(option){
+      option.disabled =
+        option.value !== "No second style" &&
+        option.value === firstStyle;
     });
 
-    const freckles = card.querySelector(".effect-freckles");
-    freckles.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Freckles" + number;
-    freckles.name = prefix + " Freckles";
-    card.querySelector(".freckles-label").htmlFor = freckles.id;
+    if(secondStyle.value === firstStyle){
+      secondStyle.value = "No second style";
+    }
 
-    const blush = card.querySelector(".effect-blush");
-    blush.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Blush" + number;
-    blush.name = prefix + " Blush";
-    card.querySelector(".blush-label").htmlFor = blush.id;
-
-    const intensity = card.querySelector(".effect-intensity");
-    intensity.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Intensity" + number;
-    intensity.name = prefix + " Blush Intensity";
-    card.querySelector(".intensity-label").htmlFor = intensity.id;
-
-    const extraFields = [
-      [".effect-eyeliner", "Eyeliner", "Eyeliner"], [".effect-eyeshadow", "Eyeshadow", "Eyeshadow"],
-      [".effect-eye-appearance", "EyeAppearance", "Eye Appearance"], [".effect-waterline", "Waterline", "Waterline / Inner Corner"],
-      [".effect-lip-style", "LipStyle", "Lip Style"], [".effect-lip-color", "LipColor", "Lip Color"],
-      [".effect-highlighter", "Highlighter", "Highlighter"], [".effect-contour", "Contour", "Contour / Bronzer"],
-      [".effect-skin-texture", "SkinTexture", "Skin Texture"], [".effect-beauty-marks", "BeautyMarks", "Beauty Marks"],
-      [".effect-brows", "Brows", "Eyebrow Style"], [".effect-under-eye", "UnderEye", "Under-eye Detail"],
-      [".effect-face-finish", "FaceFinish", "Overall Finish"], [".effect-makeup-intensity", "MakeupIntensity", "Overall Makeup Intensity"],
-      [".effect-proportions", "Proportions", "Facial Proportions"], [".effect-nose-direction", "NoseDirection", "Nose Direction"],
-      [".effect-signature-details", "SignatureDetails", "Signature Details / Distinctive Features"]
-    ];
-    extraFields.forEach(function(config) {
-      const field = card.querySelector(config[0]);
-      if (!field) return;
-      field.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + config[1] + number;
-      field.name = prefix + " " + config[2];
-      const label = field.closest(".form-field").querySelector("label");
-      if (label) label.htmlFor = field.id;
-    });
-
-    const details = card.querySelector(".effect-details");
-    details.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Details" + number;
-    details.name = prefix + " Detailed Customization Brief";
-    card.querySelector(".details-label").htmlFor = details.id;
-
-    const reference = card.querySelector(".effect-reference");
-    reference.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Reference" + number;
-    reference.name = prefix + " Reference Image";
-    card.querySelector(".reference-label").htmlFor = reference.id;
-
-    const cover = card.querySelector(".effect-cover");
-    cover.id = packageName.toLowerCase().replace(/[^a-z0-9]+/g, "") + "Cover" + number;
-    cover.name = prefix + " Proposed TikTok Cover Image";
-    card.querySelector(".cover-label").htmlFor = cover.id;
-
-    const eyeHeading = card.querySelector(".effect-eye-heading");
-    eyeHeading.textContent = "Effect " + number + " — Eye Colors";
-
-    container.appendChild(clone);
-
-    const insertedCard = container.querySelector(
-      '.effect-card[data-effect-number="' + number + '"]'
+    setCondition(
+      card,
+      "combination",
+      secondStyle.value !== "No second style"
     );
-
-    setupEffectCard(insertedCard);
   }
+
+  /* CUSTOM NAME */
+  const nameMode = getCheckedValue(
+    card,
+    '[data-role="name-mode"]'
+  );
+
+  setCondition(
+    card,
+    "custom-name",
+    nameMode === "Customer proposed name"
+  );
+
+  /* CUSTOM COVER */
+  const coverMode = getCheckedValue(
+    card,
+    '[data-role="cover-mode"]'
+  );
+
+  setCondition(
+    card,
+    "custom-cover",
+    coverMode === "Customer proposed cover"
+  );
+
+  const section = card.closest(".form-section");
+
+  syncControls(
+    card,
+    section && section.classList.contains("active")
+  );
 }
 
-/* INDEPENDENT EYE AND FACE-STYLE SETTINGS */
-function setupEffectCard(card) {
-  const same = card.querySelector(".effect-eye-same");
-  const different = card.querySelector(".effect-eye-different");
-  const left = card.querySelector(".effect-left-eye");
-  const right = card.querySelector(".effect-right-eye");
+/* ACTIVE PACKAGE AND SUMMARY */
+function updatePackageFields(){
+  formError.textContent = "";
 
-  const style2 = card.querySelector(".effect-style2");
-  const combinationField = card.querySelector(".conditional-field");
-  const combination = card.querySelector(".effect-combination");
+  const config = packages[packageSelect.value];
 
-  function updateEyes() {
-    const isDifferent = different.checked;
+  Object.values(packages).forEach(function(item){
+    const section = document.getElementById(item.key + "Fields");
 
-    right.disabled = !isDifferent;
-    right.required = isDifferent;
-
-    if (!isDifferent) {
-      right.value = left.value;
-    }
-  }
-
-  left.addEventListener("change", function() {
-    if (same.checked) {
-      right.value = left.value;
-    }
-  });
-
-  same.addEventListener("change", updateEyes);
-  different.addEventListener("change", updateEyes);
-
-  function updateCombination() {
-    const hasSecondStyle = Boolean(style2.value);
-
-    combinationField.classList.toggle("visible", hasSecondStyle);
-    combination.required = hasSecondStyle;
-
-    if (!hasSecondStyle) {
-      combination.value = "";
-    }
-  }
-
-  style2.addEventListener("change", updateCombination);
-
-  updateEyes();
-  updateCombination();
-}
-
-/* CREATE INDEPENDENT EFFECTS */
-generateEffectCards("multiEffectsContainer", 2, "MULTI-STYLE");
-generateEffectCards("tripleEffectsContainer", 3, "TRIPLE SET");
-
-/* EYE SELECTORS FOR MINI, BASIC AND PREMIUM */
-function setupStandardEyeSelector(sectionId, modeName, leftId, rightId) {
-  const section = document.getElementById(sectionId);
-  const left = document.getElementById(leftId);
-  const right = document.getElementById(rightId);
-
-  if (!section || !left || !right) return;
-
-  const modes = section.querySelectorAll('input[name="' + modeName + '"]');
-
-  function update() {
-    const selected = section.querySelector('input[name="' + modeName + '"]:checked');
-    const different = selected && selected.value === "different";
-
-    right.disabled = !different;
-    right.required = Boolean(different);
-
-    if (!different) {
-      right.value = left.value;
-    }
-  }
-
-  left.addEventListener("change", function() {
-    const selected = section.querySelector('input[name="' + modeName + '"]:checked');
-    if (!selected || selected.value === "same") {
-      right.value = left.value;
-    }
-  });
-
-  modes.forEach(function(mode) {
-    mode.addEventListener("change", update);
-  });
-
-  update();
-}
-
-setupStandardEyeSelector("miniFields", "MINI Eye Mode", "miniLeftEye", "miniRightEye");
-setupStandardEyeSelector("basicFields", "BASIC Eye Mode", "basicLeftEye", "basicRightEye");
-setupStandardEyeSelector("premiumFields", "PREMIUM Eye Mode", "premiumLeftEye", "premiumRightEye");
-
-/* DYNAMIC PACKAGE VISIBILITY AND REQUIRED FIELDS */
-function updatePackageFields() {
-  Object.values(formSections).forEach(function(section) {
     section.classList.remove("active");
 
-    section.querySelectorAll("input, select, textarea").forEach(function(field) {
-      field.disabled = true;
-      field.required = false;
-    });
+    syncControls(section,false);
   });
 
-  const activeSection = formSections[packageSelect.value];
+  const summary = document.getElementById("packageSummary");
+  const conditions = document.getElementById("orderConditions");
+  const additional = document.getElementById("additionalInfoField");
 
-  if (!activeSection) return;
+  summary.hidden = !config;
+  conditions.hidden = !config;
+  additional.hidden = !config;
 
-  activeSection.classList.add("active");
+  submitOrder.disabled = !config;
 
-  activeSection.querySelectorAll("input, select, textarea").forEach(function(field) {
-    field.disabled = false;
-    field.required = field.dataset.required === "true";
-  });
-
-  /* MINI keeps its starter scope focused; advanced controls remain excluded from its submission. */
-  if (activeSection.id === "miniFields") {
-    activeSection.querySelectorAll(".mini-advanced-options input, .mini-advanced-options select, .mini-advanced-options textarea").forEach(function(field) {
-      field.disabled = true;
-      field.required = false;
-    });
-  }
-
-  /* Reapply conditional fields after enabling the selected package. */
-  activeSection.querySelectorAll(".effect-card").forEach(function(card) {
-    const style2 = card.querySelector(".effect-style2");
-    const combination = card.querySelector(".effect-combination");
-    const combinationField = card.querySelector(".conditional-field");
-
-    if (style2 && combination) {
-      const hasSecond = Boolean(style2.value);
-      combinationField.classList.toggle("visible", hasSecond);
-      combination.disabled = !hasSecond;
-      combination.required = hasSecond;
-    }
-
-    const same = card.querySelector(".effect-eye-same");
-    const right = card.querySelector(".effect-right-eye");
-
-    if (same && right) {
-      right.disabled = card.querySelector(".effect-eye-different").checked === false;
-    }
-  });
-
-  activeSection.querySelectorAll(".effect-card").forEach(function(card) {
-    const right = card.querySelector(".effect-right-eye");
-    const different = card.querySelector(".effect-eye-different");
-
-    if (right && different) {
-      right.disabled = !different.checked;
-      right.required = different.checked;
-      if (!different.checked) {
-        right.value = card.querySelector(".effect-left-eye").value;
-      }
-    }
-  });
-
-  const standardEyeConfigs = [
-    ["miniFields", "MINI Eye Mode", "miniLeftEye", "miniRightEye"],
-    ["basicFields", "BASIC Eye Mode", "basicLeftEye", "basicRightEye"],
-    ["premiumFields", "PREMIUM Eye Mode", "premiumLeftEye", "premiumRightEye"]
-  ];
-
-  standardEyeConfigs.forEach(function(config) {
-    const section = document.getElementById(config[0]);
-    const left = document.getElementById(config[2]);
-    const right = document.getElementById(config[3]);
-
-    if (!section || !left || !right) return;
-
-    const selected = section.querySelector('input[name="' + config[1] + '"]:checked');
-    const different = selected && selected.value === "different";
-
-    right.disabled = !different;
-    right.required = Boolean(different);
-
-    if (!different) right.value = left.value;
-  });
-}
-
-packageSelect.addEventListener("change", function() {
-  updatePackageFields();
-  updateOrderOverview();
-});
-
-/* PRICING CTAS: preselect the exact package before moving to the order form. */
-document.querySelectorAll("[data-select-package]").forEach(function(link) {
-  link.addEventListener("click", function() {
-    packageSelect.value = link.dataset.selectPackage;
-    updatePackageFields();
-    updateOrderOverview();
-  });
-});
-
-updatePackageFields();
-updateOrderOverview();
-orderForm.addEventListener("input", updateFormProgress);
-orderForm.addEventListener("change", updateFormProgress);
-
-/* FILE VALIDATION */
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
-
-function validateFile(input) {
-  const file = input.files && input.files[0];
-  let feedback = input.parentElement.querySelector(".file-feedback");
-  if (!feedback) {
-    feedback = document.createElement("span");
-    feedback.className = "file-feedback";
-    feedback.setAttribute("aria-live", "polite");
-    input.insertAdjacentElement("afterend", feedback);
-  }
-  const field = input.closest(".form-field");
-  field.classList.remove("has-error");
-  feedback.classList.remove("is-error");
-  if (!file) { feedback.textContent = ""; return true; }
-
-  const extension = file.name.split(".").pop().toLowerCase();
-  const allowedMime = ["image/jpeg", "image/png", "image/webp"];
-  if (!ALLOWED_EXTENSIONS.includes(extension) || (file.type && !allowedMime.includes(file.type))) {
-    feedback.textContent = "Unsupported format. Please choose a JPG, PNG or WEBP image.";
-    feedback.classList.add("is-error");
-    field.classList.add("has-error");
-    input.value = "";
-    return false;
-  }
-  if (file.size > MAX_FILE_SIZE) {
-    feedback.textContent = "This image is larger than 10 MB. Please choose a smaller file.";
-    feedback.classList.add("is-error");
-    field.classList.add("has-error");
-    input.value = "";
-    return false;
-  }
-  feedback.textContent = file.name + " · " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
-  return true;
-}
-
-orderForm.addEventListener("change", function(event) {
-  if (event.target.matches('input[type="file"]')) {
-    validateFile(event.target);
-  }
-});
-
-/* ACCESSIBLE INLINE FORM FEEDBACK */
-function showFormError(message) {
-  const panel = document.getElementById("formErrorSummary");
-  panel.textContent = message;
-  panel.hidden = false;
-  panel.scrollIntoView({behavior:"smooth", block:"center"});
-}
-
-/* FACE STYLE COMBINATION VALIDATION */
-function validateEffectStylePairs(activeSection) {
-  const cards = activeSection.querySelectorAll(".effect-card");
-
-  for (const card of cards) {
-    const first = card.querySelector(".effect-style1");
-    const second = card.querySelector(".effect-style2");
-
-    if (second.value && first.value === second.value) {
-      showFormError("Effect " + card.dataset.effectNumber + ": choose two different Face Styles, or leave Face Style 2 empty.");
-      second.focus();
-      return false;
-    }
-
-    if (second.value && !card.querySelector(".effect-combination").value.trim()) {
-      showFormError("Effect " + card.dataset.effectNumber + ": describe how the two selected Face Styles should be combined.");
-      card.querySelector(".effect-combination").focus();
-      return false;
-    }
-  }
-
-  return true;
-}
-
-/* FINAL FORM VALIDATION */
-orderForm.addEventListener("submit", function(event) {
-  const activeSection = formSections[packageSelect.value];
-  const errorPanel = document.getElementById("formErrorSummary");
-  errorPanel.hidden = true;
-
-  if (!activeSection) {
-    event.preventDefault();
-    showFormError("Please select a package before submitting your request.");
-    packageSelect.focus();
+  if(!config){
+    syncControls(conditions,false);
+    syncControls(additional,false);
     return;
   }
 
-  /* Validate every selected-package upload before the form is sent. */
-  const fileInputs = activeSection.querySelectorAll('input[type="file"]:not(:disabled)');
-  for (const input of fileInputs) {
-    if (!validateFile(input)) {
-      event.preventDefault();
-      input.focus();
-      showFormError("Please correct the highlighted image upload before submitting.");
-      return;
-    }
-  }
+  const activeSection = document.getElementById(
+    config.key + "Fields"
+  );
 
-  /* Validate independent Face Style combinations in MULTI and TRIPLE. */
-  if (["MULTI-STYLE - €55", "TRIPLE SET - €75"].includes(packageSelect.value)) {
-    if (!validateEffectStylePairs(activeSection)) {
-      event.preventDefault();
-      return;
-    }
-  }
+  activeSection.classList.add("active");
 
-  const submitButton = orderForm.querySelector(".order-submit");
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending your request…";
+  document.getElementById("summaryName").textContent =
+    config.name;
+
+  document.getElementById("summaryPrice").textContent =
+    config.price;
+
+  document.getElementById("summaryDetails").textContent =
+    config.count +
+    (config.count > 1
+      ? " independent TikTok effects"
+      : " TikTok effect") +
+    " · " +
+    config.revisions +
+    " complimentary revisions";
+
+  activeSection.querySelectorAll("[data-effect-card]")
+    .forEach(updateEffectCard);
+
+  const approvalCondition = document.getElementById(
+    "approvalCondition"
+  );
+
+  const approvalConsent = document.getElementById(
+    "approvalConsent"
+  );
+
+  approvalCondition.hidden = !config.customIdentity;
+
+  approvalConsent.dataset.required =
+    config.customIdentity ? "true" : "false";
+
+  document.getElementById("revisionPolicyText").textContent =
+    "This package includes " +
+    config.revisions +
+    " complimentary revisions" +
+    (config.count > 1 ? " for the entire package." : ".") +
+    " Corrections needed because the delivered work does not match the initially agreed specifications do not count as customer revisions. Additional revisions may incur a charge, subject to prior agreement.";
+
+  /* Confirm conditions again when changing package. */
+  document.getElementById("publicConsent").checked = false;
+  document.getElementById("revisionConsent").checked = false;
+  approvalConsent.checked = false;
+
+  syncControls(additional,true);
+  updateImagePermissions();
+}
+
+/* AUTOMATIC PACKAGE PRESELECTION FROM PRICING BUTTONS */
+document.querySelectorAll(".package-button").forEach(function(button){
+  button.addEventListener("click",function(event){
+    event.preventDefault();
+
+    packageSelect.value = button.dataset.package;
+
+    updatePackageFields();
+
+    orderForm.scrollIntoView({
+      behavior:window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "auto" : "smooth",
+      block:"start"
+    });
+
+    packageSelect.focus({preventScroll:true});
+  });
 });
+
+packageSelect.addEventListener(
+  "change",
+  updatePackageFields
+);
+
+/* ERROR MESSAGE */
+function showError(message,field){
+  formError.textContent = message;
+
+  if(field){
+    field.focus();
+    field.scrollIntoView({
+      behavior:"auto",
+      block:"center"
+    });
+  }else{
+    formError.scrollIntoView({
+      behavior:"auto",
+      block:"center"
+    });
+  }
+}
+
+/* VALIDATE FILE FORMAT AND SIZE */
+function getFileError(input){
+  if(input.disabled || !input.files || !input.files.length){
+    return "";
+  }
+
+  const files = Array.from(input.files);
+
+  for(const file of files){
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if(!ALLOWED_EXTENSIONS.includes(extension)){
+      return "Invalid file format. Please select a JPG, JPEG, PNG or WEBP image.";
+    }
+
+    if(file.size > MAX_FILE_SIZE){
+      return "The selected image exceeds the maximum size of 10 MB.";
+    }
+
+    if(file.size === 0){
+      return "The selected file is empty. Please choose another image.";
+    }
+  }
+
+  return "";
+}
+
+function updateFileStatus(input){
+  const status = input.closest(".file-field")
+    .querySelector(".file-status");
+
+  if(!input.files || !input.files.length){
+    status.textContent = "No image selected.";
+    return;
+  }
+
+  const file = input.files[0];
+
+  status.textContent =
+    file.name +
+    " · " +
+    (file.size / (1024 * 1024)).toFixed(2) +
+    " MB";
+}
+
+/* IMAGE PERMISSIONS ONLY WHEN IMAGES ARE PROVIDED */
+function updateImagePermissions(){
+  const config = packages[packageSelect.value];
+
+  const condition = document.getElementById(
+    "imagePermissionCondition"
+  );
+
+  const consent = document.getElementById("imageConsent");
+
+  const activeFiles = Array.from(
+    orderForm.querySelectorAll(
+      '.form-section.active input[type="file"]:not(:disabled)'
+    )
+  );
+
+  const hasImages = activeFiles.some(function(input){
+    return input.files && input.files.length > 0;
+  });
+
+  condition.hidden = !config || !hasImages;
+
+  consent.dataset.required =
+    config && hasImages ? "true" : "false";
+
+  if(!hasImages){
+    consent.checked = false;
+  }
+
+  syncControls(
+    document.getElementById("orderConditions"),
+    Boolean(config)
+  );
+}
+
+/* FORM CHANGE HANDLER */
+orderForm.addEventListener("change",function(event){
+  const field = event.target;
+
+  if(field === packageSelect){
+    return;
+  }
+
+  formError.textContent = "";
+
+  const card = field.closest("[data-effect-card]");
+
+  if(card){
+    updateEffectCard(card);
+  }
+
+  if(field.matches('input[type="file"]')){
+    const error = getFileError(field);
+
+    if(error){
+      field.value = "";
+      updateFileStatus(field);
+      showError(error,field);
+    }else{
+      updateFileStatus(field);
+    }
+
+    document.getElementById("imageConsent").checked = false;
+  }
+
+  if(field.dataset.role === "cover-mode"){
+    document.getElementById("imageConsent").checked = false;
+  }
+
+  updateImagePermissions();
+});
+
+/* ADD READABLE EYE COLORS TO SUBMISSION */
+orderForm.addEventListener("formdata",function(event){
+  const activeCards = orderForm.querySelectorAll(
+    ".form-section.active [data-effect-card]"
+  );
+
+  activeCards.forEach(function(card){
+    const prefix = card.dataset.prefix;
+
+    const mode = getCheckedValue(
+      card,
+      '[data-role="eye-mode"]'
+    );
+
+    const left = card.querySelector(
+      '[data-role="left-eye"]'
+    ).value;
+
+    const right = card.querySelector(
+      '[data-role="right-eye"]'
+    ).value;
+
+    if(mode === "Original Eye Color"){
+      event.formData.set(
+        prefix + " Left Eye",
+        "Original Eye Color"
+      );
+
+      event.formData.set(
+        prefix + " Right Eye",
+        "Original Eye Color"
+      );
+    }else if(mode === "Same Color"){
+      event.formData.set(prefix + " Left Eye",left);
+      event.formData.set(prefix + " Right Eye",left);
+    }else if(mode === "Heterochromia"){
+      event.formData.set(prefix + " Left Eye",left);
+      event.formData.set(prefix + " Right Eye",right);
+    }
+  });
+});
+
+/* FINAL VALIDATION BEFORE SUBMISSION */
+orderForm.addEventListener("submit",function(event){
+  const config = packages[packageSelect.value];
+
+  formError.textContent = "";
+
+  if(!config){
+    event.preventDefault();
+    showError("Please select a package.",packageSelect);
+    return;
+  }
+
+  const activeSection = document.getElementById(
+    config.key + "Fields"
+  );
+
+  activeSection.querySelectorAll("[data-effect-card]")
+    .forEach(updateEffectCard);
+
+  updateImagePermissions();
+
+  /* Reject whitespace-only mandatory text fields. */
+  const requiredTextFields = orderForm.querySelectorAll(
+    'textarea[required]:not(:disabled), input[type="text"][required]:not(:disabled)'
+  );
+
+  for(const field of requiredTextFields){
+    if(!field.value.trim()){
+      event.preventDefault();
+      showError(
+        "Please complete all required project details.",
+        field
+      );
+      return;
+    }
+  }
+
+  /* Validate each independent effect. */
+  const cards = activeSection.querySelectorAll(
+    "[data-effect-card]"
+  );
+
+  for(const card of cards){
+    const prefix = card.dataset.prefix;
+
+    /* Validate Face Style combinations. */
+    const second = card.querySelector(
+      '[data-role="second-style"]'
+    );
+
+    if(second && second.value !== "No second style"){
+      const first = getCheckedValue(
+        card,
+        'input[name="' + prefix + ' Face Style 1"]'
+      );
+
+      if(first === second.value){
+        event.preventDefault();
+
+        showError(
+          "Please choose two different Face Styles or remove the second Face Style.",
+          second
+        );
+
+        return;
+      }
+
+      const combination = card.querySelector(
+        '[data-conditional="combination"] textarea'
+      );
+
+      if(!combination.value.trim()){
+        event.preventDefault();
+
+        showError(
+          "Please describe how you would like your two Face Styles to be combined.",
+          combination
+        );
+
+        return;
+      }
+    }
+
+    /* Validate eye color mode. */
+    const eyeMode = getCheckedValue(
+      card,
+      '[data-role="eye-mode"]'
+    );
+
+    const left = card.querySelector('[data-role="left-eye"]');
+    const right = card.querySelector('[data-role="right-eye"]');
+
+    if(
+      eyeMode === "Same Color" &&
+      left.value === "Original Eye Color"
+    ){
+      event.preventDefault();
+
+      showError(
+        "Please choose a color for both eyes or select Keep Original Eye Color.",
+        left
+      );
+
+      return;
+    }
+
+    if(
+      eyeMode === "Heterochromia" &&
+      left.value === right.value
+    ){
+      event.preventDefault();
+
+      showError(
+        "Please choose different eye colors for heterochromia or select Same Color.",
+        right
+      );
+
+      return;
+    }
+  }
+
+  /* Only validate images from enabled fields. */
+  const files = activeSection.querySelectorAll(
+    'input[type="file"]:not(:disabled)'
+  );
+
+  for(const input of files){
+    const error = getFileError(input);
+
+    if(error){
+      event.preventDefault();
+      showError(error,input);
+      return;
+    }
+  }
+
+  /* Native browser validation of mandatory controls. */
+  if(!orderForm.checkValidity()){
+    event.preventDefault();
+    orderForm.reportValidity();
+    return;
+  }
+
+  /* Form is valid. Continue with the existing Formspree submission. */
+});
+
+/* INITIAL STATE */
+updatePackageFields();
 </script>
 
-</main>
 </body>
 </html>
