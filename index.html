@@ -238,7 +238,7 @@ section{position:relative}
 .order-submit:disabled{opacity:.5;cursor:not-allowed}
 .form-privacy{color:var(--muted);font-size:10px;line-height:1.8}
 
-/* UPDATED CONFIGURATOR */
+/* CONFIGURATOR */
 [hidden]{display:none!important}
 .order-form input[type="radio"],
 .order-form input[type="checkbox"]{accent-color:var(--gold)}
@@ -298,6 +298,97 @@ section{position:relative}
 .form-error{padding:14px;border:1px solid #bb8680;background:#fff4f1;color:#873d37;font-size:12px;line-height:1.6}
 .form-error:empty{display:none}
 .noscript-message{padding:20px;border:1px solid var(--gold);font-size:12px;background:var(--ivory)}
+
+/* NEW CUSTOM INTENSITY SLIDERS */
+.custom-intensity-control{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:8px;
+  padding:18px 15px;
+  background:var(--white);
+  border:1px solid var(--border);
+}
+.intensity-control-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.intensity-control-heading label{
+  color:var(--text);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.intensity-percentage{
+  color:#987c4e;
+  font-family:var(--serif);
+  font-size:29px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.order-form .custom-intensity-control input[type="range"]{
+  -webkit-appearance:none;
+  appearance:none;
+  display:block;
+  width:100%;
+  min-height:32px;
+  height:32px;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  touch-action:pan-y;
+  --range-progress:34.34%;
+}
+.custom-intensity-control input[type="range"]::-webkit-slider-runnable-track{
+  height:5px;
+  border-radius:20px;
+  background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--range-progress),#e6dfd3 var(--range-progress),#e6dfd3 100%);
+}
+.custom-intensity-control input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px;
+  height:22px;
+  margin-top:-8.5px;
+  border:2px solid var(--white);
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 1px var(--gold),0 2px 6px rgba(0,0,0,.12);
+}
+.custom-intensity-control input[type="range"]::-moz-range-track{
+  height:5px;
+  border-radius:20px;
+  background:#e6dfd3;
+}
+.custom-intensity-control input[type="range"]::-moz-range-progress{
+  height:5px;
+  border-radius:20px;
+  background:var(--gold);
+}
+.custom-intensity-control input[type="range"]::-moz-range-thumb{
+  width:18px;
+  height:18px;
+  border:2px solid var(--white);
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 1px var(--gold);
+}
+.intensity-scale{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:10px;
+}
+.intensity-control-note{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
 
 /* CONTACT AND FOOTER */
 .contact{padding:110px 0;background:var(--ivory)}
@@ -429,6 +520,7 @@ section{position:relative}
   .conditions{padding:16px}
   .package-summary{padding:18px}
   .package-summary-main strong{font-size:22px}
+  .custom-intensity-control{padding:14px 10px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -540,6 +632,7 @@ section{position:relative}
       </div>
       <p class="section-description">Discover five different beauty directions. Choose the style that inspires you and make it your own with personalized beauty details.</p>
     </div>
+
     <div class="face-grid">
       <article class="face-card">
         <div class="face-image">
@@ -587,6 +680,7 @@ section{position:relative}
         <a href="#order" class="face-link">Create this style →</a>
       </article>
     </div>
+
     <div class="face-bottom">
       <p>These five Face Styles are the starting points for custom effects. You can personalize your chosen style with your own beauty details and creative ideas.</p>
       <a href="#order" class="btn">Start Your Custom Project</a>
@@ -630,6 +724,7 @@ section{position:relative}
       </div>
       <p class="section-description">Discover the beauty details that can be incorporated into your Custom Effect. Explore each category to see the available styles and find inspiration for your own personalized design.</p>
     </div>
+
     <div class="custom-gallery-grid">
       <article class="custom-example">
         <div class="custom-example-image">
@@ -672,6 +767,7 @@ section{position:relative}
         </div>
       </article>
     </div>
+
     <p class="custom-gallery-note">This gallery is an inspiration showcase, not a product catalogue. Every detail can be discussed and personalized as part of a Custom Effect request.</p>
     <div class="custom-gallery-cta">
       <a href="#order" class="btn">Create Your Custom Effect</a>
@@ -1707,16 +1803,68 @@ function facialFeaturesSection(id,prefix,config){
   `;
 }
 
-/* INDEPENDENT INTENSITY CONTROL */
+/* NEW INDEPENDENT INTENSITY CONTROL */
 function intensityField(id,prefix,label,values,condition){
+
+  const availableIntensities = [
+    ...values,
+    "Custom Intensity"
+  ];
+
   return `
     <div class="form-field intensity-field"
          data-conditional="${condition}"
          hidden>
-      <label for="${id}">${escapeHTML(label)}</label>
-      <select id="${id}" name="${escapeHTML(prefix + " " + label)}">
-        ${optionList(values,values[0])}
+
+      <label for="${id}">
+        ${escapeHTML(label)}
+      </label>
+
+      <select id="${id}"
+              name="${escapeHTML(prefix + " " + label)}"
+              data-intensity-mode>
+        ${optionList(availableIntensities,values[0])}
       </select>
+
+      <div class="custom-intensity-control"
+           data-custom-slider
+           hidden>
+
+        <div class="intensity-control-heading">
+          <label for="${id}-percentage">
+            Custom Intensity
+          </label>
+
+          <output class="intensity-percentage"
+                  for="${id}-percentage"
+                  data-intensity-output>
+            35%
+          </output>
+        </div>
+
+        <input type="range"
+               id="${id}-percentage"
+               name="${escapeHTML(prefix + " " + label + " Percentage")}"
+               min="1"
+               max="100"
+               step="1"
+               value="35"
+               aria-label="${escapeHTML(label + " percentage")}"
+               data-intensity-value
+               disabled>
+
+        <div class="intensity-scale">
+          <span>Very Light · 1%</span>
+          <span>100% · Very Visible</span>
+        </div>
+
+        <p class="intensity-control-note">
+          Move the slider to choose your preferred visibility.
+          The selected percentage is a creative preference
+          and may be adapted to achieve the agreed result.
+        </p>
+
+      </div>
     </div>
   `;
 }
@@ -2249,6 +2397,67 @@ function updateEyeSwatches(card){
   });
 }
 
+/* NEW: UPDATE ONE CUSTOM INTENSITY SLIDER */
+function updateIntensitySlider(range){
+  const control = range.closest("[data-custom-slider]");
+
+  if(!control){
+    return;
+  }
+
+  const output = control.querySelector(
+    "[data-intensity-output]"
+  );
+
+  const minimum = Number(range.min);
+  const maximum = Number(range.max);
+  const value = Number(range.value);
+
+  let progress =
+    ((value - minimum) / (maximum - minimum)) * 100;
+
+  progress = Math.max(0,Math.min(100,progress));
+
+  output.textContent = value + "%";
+
+  range.style.setProperty(
+    "--range-progress",
+    progress + "%"
+  );
+
+  range.setAttribute(
+    "aria-valuetext",
+    value + " percent"
+  );
+}
+
+/* NEW: SHOW SLIDER ONLY WHEN CUSTOM INTENSITY IS SELECTED */
+function updateCustomIntensityControls(card){
+  card.querySelectorAll(".intensity-field").forEach(function(field){
+
+    const mode = field.querySelector("[data-intensity-mode]");
+
+    const control = field.querySelector(
+      "[data-custom-slider]"
+    );
+
+    const range = field.querySelector(
+      "[data-intensity-value]"
+    );
+
+    if(!mode || !control || !range){
+      return;
+    }
+
+    const isCustom = mode.value === "Custom Intensity";
+
+    control.hidden = !isCustom;
+
+    updateIntensitySlider(range);
+
+  });
+}
+
 /* UPDATE ONE EFFECT WITHOUT AFFECTING OTHER EFFECTS */
 function updateEffectCard(card){
   const eyeMode = getCheckedValue(
@@ -2371,6 +2580,9 @@ function updateEffectCard(card){
     "custom-cover",
     coverMode === "Customer proposed cover"
   );
+
+  /* NEW CUSTOM INTENSITY SLIDERS */
+  updateCustomIntensityControls(card);
 
   const section = card.closest(".form-section");
 
@@ -2586,6 +2798,16 @@ function updateImagePermissions(){
   );
 }
 
+/* NEW: REAL-TIME INTENSITY PERCENTAGE */
+orderForm.addEventListener("input",function(event){
+  const field = event.target;
+
+  if(field.matches('[data-intensity-value]')){
+    updateIntensitySlider(field);
+    formError.textContent = "";
+  }
+});
+
 /* FORM CHANGE HANDLER */
 orderForm.addEventListener("change",function(event){
   const field = event.target;
@@ -2623,7 +2845,7 @@ orderForm.addEventListener("change",function(event){
   updateImagePermissions();
 });
 
-/* ADD READABLE EYE COLORS TO SUBMISSION */
+/* ADD READABLE EYE COLORS AND INTENSITIES TO SUBMISSION */
 orderForm.addEventListener("formdata",function(event){
   const activeCards = orderForm.querySelectorAll(
     ".form-section.active [data-effect-card]"
@@ -2662,6 +2884,37 @@ orderForm.addEventListener("formdata",function(event){
       event.formData.set(prefix + " Left Eye",left);
       event.formData.set(prefix + " Right Eye",right);
     }
+
+    /* Include the chosen percentage with its intensity type. */
+    card.querySelectorAll(".intensity-field").forEach(function(field){
+
+      const modeSelect = field.querySelector(
+        "[data-intensity-mode]"
+      );
+
+      const range = field.querySelector(
+        "[data-intensity-value]"
+      );
+
+      if(
+        modeSelect &&
+        range &&
+        !modeSelect.disabled &&
+        !range.disabled &&
+        modeSelect.value === "Custom Intensity"
+      ){
+        event.formData.set(
+          modeSelect.name,
+          "Custom Intensity — " + range.value + "%"
+        );
+
+        event.formData.set(
+          range.name,
+          range.value + "%"
+        );
+      }
+
+    });
   });
 });
 
@@ -2783,6 +3036,30 @@ orderForm.addEventListener("submit",function(event){
       );
 
       return;
+    }
+
+    /* Validate all enabled custom intensity values. */
+    const ranges = card.querySelectorAll(
+      '[data-intensity-value]:not(:disabled)'
+    );
+
+    for(const range of ranges){
+      const value = Number(range.value);
+
+      if(
+        !Number.isInteger(value) ||
+        value < 1 ||
+        value > 100
+      ){
+        event.preventDefault();
+
+        showError(
+          "Please choose a custom intensity between 1% and 100%.",
+          range
+        );
+
+        return;
+      }
     }
   }
 
