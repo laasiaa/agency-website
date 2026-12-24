@@ -1,7 +1,6 @@
 
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1224,6 +1223,8 @@
 .visual-thumb[data-atlas="lash"]{background-image:var(--atlas-lash);background-size:300% 300%;aspect-ratio:var(--lash-aspect,4/3)}
 .visual-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .visual-thumb[data-kind="face"]{aspect-ratio:4/5}
+.visual-thumb[data-kind="freckles"]{aspect-ratio:1122/1402}
+.visual-thumb[data-kind="freckles"] img{object-fit:contain;object-position:center}
 .visual-thumb svg{width:100%;height:100%;display:block}
 .visual-thumb.visual-no-change{display:grid;place-items:center;background:var(--ivory,#f6f4ef);color:#86745e;font-family:Georgia,serif;font-size:23px}
 /* Ready-to-Order personalization */
@@ -1909,7 +1910,7 @@ const BeautyVisual = (() => {
   const maps = {
     "eye-extra": {atlas:"eye-extra",cols:2,rows:2,options:{"Light Pink":0,"Hazel Green":1,"Amber":2,"Honey":3}},
     eye: {atlas:"eye", cols:3, rows:3, options:{"Blue":0,"Green":1,"Grey":2,"Red":3,"Light purple":4,"Dark purple":5,"Hazel":6,"Black":7,"Brown":8}},
-    freckles: {atlas:"complexion",cols:3,rows:4,options:{"None":0,"Normal":1,"Trendy":2,"Soft":3}},
+    freckles: {atlas:"complexion",cols:3,rows:4,options:{"None":0}},
     blush: {atlas:"complexion",cols:3,rows:4,options:{"None":4,"Normal":5,"Rosy":6,"Red":7,"Peach":8}},
     skin: {atlas:"complexion",cols:3,rows:4,options:{"Natural Skin":9,"Smooth Skin":10}},
     lashes: {atlas:"lash",cols:3,rows:3,options:{"None":0,"Doll":1,"Cat":2,"Soft Cat":3,"Angel Lashes":4}},
@@ -1927,6 +1928,14 @@ const BeautyVisual = (() => {
     const span=document.createElement("span");
     span.className="visual-thumb"; span.setAttribute("aria-hidden","true");
     if(kind==="nose"||kind==="lips"){span.innerHTML=kind==="nose"?noseIllustration(value):lipsIllustration(value);return span;}
+    const frecklesPhotos={"Classic Doll Freckles":"freckles-classic-doll.png","Trendy Freckles":"freckles-trendy.webp?v=natural7","Soft Freckles":"freckles-soft.webp?v=natural7","Sun-Kissed Freckles":"freckles-sun-kissed.webp?v=natural7","Halo Freckles":"freckles-halo.webp?v=natural7","Cheek Veil Freckles":"freckles-cheek-veil.webp?v=natural7","Cocoa Freckles":"freckles-cocoa.webp?v=natural7"};
+    if(kind==="freckles"){
+      span.dataset.kind="freckles";
+      if(Object.hasOwn(frecklesPhotos,value)){
+        const img=document.createElement("img");img.src=frecklesPhotos[value];img.alt="";img.loading="lazy";img.decoding="async";span.append(img);
+      }else{span.classList.add("visual-no-change");span.textContent="—";}
+      return span;
+    }
     if(kind==="face" && faceImages[value]){
       span.dataset.kind="face";
       const img=document.createElement("img");img.src=faceImages[value];img.alt="";img.loading="lazy";span.append(img);return span;
@@ -1948,7 +1957,7 @@ const BeautyVisual = (() => {
     const MAX_CUSTOM_CHANGES = 2;
     const EYE_COLORS = ["Natural eye color","Blue","Green","Grey","Red","Light purple","Dark purple","Hazel","Black","Brown","Light Pink","Hazel Green","Amber","Honey"];
     const CUSTOM_CATEGORIES = [
-      {key:"freckles", label:"Freckles", kind:"freckles", options:["None","Normal","Trendy","Soft"], hints:{"None":"Remove added freckles","Normal":"Across the face","Trendy":"On the nose","Soft":"Barely visible"}},
+      {key:"freckles", label:"Freckles", kind:"freckles", options:["None","Classic Doll Freckles","Trendy Freckles","Soft Freckles","Sun-Kissed Freckles","Halo Freckles","Cheek Veil Freckles","Cocoa Freckles"], hints:{"None":"Remove added freckles","Classic Doll Freckles":"Across the face","Trendy Freckles":"Nose-focused with sparse cheek accents","Soft Freckles":"Light, delicately dispersed freckles","Sun-Kissed Freckles":"Warm band across nose and cheekbones","Halo Freckles":"Mainly forehead, nose and upper cheeks","Cheek Veil Freckles":"Concentrated on both upper cheeks","Cocoa Freckles":"Dense, defined cocoa-brown freckles"}},
       {key:"blush",label:"Blush",kind:"blush",options:["None","Normal","Rosy","Red","Peach"],hints:{"None":"Remove added blush"}},
       {key:"lashes",label:"Eyelashes",kind:"lashes",options:["None","Doll","Cat","Soft Cat","Angel Lashes"],hints:{"None":"Remove added lashes","Doll":"Classic lashes","Cat":"Doll + Soft Cat blend","Soft Cat":"Light elongated lashes","Angel Lashes":"Light separated lashes"}},
       {key:"skin",label:"Skin",kind:"skin",options:["Natural Skin","Smooth Skin"],hints:{"Natural Skin":"No smoothing","Smooth Skin":"Smoothing applied"}},
@@ -2479,8 +2488,11 @@ const BeautyVisual = (() => {
     face:["Natural Face","Doll Face","Bratz Face","Cute Face","Babe Face"],
     eye:["Original Eye Color","Blue","Green","Grey","Red","Light Purple","Dark Purple","Hazel","Black","Brown","Light Pink","Hazel Green","Amber","Honey"],
     lashes:["None","Doll","Cat","Soft Cat","Angel Lashes","Volume Lashes","Extra Volume Lashes"],
-    freckles:["None","Normal","Trendy","Soft"],blush:["None","Normal","Rosy","Red","Peach"],skin:["Natural Skin","Smooth Skin"],eyeliner:["No","Yes"]
+    freckles:["None","Classic Doll Freckles","Trendy Freckles","Soft Freckles","Sun-Kissed Freckles","Halo Freckles","Cheek Veil Freckles","Cocoa Freckles"],blush:["None","Normal","Rosy","Red","Peach"],skin:["Natural Skin","Smooth Skin"],eyeliner:["No","Yes"]
   };
+  const FRECKLES_ALIASES=Object.freeze({"Normal":"Classic Doll Freckles","Normal Freckles":"Classic Doll Freckles","Trendy":"Trendy Freckles","Soft":"Soft Freckles"});
+  const canonicalFreckles=value=>Object.hasOwn(FRECKLES_ALIASES,value)?FRECKLES_ALIASES[value]:value;
+  const advancedFreckles=value=>!["None","Classic Doll Freckles"].includes(canonicalFreckles(value));
   const EYE_SHADE_PALETTE = {"Blue":[["Ice Blue","#C1E5F0"],["Sky Blue","#88BDE4"],["Ocean Blue","#548FC6"],["Sapphire Blue","#355BB4"],["Deep Blue","#233E6D"]],"Green":[["Light Green","#BCD9A3"],["Apple Green","#94BD65"],["Sage Green","#90A58A"],["Olive Green","#7F8846"],["Emerald Green","#398969"],["Dark Green","#375443"]],"Grey":[["Silver Grey","#CFD5D8"],["Ice Grey","#A6B4BF"],["Smoke Grey","#838B91"],["Dark Grey","#535A65"]],"Red":[["Scarlet","#F04447"],["Cherry Red","#D92D45"],["Ruby Red","#B51C43"],["Crimson Red","#8F1838"],["Burgundy","#60162F"]],"Light Purple":[["Lilac","#DCC6EF"],["Lavender","#C5AFDC"],["Pastel Violet","#B69EDD"],["Orchid","#CE9DDE"]],"Dark Purple":[["Amethyst","#9562BD"],["Deep Violet","#713DA8"],["Plum","#633757"],["Midnight Purple","#382349"]],"Hazel":[["Golden Hazel","#B29C55"],["Olive Hazel","#96934F"],["Warm Hazel","#9F7845"],["Dark Hazel","#71623F"]],"Black":[["Soft Black","#414146"],["Charcoal","#303033"],["Blue Black","#1D2533"],["Jet Black","#101013"]],"Brown":[["Light Brown","#B18B68"],["Caramel Brown","#A4764E"],["Chestnut Brown","#85563E"],["Chocolate Brown","#503126"]],"Light Pink":[["Pearl Pink","#EED8E2"],["Baby Pink","#E4B7CD"],["Rose Pink","#CB94AD"]],"Hazel Green":[["Light Hazel Green","#B4C28A"],["Golden Green","#9FA85A"],["Olive Hazel Green","#818C4A"],["Deep Hazel Green","#576740"]],"Amber":[["Light Amber","#E2B36A"],["Golden Amber","#CB913A"],["Copper Amber","#AF6C36"],["Deep Amber","#865023"]],"Honey":[["Light Honey","#E4C890"],["Golden Honey","#CCA75B"],["Warm Honey","#B99055"],["Dark Honey","#91703D"]]};
 const eyeShade=(family,shade)=>shade===undefined||shade===null||shade===""||shade==="Standard" ? "Standard" : (EYE_SHADE_PALETTE[family]||[]).some(([name])=>name===shade)?shade:null;
 const advancedEyeShade=(left,right)=>[left,right].some(value=>value&&value!=="Standard");
@@ -2866,7 +2878,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       const score=p=>words.filter(w=>norm(p.name+" "+p.description).includes(w)).length;
       return score(b)-score(a);
     }).slice(0,5).map(p=>({name:p.name,description:p.description,customize:p.customize}));
-    const facts="Approved beauty choices: "+JSON.stringify(OPTIONS)+". MINI: one existing Face Style, no intensity adjustment or structural changes, normal freckles or none. BASIC: one existing Face Style with minor available adjustments. MULTI-STYLE: two independent effects. TRIPLE SET: three independent effects. PREMIUM: one original Face Style. Ready-to-Order allows Buy Original or two aesthetic changes if customization is offered, without structural changes. Never invent prices or availability.";
+    const facts="Approved beauty choices: "+JSON.stringify(OPTIONS)+". MINI: one existing Face Style, no intensity adjustment or structural changes, Classic Doll Freckles or none. Freckles: Classic Doll Freckles (across the face); Trendy Freckles (nose-focused with sparse cheek accents); Soft Freckles (light, delicately dispersed freckles); Sun-Kissed Freckles (warm band across nose and cheekbones); Halo Freckles (mainly forehead, nose and upper cheeks); Cheek Veil Freckles (concentrated on both upper cheeks); Cocoa Freckles (dense, defined cocoa-brown freckles). None means no added freckles. MINI offers only None and Classic Doll Freckles; BASIC and all higher tiers offer all seven styles. For Custom Effects, freckles intensity is available only in MULTI-STYLE, TRIPLE SET and PREMIUM: Normal, Medium, Very Visible or custom 1–100%, independently per effect. Ready-to-Order retains its existing separate customization and intensity rules. BASIC: one existing Face Style with minor available adjustments. MULTI-STYLE: two independent effects. TRIPLE SET: three independent effects. PREMIUM: one original Face Style. Ready-to-Order allows Buy Original or two aesthetic changes if customization is offered, without structural changes. Never invent prices or availability.";
     const evidence=(k?.facts||facts).slice(0,4400);
     const publicText=(k?.publicEvidence||"").slice(0,1400);
     const catalogText=JSON.stringify(relevant).slice(0,1300);
@@ -2894,7 +2906,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         const p=JSON.parse(raw.slice(marker+"ARIA_CONCEPT:".length).trim().replace(/^`{3}(?:json)?\s*/i,"").replace(/\s*`{3}$/,""));
         const name=norm(p.name);
         const duplicate=list.some(x=>norm(x.name)===name)||["doll freackles","aria","laasiaa beauty"].includes(name);
-        const needs=p.advanced===true||["Volume Lashes","Extra Volume Lashes"].includes(p.lashes)||["Trendy","Soft"].includes(p.freckles);
+        const needs=p.advanced===true||["Volume Lashes","Extra Volume Lashes"].includes(p.lashes)||advancedFreckles(p.freckles);
         if(!duplicate&&typeof p.advanced==="boolean"&&typeof p.original==="boolean"&&(!p.original||p.effects===1)){
           const base=DATA[p.original?4:p.effects===3?3:p.effects===2?2:needs?1:0];
           const pkg=k?.packagesVerified?k.packages.find(x=>x.name===base.name):null;
@@ -2960,7 +2972,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(/catalog|collection|collezion|ready.to.order|disponibil|porcelain muse|apple baby|pearl angel|novit[àa]/i.test(s))return {reply:t("I cannot verify the live catalog right now. Please check the collection.","Non posso verificare il catalogo in tempo reale. Consulta la collezione."),link:CATALOG};
     if(/prezz|costa|package|pacchett|price|cost|mini|basic|premium|multi.style|triple set|revision/i.test(s))return {reply:t("Last configured package information. I cannot verify current prices; check the pricing section before ordering.","Ultimi dati configurati sui pacchetti. Non posso verificare i prezzi attuali: controlla la pagina prezzi prima di ordinare."),packages:DATA.map(p=>({...p,price:null})),link:ORDER};
     if(/fondatrice|founder|doll freackles|chi ha creato|più virale/i.test(s))return {reply:t("LAASIAA BEAUTY was founded by Asia, a digital beauty creator. Her most viral effect is Doll Freackles, with over 34 million TikTok video publications.","LAASIAA BEAUTY è stata fondata da Asia, creatrice di effetti beauty digitali. Il suo filtro più virale è Doll Freackles, con oltre 34 milioni di pubblicazioni video su TikTok.")};
-    if(/freckles|lentiggin/i.test(s))return {reply:"Freckles: None, Normal, Trendy, Soft. MINI: None or Normal.",link:BASE+"index.html#customization-gallery"};
+    if(/freckles|lentiggin/i.test(s))return {reply:t("Freckles: Classic Doll Freckles — across the face; Trendy Freckles — nose-focused with sparse cheek accents; Soft Freckles — light, delicately dispersed freckles; Sun-Kissed Freckles — warm band across nose and cheekbones; Halo Freckles — mainly forehead, nose and upper cheeks; Cheek Veil Freckles — concentrated on both upper cheeks; Cocoa Freckles — dense, defined cocoa-brown freckles. None = no added freckles. MINI: None or Classic Doll Freckles. BASIC and above: all seven styles. Custom Effects intensity (1–100%) is available from MULTI-STYLE, TRIPLE SET and PREMIUM only.","Lentiggini: Classic Doll Freckles — classiche, distribuite sul viso; Trendy Freckles — concentrate sul naso, con pochi accenti su guance e zigomi; Soft Freckles — leggere, visibili e distribuite delicatamente sul viso; Sun-Kissed Freckles — fascia calda su naso e zigomi; Halo Freckles — soprattutto su fronte, naso e parte alta delle guance; Cheek Veil Freckles — concentrate sulle guance alte e sugli zigomi; Cocoa Freckles — marroni scure, dense e definite sul viso. None = nessuna lentiggine aggiunta. MINI: None o Classic Doll Freckles. Da BASIC: tutti e sette gli stili. Nei Custom Effects intensità personalizzabile 1–100% solo in MULTI-STYLE, TRIPLE SET e PREMIUM."),link:BASE+"freckles.html"};
     if(/eyelash|lashes|ciglia/i.test(s))return {reply:"Eyelashes: None, Doll, Cat, Soft Cat, Angel Lashes. Volume and Extra Volume Lashes are available from BASIC.",link:BASE+"index.html#customization-gallery"};
     if(/blush|fard/i.test(s))return {reply:"Blush: "+OPTIONS.blush.join(", ")+".",link:BASE+"index.html#customization-gallery"};
     if(/occhi|eye color|eterocrom|heterochrom|sfumatur|tonalit[àa]|shades?/i.test(s)){
@@ -3291,7 +3303,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         next.disabled=true;let answer;
         try{answer=await request("/match",choice);if(!box.isConnected)return;setState(answer.state,answer.retryAfter);}
         catch{
-          const needs=choice.advanced||["Volume Lashes","Extra Volume Lashes"].includes(choice.lashes)||["Trendy","Soft"].includes(choice.freckles);
+          const needs=choice.advanced||["Volume Lashes","Extra Volume Lashes"].includes(choice.lashes)||advancedFreckles(choice.freckles);
           const pkg=DATA[choice.original?4:choice.effects===3?3:choice.effects===2?2:needs?1:0];
           answer={reply:t("Your proposed concept, based on the published package options.","La tua proposta estetica, basata sui pacchetti pubblicati."),match:{...choice,face:choice.original?"Original concept":choice.face,package:{...pkg,price:null},priceVerified:false},link:ORDER};
         }
@@ -3306,6 +3318,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   function validateMatch(m){
     if(!m||typeof m!=="object"||!DATA.some(p=>p.name===m.package?.name)||![1,2,3].includes(m.effects))return null;
+    m={...m,freckles:canonicalFreckles(m.freckles)};
+    if(m.package.name==="MINI"&&advancedFreckles(m.freckles))return null;
     const valid=Object.entries(OPTIONS).every(([k,vals])=>k==="face"?vals.includes(m.face)||m.face==="Original concept":vals.includes(m[k]));
     if(!valid||!OPTIONS.eye.includes(m.rightEye)||(m.eye==="Original Eye Color")!==(m.rightEye==="Original Eye Color"))return null;
     const leftShade=eyeShade(m.eye,m.eyeShade),rightShade=eyeShade(m.rightEye,m.rightEyeShade);
@@ -3372,9 +3386,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 </body>
 </html>
-
-
-
 
 
 
