@@ -1,3 +1,4 @@
+
 (function () {
   "use strict";
   if(document.getElementById("laasiaa-aria")) return;
@@ -19,549 +20,141 @@
     face:["Natural Face","Doll Face","Bratz Face","Cute Face","Babe Face"],
     eye:["Original Eye Color","Blue","Green","Grey","Red","Light Purple","Dark Purple","Hazel","Black","Brown","Light Pink","Hazel Green","Amber","Honey"],
     lashes:["None","Doll","Cat","Soft Cat","Angel Lashes","Volume Lashes","Extra Volume Lashes"],
-    freckles:["None","Normal","Trendy","Soft"],
-    blush:["None","Normal","Rosy","Red","Peach"],
-    skin:["Natural Skin","Smooth Skin"],
-    eyeliner:["No","Yes"]
+    freckles:["None","Normal","Trendy","Soft"],blush:["None","Normal","Rosy","Red","Peach"],skin:["Natural Skin","Smooth Skin"],eyeliner:["No","Yes"]
   };
-
-  const EYE_SHADE_PALETTE={
-    "Blue":[["Ice Blue","#C1E5F0"],["Sky Blue","#88BDE4"],["Ocean Blue","#548FC6"],["Sapphire Blue","#355BB4"],["Deep Blue","#233E6D"]],
-    "Green":[["Light Green","#BCD9A3"],["Apple Green","#94BD65"],["Sage Green","#90A58A"],["Olive Green","#7F8846"],["Emerald Green","#398969"],["Dark Green","#375443"]],
-    "Grey":[["Silver Grey","#CFD5D8"],["Ice Grey","#A6B4BF"],["Smoke Grey","#838B91"],["Dark Grey","#535A65"]],
-    "Red":[["Scarlet","#F04447"],["Cherry Red","#D92D45"],["Ruby Red","#B51C43"],["Crimson Red","#8F1838"],["Burgundy","#60162F"]],
-    "Light Purple":[["Lilac","#DCC6EF"],["Lavender","#C5AFDC"],["Pastel Violet","#B69EDD"],["Orchid","#CE9DDE"]],
-    "Dark Purple":[["Amethyst","#9562BD"],["Deep Violet","#713DA8"],["Plum","#633757"],["Midnight Purple","#382349"]],
-    "Hazel":[["Golden Hazel","#B29C55"],["Olive Hazel","#96934F"],["Warm Hazel","#9F7845"],["Dark Hazel","#71623F"]],
-    "Black":[["Soft Black","#414146"],["Charcoal","#303033"],["Blue Black","#1D2533"],["Jet Black","#101013"]],
-    "Brown":[["Light Brown","#B18B68"],["Caramel Brown","#A4764E"],["Chestnut Brown","#85563E"],["Chocolate Brown","#503126"]],
-    "Light Pink":[["Pearl Pink","#EED8E2"],["Baby Pink","#E4B7CD"],["Rose Pink","#CB94AD"]],
-    "Hazel Green":[["Light Hazel Green","#B4C28A"],["Golden Green","#9FA85A"],["Olive Hazel Green","#818C4A"],["Deep Hazel Green","#576740"]],
-    "Amber":[["Light Amber","#E2B36A"],["Golden Amber","#CB913A"],["Copper Amber","#AF6C36"],["Deep Amber","#865023"]],
-    "Honey":[["Light Honey","#E4C890"],["Golden Honey","#CCA75B"],["Warm Honey","#B99055"],["Dark Honey","#91703D"]]
-  };
-
-  const eyeShade=(family,shade)=>shade===undefined||shade===null||shade===""||shade==="Standard" ? "Standard" : (EYE_SHADE_PALETTE[family]||[]).some(([name])=>name===shade)?shade:null;
-
-  const advancedEyeShade=(left,right)=>[left,right].some(value=>value&&value!=="Standard");
-
-  const EYE_SHADE_FACTS="Advanced eye shades are optional and available ONLY in MULTI-STYLE (two effects), TRIPLE SET (three effects), and PREMIUM (one wholly original Face Style). MINI and BASIC offer the 13 main families only. Ready-to-Order retains its existing customization rules, not advanced swatches. Each eligible effect and eye can have its own shade; Standard means the family without a specific shade. Heterochromia may use different shades of the same family. Intensity remains separate. These are illustrative color references, not an exact result guarantee. A single existing-style effect with specific shades is not offered under MINI, BASIC, or PREMIUM; explain MULTI-STYLE includes two effects, and let the customer decide; never silently add another effect or mislabel PREMIUM. Exact palette (name and illustrative HEX): "+JSON.stringify(EYE_SHADE_PALETTE);
-
-  const eyeShadeLabels=(left,right,ls="Standard",rs="Standard")=>{
-    const a=ls==="Standard"?left:left+" ("+ls+")";
-    const b=rs==="Standard"?right:right+" ("+rs+")";
-    return a===b?a:a+" / "+b;
-  };
+  const EYE_SHADE_PALETTE = {"Blue":[["Ice Blue","#C1E5F0"],["Sky Blue","#88BDE4"],["Ocean Blue","#548FC6"],["Sapphire Blue","#355BB4"],["Deep Blue","#233E6D"]],"Green":[["Light Green","#BCD9A3"],["Apple Green","#94BD65"],["Sage Green","#90A58A"],["Olive Green","#7F8846"],["Emerald Green","#398969"],["Dark Green","#375443"]],"Grey":[["Silver Grey","#CFD5D8"],["Ice Grey","#A6B4BF"],["Smoke Grey","#838B91"],["Dark Grey","#535A65"]],"Red":[["Scarlet","#F04447"],["Cherry Red","#D92D45"],["Ruby Red","#B51C43"],["Crimson Red","#8F1838"],["Burgundy","#60162F"]],"Light Purple":[["Lilac","#DCC6EF"],["Lavender","#C5AFDC"],["Pastel Violet","#B69EDD"],["Orchid","#CE9DDE"]],"Dark Purple":[["Amethyst","#9562BD"],["Deep Violet","#713DA8"],["Plum","#633757"],["Midnight Purple","#382349"]],"Hazel":[["Golden Hazel","#B29C55"],["Olive Hazel","#96934F"],["Warm Hazel","#9F7845"],["Dark Hazel","#71623F"]],"Black":[["Soft Black","#414146"],["Charcoal","#303033"],["Blue Black","#1D2533"],["Jet Black","#101013"]],"Brown":[["Light Brown","#B18B68"],["Caramel Brown","#A4764E"],["Chestnut Brown","#85563E"],["Chocolate Brown","#503126"]],"Light Pink":[["Pearl Pink","#EED8E2"],["Baby Pink","#E4B7CD"],["Rose Pink","#CB94AD"]],"Hazel Green":[["Light Hazel Green","#B4C28A"],["Golden Green","#9FA85A"],["Olive Hazel Green","#818C4A"],["Deep Hazel Green","#576740"]],"Amber":[["Light Amber","#E2B36A"],["Golden Amber","#CB913A"],["Copper Amber","#AF6C36"],["Deep Amber","#865023"]],"Honey":[["Light Honey","#E4C890"],["Golden Honey","#CCA75B"],["Warm Honey","#B99055"],["Dark Honey","#91703D"]]};
+const eyeShade=(family,shade)=>shade===undefined||shade===null||shade===""||shade==="Standard" ? "Standard" : (EYE_SHADE_PALETTE[family]||[]).some(([name])=>name===shade)?shade:null;
+const advancedEyeShade=(left,right)=>[left,right].some(value=>value&&value!=="Standard");
+const EYE_SHADE_FACTS="Advanced eye shades are optional and available ONLY in MULTI-STYLE (two effects), TRIPLE SET (three effects), and PREMIUM (one wholly original Face Style). MINI and BASIC offer the 13 main families only. Ready-to-Order retains its existing customization rules, not advanced swatches. Each eligible effect and eye can have its own shade; Standard means the family without a specific shade. Heterochromia may use different shades of the same family. Intensity remains separate. These are illustrative color references, not an exact result guarantee. A single existing-style effect with specific shades is not offered under MINI, BASIC, or PREMIUM; explain MULTI-STYLE includes two effects, and let the customer decide; never silently add another effect or mislabel PREMIUM. Exact palette (name and illustrative HEX): "+JSON.stringify(EYE_SHADE_PALETTE);
+const eyeShadeLabels=(left,right,ls="Standard",rs="Standard")=>{const a=ls==="Standard"?left:left+" ("+ls+")",b=rs==="Standard"?right:right+" ("+rs+")";return a===b?a:a+" / "+b;};
 
   const host=document.createElement("div");
   host.id="laasiaa-aria";
   document.body.append(host);
   const shadow=host.attachShadow({mode:"open"});
-
   // Rose Aurore — pearl-pink material recovered from the approved first preview.
   // A single real spherical projection is shared by every avatar, with reversible
   // yaw/roll, fixed screen-space lighting, smooth acceleration and no API calls.
-    const orb=()=>'<canvas class="aria-rose-aurore" width="128" height="128" aria-hidden="true"></canvas>';
-
+  const orb=()=>'<canvas class="aria-rose-aurore" width="128" height="128" aria-hidden="true"></canvas>';
   function startRoseAurore(){
     const texture=new Image();
-
     texture.onload=()=>{
       try{
         const N=128,T=112;
-
-        const texCanvas=document.createElement("canvas");
-        texCanvas.width=texCanvas.height=T;
-
-        const texContext=texCanvas.getContext("2d",{
-          willReadFrequently:true
-        });
-
-        const frame=document.createElement("canvas");
-        frame.width=frame.height=N;
-
+        const texCanvas=document.createElement("canvas");texCanvas.width=texCanvas.height=T;
+        const texContext=texCanvas.getContext("2d",{willReadFrequently:true});
+        const frame=document.createElement("canvas");frame.width=frame.height=N;
         const context=frame.getContext("2d");
-
         if(!context||!texContext)return;
-
         texContext.drawImage(texture,0,0,T,T);
-
         const source=texContext.getImageData(0,0,T,T).data;
-        const out=context.createImageData(N,N);
-        const pixels=out.data;
-
+        const out=context.createImageData(N,N), pixels=out.data;
         const normals=[];
-
-        const lighting=(x,y,z)=>
-          .73+.27*Math.max(0,-.39*x-.53*y+.75*z);
-
-        for(let y=0;y<N;y++){
-          for(let x=0;x<N;x++){
-
-            const nx=(x+.5)*2/N-1;
-            const ny=(y+.5)*2/N-1;
-            const r=Math.hypot(nx,ny);
-
-            if(r>1.006)continue;
-
-            const d=Math.min(1,r);
-            const q=r>1?1/r:1;
-            const nz=Math.sqrt(Math.max(0,1-d*d));
-
-            const index=(y*N+x)*4;
-
-            normals.push([
-              index,
-              nx*q,
-              ny*q,
-              nz,
-              lighting(nx*q,ny*q,nz),
-              Math.min(
-                255,
-                Math.max(0,(1-r)*N*.5+0.5)*255
-              )
-            ]);
-          }
+        // Fixed lighting helps the material retain the appearance of an actual 3D orb.
+        const lighting=(x,y,z)=>.73+.27*Math.max(0,-.39*x-.53*y+.75*z);
+        for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+          const nx=(x+.5)*2/N-1,ny=(y+.5)*2/N-1,r=Math.hypot(nx,ny);
+          if(r>1.006)continue;
+          const d=Math.min(1,r),q=r>1?1/r:1;
+          const nz=Math.sqrt(Math.max(0,1-d*d));
+          const index=(y*N+x)*4;
+          normals.push([index,nx*q,ny*q,nz,lighting(nx*q,ny*q,nz),Math.min(255,Math.max(0,(1-r)*N*.5+0.5)*255)]);
         }
-
         function draw(phase){
-
-          const a=.52*Math.sin(phase);
-          const b=.23*Math.sin(2*phase);
-          const c=2.35*Math.sin(phase);
-
-          const rippleSin=Math.sin(phase);
-          const rippleCos=Math.cos(phase)-1;
-
-          const ca=Math.cos(a);
-          const sa=Math.sin(a);
-          const cb=Math.cos(b);
-          const sb=Math.sin(b);
-          const cc=Math.cos(c);
-          const sc=Math.sin(c);
-
+          // The same material turns clockwise and counter-clockwise. A small
+          // tilt and yaw reveal the depth instead of simply spinning a flat icon.
+          const a=.52*Math.sin(phase), b=.23*Math.sin(2*phase), c=2.35*Math.sin(phase);
+          const rippleSin=Math.sin(phase), rippleCos=Math.cos(phase)-1;
+          const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
           for(const [i,x,y,z,light,alpha] of normals){
-
-            const xx=cc*x+sc*y;
-            const yy=-sc*x+cc*y;
-
-            const y1=cb*yy+sb*z;
-            const z1=-sb*yy+cb*z;
-
-            let u=ca*xx-sa*z1;
-            let v=y1;
-
-            const w=sa*xx+ca*z1;
-
-            const feather=.065*(
-              rippleSin*(.6+.4*Math.cos(4*v+3*u))+
-              rippleCos*Math.sin(3*u-4*v)
-            );
-
-            const curl=Math.sin(feather);
-            const flat=Math.cos(feather);
-            const oldU=u;
-
-            u=flat*u-curl*v;
-            v=curl*oldU+flat*v;
-
-            const sx=Math.max(
-              0,
-              Math.min(T-1.001,(u+1)*T/2-.5)
-            );
-
-            const sy=Math.max(
-              0,
-              Math.min(T-1.001,(v+1)*T/2-.5)
-            );
-
-            const ix=Math.floor(sx);
-            const iy=Math.floor(sy);
-            const dx=sx-ix;
-            const dy=sy-iy;
-
+            const xx=cc*x+sc*y, yy=-sc*x+cc*y;
+            const y1=cb*yy+sb*z,z1=-sb*yy+cb*z;
+            let u=ca*xx-sa*z1,v=y1;const w=sa*xx+ca*z1;
+            // Subtle fluid deformation of the recovered pearlescent veils,
+            // out of phase with the sphere itself; the first pose stays exact.
+            const feather=.065*(rippleSin*(.6+.4*Math.cos(4*v+3*u))+rippleCos*Math.sin(3*u-4*v));
+            const curl=Math.sin(feather),flat=Math.cos(feather);
+            const oldU=u;u=flat*u-curl*v;v=curl*oldU+flat*v;
+            // Mirror the unseen hemisphere smoothly at the limb. At the original
+            // pose the exact captured first-preview coloration is retained.
+            const sx=Math.max(0,Math.min(T-1.001,(u+1)*T/2-.5));
+            const sy=Math.max(0,Math.min(T-1.001,(v+1)*T/2-.5));
+            const ix=Math.floor(sx),iy=Math.floor(sy),dx=sx-ix,dy=sy-iy;
             const p=(iy*T+ix)*4;
-
-            const gain=Math.max(
-              .78,
-              Math.min(1.24,light/lighting(u,v,Math.abs(w)))
-            );
-
-            for(let k=0;k<3;k++){
-              pixels[i+k]=gain*(
-                (1-dy)*(
-                  (1-dx)*source[p+k]+
-                  dx*source[p+4+k]
-                )+
-                dy*(
-                  (1-dx)*source[p+4*T+k]+
-                  dx*source[p+4*T+4+k]
-                )
-              );
-            }
-
+            const gain=Math.max(.78,Math.min(1.24,light/lighting(u,v,Math.abs(w))));
+            for(let k=0;k<3;k++)pixels[i+k]=gain*((1-dy)*((1-dx)*source[p+k]+dx*source[p+4+k])+dy*((1-dx)*source[p+4*T+k]+dx*source[p+4*T+4+k]));
             pixels[i+3]=alpha;
           }
-
           context.putImageData(out,0,0);
         }
-
-        const reduced=window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        );
-
-        let phase=0;
-        let last=0;
-        let paintedAt=-1000;
-        let speed=1;
-
+        const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+        let phase=0,last=0,paintedAt=-1000,speed=1;
         const rendered=new WeakSet();
-
         function tick(time){
-
           if(!host.isConnected)return;
-
-          const dt=last?Math.min(60,time-last):0;
-          last=time;
-
-          speed+=(
-            (host.hasAttribute("data-busy")?1.8:1)-speed
-          )*Math.min(1,dt/260);
-
-          if(!reduced.matches){
-            phase=(
-              phase+dt*speed*Math.PI*2/18500
-            )%(Math.PI*2);
-          }else{
-            phase=0;
-          }
-
-          if(document.hidden){
-            requestAnimationFrame(tick);
-            return;
-          }
-
-          const update=time-paintedAt>=
-            1000/(host.hasAttribute("data-busy")?30:24);
-
-          if(update){
-            draw(phase);
-            paintedAt=time;
-          }
-
-          const avatars=shadow.querySelectorAll(
-            "canvas.aria-rose-aurore"
-          );
-
+          const dt=last?Math.min(60,time-last):0;last=time;
+          speed+=( (host.hasAttribute("data-busy")?1.8:1)-speed)*Math.min(1,dt/260);
+          if(!reduced.matches)phase=(phase+dt*speed*Math.PI*2/18500)%(Math.PI*2);
+          else phase=0;
+          if(document.hidden){requestAnimationFrame(tick);return;}
+          const update=time-paintedAt>=1000/(host.hasAttribute("data-busy")?30:24);
+          if(update){draw(phase);paintedAt=time;}
+          const avatars=shadow.querySelectorAll("canvas.aria-rose-aurore");
           for(const avatar of avatars){
-
             if(!update&&rendered.has(avatar))continue;
-
+            // Avoid repainting old hidden/overflowing message avatars.
             if(avatar.getClientRects().length===0)continue;
-
             const r=avatar.getBoundingClientRect();
             const parent=avatar.closest(".body");
-
-            if(parent){
-              const bounds=parent.getBoundingClientRect();
-
-              if(
-                r.bottom<bounds.top||
-                r.top>bounds.bottom
-              )continue;
-            }
-
-            const cv=avatar.getContext("2d");
-
-            if(!cv)continue;
-
-            cv.clearRect(0,0,N,N);
-            cv.drawImage(frame,0,0);
-            rendered.add(avatar);
+            if(parent){const bounds=parent.getBoundingClientRect();if(r.bottom<bounds.top||r.top>bounds.bottom)continue;}
+            const cv=avatar.getContext("2d");if(!cv)continue;
+            cv.clearRect(0,0,N,N);cv.drawImage(frame,0,0);rendered.add(avatar);
           }
-
           requestAnimationFrame(tick);
         }
-
-        draw(0);
-        requestAnimationFrame(tick);
-
-      }catch(error){
-        /* The CSS pearl fallback remains visible on limited devices. */
-      }
+        draw(0);requestAnimationFrame(tick);
+      }catch(error){/* The CSS pearl fallback remains visible on limited devices. */}
     };
     texture.src="data:image/png;base64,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";
-
-
-
   }
 
   shadow.innerHTML = `
 <style>
-:host{
-  all:initial;
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:2147482000;
-  font-family:"DM Sans",Arial,sans-serif;
-  color:#211b1e;
-  color-scheme:light
-}
-
-*,*::before,*::after{
-  box-sizing:border-box
-}
-
-button,input,select{
-  font:inherit
-}
-
-button{
-  cursor:pointer
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible{
-  outline:2px solid #ad6d8a;
-  outline-offset:3px
-}
-
-[hidden]{
-  display:none!important
-}
-
-.launcher{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  background:#fffdfb;
-  border:1px solid #e8dbd4;
-  border-radius:60px;
-  padding:7px 15px 7px 7px;
-  box-shadow:0 10px 28px #39222a21;
-  color:#251a1e;
-  min-height:64px
-}
-
-.orb{
-  position:relative;
-  display:grid;
-  place-items:center;
-  flex:none;
-  width:52px;
-  height:52px
-}
-
-.orb .aria-rose-aurore,
-.mini-orb .aria-rose-aurore{
-  display:block;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:radial-gradient(
-    circle at 30% 25%,
-    #fff5fb,
-    #e3a9c5 43%,
-    #aa718e 85%
-  );
-  filter:drop-shadow(0 3px 4px #9a527733);
-  overflow:hidden
-}
-
-.orb{padding:3px}
-.mini-orb{padding:1px}
-
-:host([data-busy]) .head .orb .aria-rose-aurore,
-:host([data-busy]) .typing-row .aria-rose-aurore{
-  filter:drop-shadow(0 0 5px #ed9fbf74)
-}
-
-.badge-dot{
-  width:11px;
-  height:11px;
-  border:2px solid white;
-  border-radius:50%;
-  background:#a99b97;
-  position:absolute;
-  bottom:5px;
-  right:3px
-}
-
-.wordmark{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  line-height:1.2;
-  gap:4px
-}
-
-.wordmark strong{
-  font-family:"Playfair Display",Georgia,serif;
-  font-size:17px;
-  font-weight:600;
-  letter-spacing:1px
-}
-
-.state{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-size:11px;
-  color:#766765;
-  font-weight:600
-}
-
-.state::before{
-  content:"";
-  height:7px;
-  width:7px;
-  border-radius:50%;
-  background:#a99b97
-}
-
-:host([data-state="online"]) .state{
-  color:#237a46
-}
-
-:host([data-state="online"]) .state::before,
-:host([data-state="online"]) .badge-dot{
-  background:#25b66d
-}
-
-:host([data-state="offline"]) .state{
-  color:#a7353c
-}
-
-:host([data-state="offline"]) .state::before,
-:host([data-state="offline"]) .badge-dot{
-  background:#e34b50
-}
-
-.panel{
-  position:absolute;
-  bottom:80px;
-  right:0;
-  width:min(390px,calc(100vw - 32px));
-  height:min(625px,calc(100dvh - 118px));
-  min-height:300px;
-  display:flex;
-  flex-direction:column;
-  border:1px solid #e3d8d0;
-  border-radius:22px;
-  background:#fffdfa;
-  box-shadow:0 18px 65px #38263026;
-  overflow:hidden
-}
-
-.head{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:16px 14px;
-  border-bottom:1px solid #eadfd9;
-  background:#fffdfb
-}
-
-.head .orb{
-  width:50px;
-  height:50px
-}
-
-.head .identity{
-  min-width:0;
-  flex:1
-}
-
-.head h2{
-  margin:0;
-  font:600 23px/1.1 "Playfair Display",Georgia,serif;
-  letter-spacing:1.3px
-}
-
-.brand{
-  font-size:10px;
-  color:#827066;
-  letter-spacing:1.25px;
-  margin:4px 0 3px
-}
-
-.icon{
-  display:grid;
-  place-items:center;
-  padding:0;
-  width:34px;
-  height:34px;
-  border:1px solid #efe5e0;
-  background:white;
-  color:#7a625c;
-  border-radius:50%;
-  font-size:18px
-}
-
-.body{
-  flex:1;
-  min-height:0;
-  overflow:auto;
-  padding:17px 15px;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  scrollbar-width:thin;
-  scrollbar-color:#dbc4ce transparent
-}
-
-.msg{
-  display:flex;
-  gap:8px;
-  align-items:flex-start
-}
-
-.msg .mini-orb{
-  flex:none;
-  width:27px;
-  height:27px;
-  margin-top:3px
-}
-
-.bubble{
-  padding:10px 12px;
-  border:1px solid #ede2df;
-  border-radius:5px 15px 15px 15px;
-  background:#fbf5f3;
-  min-width:0;
-  max-width:90%;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap
-}
-
-.msg.user{
-  justify-content:flex-end
-}
-
-.user .bubble{
-  background:#241c20;
-  color:#fff;
-  border-color:#241c20;
-  border-radius:15px 5px 15px 15px;
-  max-width:84%
-}
-
-.author{
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:.8px;
-  color:#966177;
-  margin-bottom:4px
-}
-
-.message-text{
-  white-space:pre-wrap
-}
+:host{all:initial;position:fixed;right:22px;bottom:22px;z-index:2147482000;font-family:"DM Sans",Arial,sans-serif;color:#211b1e;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ad6d8a;outline-offset:3px}
+[hidden]{display:none!important}
+.launcher{display:flex;align-items:center;gap:9px;background:#fffdfb;border:1px solid #e8dbd4;border-radius:60px;padding:7px 15px 7px 7px;box-shadow:0 10px 28px #39222a21;color:#251a1e;min-height:64px}
+.orb{position:relative;display:grid;place-items:center;flex:none;width:52px;height:52px}
+.orb .aria-rose-aurore,.mini-orb .aria-rose-aurore{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff5fb,#e3a9c5 43%,#aa718e 85%);filter:drop-shadow(0 3px 4px #9a527733);overflow:hidden}
+.orb{padding:3px}.mini-orb{padding:1px}
+:host([data-busy]) .head .orb .aria-rose-aurore,:host([data-busy]) .typing-row .aria-rose-aurore{filter:drop-shadow(0 0 5px #ed9fbf74)}
+.badge-dot{width:11px;height:11px;border:2px solid white;border-radius:50%;background:#a99b97;position:absolute;bottom:5px;right:3px}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;gap:4px}
+.wordmark strong{font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:600;letter-spacing:1px}
+.state{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#766765;font-weight:600}
+.state::before{content:"";height:7px;width:7px;border-radius:50%;background:#a99b97}
+:host([data-state="online"]) .state{color:#237a46}
+:host([data-state="online"]) .state::before,:host([data-state="online"]) .badge-dot{background:#25b66d}
+:host([data-state="offline"]) .state{color:#a7353c}
+:host([data-state="offline"]) .state::before,:host([data-state="offline"]) .badge-dot{background:#e34b50}
+.panel{position:absolute;bottom:80px;right:0;width:min(390px,calc(100vw - 32px));height:min(625px,calc(100dvh - 118px));min-height:300px;display:flex;flex-direction:column;border:1px solid #e3d8d0;border-radius:22px;background:#fffdfa;box-shadow:0 18px 65px #38263026;overflow:hidden}
+.head{display:flex;align-items:center;gap:10px;padding:16px 14px;border-bottom:1px solid #eadfd9;background:#fffdfb}
+.head .orb{width:50px;height:50px}
+.head .identity{min-width:0;flex:1}
+.head h2{margin:0;font:600 23px/1.1 "Playfair Display",Georgia,serif;letter-spacing:1.3px}
+.brand{font-size:10px;color:#827066;letter-spacing:1.25px;margin:4px 0 3px}
+.icon{display:grid;place-items:center;padding:0;width:34px;height:34px;border:1px solid #efe5e0;background:white;color:#7a625c;border-radius:50%;font-size:18px}
+.body{flex:1;min-height:0;overflow:auto;padding:17px 15px;display:flex;flex-direction:column;gap:13px;scrollbar-width:thin;scrollbar-color:#dbc4ce transparent}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg .mini-orb{flex:none;width:27px;height:27px;margin-top:3px}
+.bubble{padding:10px 12px;border:1px solid #ede2df;border-radius:5px 15px 15px 15px;background:#fbf5f3;min-width:0;max-width:90%;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.user{justify-content:flex-end}
+.user .bubble{background:#241c20;color:#fff;border-color:#241c20;border-radius:15px 5px 15px 15px;max-width:84%}
+.author{font-size:10px;font-weight:bold;letter-spacing:.8px;color:#966177;margin-bottom:4px}
+.message-text{white-space:pre-wrap}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-left:34px}
 .quick button,.outline{border:1px solid #e5d6d1;border-radius:10px;background:#fffdfa;color:#4b363b;text-align:left;padding:9px 10px;font-size:12px;line-height:1.3}
 .quick button:hover,.outline:hover{background:#f8edf1;border-color:#d6a5ba}
@@ -681,10 +274,6 @@ select:focus-visible{
   let knowledgeCache=null;
   const localRequests=new Map();
   const nativeOptions={expectedInputs:[{type:"text",languages:["en","it"]}],expectedOutputs:[{type:"text",languages:["en","it"]}]};
-
-
-
-
   const getNative=()=>globalThis.LanguageModel;
   const canLocal=()=>isLive&&(!!getNative()?.availability||!!navigator.gpu);
   function closeLocal(){
@@ -817,9 +406,6 @@ select:focus-visible{
       const words=norm(s).split(" ").filter(w=>w.length>3);
       const score=p=>words.filter(w=>norm(p.name+" "+p.description).includes(w)).length;
       return score(b)-score(a);
-
-
-
     }).slice(0,5).map(p=>({name:p.name,description:p.description,customize:p.customize}));
     const facts="Approved beauty choices: "+JSON.stringify(OPTIONS)+". MINI: one existing Face Style, no intensity adjustment or structural changes, normal freckles or none. BASIC: one existing Face Style with minor available adjustments. MULTI-STYLE: two independent effects. TRIPLE SET: three independent effects. PREMIUM: one original Face Style. Ready-to-Order allows Buy Original or two aesthetic changes if customization is offered, without structural changes. Never invent prices or availability.";
     const evidence=(k?.facts||facts).slice(0,4400);
@@ -968,10 +554,6 @@ select:focus-visible{
     if(!isLive)message("Preview: live AI is available only on the published LAASIAA BEAUTY website. Basic assistance and Beauty Match still work.");
   }
   // The full safe session stays in the current tab; it is not truncated after each reply.
-
-
-
-
   // The model receives all turns that fit, or a balanced selection for very long chats.
   const CONTEXT_BUDGET=14000;
   function remember(s,a){
@@ -1228,10 +810,6 @@ select:focus-visible{
         if(!choice.original){
           const n=el("label","field",t("How many custom effects?","Quanti effetti personalizzati?"));const s=el("select");
           [1,2,3].forEach(v=>{const o=el("option","",String(v));o.value=v;s.append(o);});s.value=choice.effects;s.onchange=()=>{choice.effects=Number(s.value);if(choice.effects===1){choice.eyeShade="Standard";choice.rightEyeShade="Standard";}render();};n.append(s);box.append(n);
-
-
-
-
           check(t("I want adjustable intensity or minor facial adjustments","Desidero regolare le intensità o piccoli dettagli del volto"),"advanced");
         }else box.append(el("p","preview-note",t("PREMIUM covers one original Face Style. The final price is confirmed by the studio.","PREMIUM include un Face Style originale. Il prezzo finale viene concordato con lo studio.")));
       }
@@ -1330,7 +908,6 @@ select:focus-visible{
     window.addEventListener("pageshow",e=>{if(e.persisted){reset(false);panel.hidden=true;launcher.setAttribute("aria-expanded","false");restoreSession();}refresh();startStatusMonitor();});
   }
 })();
-
 
 
 
