@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#11110f">
 
 <title>Freckles — LAASIAA BEAUTY</title>
-<meta name="description" content="Explore personalized freckles transformations by LAASIAA BEAUTY. Discover Normal Freckles, Trendy Freckles and Soft Freckles through before and after examples.">
+<meta name="description" content="Explore personalized freckles transformations by LAASIAA BEAUTY. Discover Classic Doll Freckles, Trendy Freckles and Soft Freckles through illustrative portraits.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,19 +198,13 @@ img {
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 45%, rgba(181,155,112,.15), transparent 38%),
-    linear-gradient(115deg, #11110f 0%, #171713 58%, #222018 100%);
+    linear-gradient(90deg, rgba(17,17,15,.24) 0%, rgba(17,17,15,.10) 55%, transparent 76%),
+    url("freckles-hero.png") right center / cover no-repeat, #2b1d17;
   color: var(--ivory);
 }
 
 .hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(181,155,112,.2);
-  border-radius: 50%;
-  pointer-events: none;
-}
+.hero::after { display:none; }
 
 .hero::before {
   width: 530px;
@@ -403,8 +397,8 @@ img {
 
 .color-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .color-card {
@@ -426,7 +420,8 @@ img {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  padding: 25px 26px 20px;
+  padding: 20px 18px 17px;
+  min-height: 104px;
 }
 
 .color-card-number {
@@ -439,7 +434,7 @@ img {
 .color-card h3 {
   margin-top: 5px;
   font-family: var(--serif);
-  font-size: 31px;
+  font-size: clamp(24px, 2.2vw, 29px);
   font-weight: 400;
 }
 
@@ -464,53 +459,17 @@ img {
   background: #c49a7e;
 }
 
-/* BEFORE AND AFTER */
-
-.comparison {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  background: var(--white);
-}
-
-.comparison-item {
-  min-width: 0;
-}
-
-.comparison-image {
-  position: relative;
-  aspect-ratio: 4 / 4.5;
+/* SINGLE PORTRAIT PER STYLE */
+.freckles-portrait {
+  aspect-ratio: 1122 / 1402;
   overflow: hidden;
   background: #e5dfd4;
 }
-
-.comparison-image img {
+.freckles-portrait img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.comparison-label {
-  position: absolute;
-  left: 13px;
-  bottom: 13px;
-  padding: 8px 12px;
-  background: rgba(17,17,15,.82);
-  color: var(--white);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.comparison-caption {
-  padding: 12px 15px;
-  background: var(--white);
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-align: center;
-  text-transform: uppercase;
 }
 
 .color-card-footer {
@@ -669,6 +628,10 @@ img {
   }
 }
 
+@media (min-width: 701px) and (max-width: 1100px) {
+  .color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 700px) {
   .container,
   .hero-inner {
@@ -723,6 +686,8 @@ img {
 
   .hero {
     min-height: 540px;
+    background-image:linear-gradient(90deg, rgba(17,17,15,.74), rgba(17,17,15,.42)), url("freckles-hero.png");
+    background-position:center, 72% center;
   }
 
   .hero-inner {
@@ -806,9 +771,6 @@ img {
     font-size: 28px;
   }
 
-  .comparison-image {
-    aspect-ratio: 4 / 4.2;
-  }
 
   .color-card-footer {
     padding: 17px 20px 21px;
@@ -902,9 +864,9 @@ img {
       </h1>
 
       <p class="hero-description">
-        Discover three different freckles styles.
-        From naturally scattered freckles to trendy
-        nose-focused details and barely-there accents,
+        Discover seven different freckles styles.
+        From naturally dispersed freckles to trendy
+        nose-focused details and delicately scattered accents,
         explore the transformations and find the look
         that inspires your signature beauty aesthetic.
       </p>
@@ -952,9 +914,9 @@ img {
       </p>
 
       <p>
-        Each example below presents a Before & After
-        comparison to illustrate the selected
-        freckles customization.
+        Each portrait illustrates the selected freckles style
+        on the same model, so you can discover its
+        characteristic distribution and intensity.
       </p>
     </div>
 
@@ -971,9 +933,13 @@ img {
     </span>
 
     <nav class="color-navigation-links" aria-label="Freckles navigation">
-      <a href="#normal">Normal Freckles</a>
+      <a href="#normal">Classic Doll Freckles</a>
       <a href="#trendy">Trendy Freckles</a>
       <a href="#soft">Soft Freckles</a>
+      <a href="#sun-kissed">Sun-Kissed Freckles</a>
+      <a href="#halo">Halo Freckles</a>
+      <a href="#cheek-veil">Cheek Veil Freckles</a>
+      <a href="#cocoa">Cocoa Freckles</a>
     </nav>
 
   </div>
@@ -995,8 +961,8 @@ img {
       </div>
 
       <p class="collection-description">
-        Explore all three available freckles styles.
-        Each one has its own Before & After example,
+        Explore all seven available freckles styles.
+        Each one has its own illustrative portrait,
         allowing you to discover the intended look
         and choose your favorite.
       </p>
@@ -1004,143 +970,118 @@ img {
 
     <div class="color-grid">
 
-      <!-- 01 NORMAL FRECKLES -->
-
       <article class="color-card" id="normal">
-
         <div class="color-card-header">
           <div>
-            <span class="color-card-number">01 / 03</span>
-            <h3>Normal Freckles</h3>
+            <span class="color-card-number">01 / 07</span>
+            <h3>Classic Doll Freckles</h3>
           </div>
-          <span class="color-indicator indicator-normal"></span>
+          <span class="color-indicator" style="background:#a87554" aria-hidden="true"></span>
         </div>
-
-        <div class="comparison">
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/freckles-before.jpg"
-                alt="Before normal freckles customization"
-                loading="lazy">
-              <span class="comparison-label">Before</span>
-            </div>
-            <div class="comparison-caption">Original Look</div>
-          </div>
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/freckles-after.jpg"
-                alt="After normal freckles customization"
-                loading="lazy">
-              <span class="comparison-label">After</span>
-            </div>
-            <div class="comparison-caption">Normal Freckles</div>
-          </div>
-
+        <div class="freckles-portrait">
+          <img src="freckles-classic-doll.png" alt="Classic Doll Freckles: Naturally dispersed freckles across the face for a balanced, classic, sun-kissed finish." width="1122" height="1402" loading="lazy" decoding="async">
         </div>
-
         <div class="color-card-footer">
-          <p>
-            Naturally scattered freckles distributed
-            across the face, creating a classic,
-            balanced and sun-kissed appearance.
-          </p>
+          <p>Naturally dispersed freckles across the face for a balanced, classic, sun-kissed finish.</p>
         </div>
-
       </article>
-
-      <!-- 02 TRENDY FRECKLES -->
 
       <article class="color-card" id="trendy">
-
         <div class="color-card-header">
           <div>
-            <span class="color-card-number">02 / 03</span>
+            <span class="color-card-number">02 / 07</span>
             <h3>Trendy Freckles</h3>
           </div>
-          <span class="color-indicator indicator-trendy"></span>
+          <span class="color-indicator" style="background:#8c5947" aria-hidden="true"></span>
         </div>
-
-        <div class="comparison">
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/trendy-freckles-before.jpg"
-                alt="Before trendy freckles customization"
-                loading="lazy">
-              <span class="comparison-label">Before</span>
-            </div>
-            <div class="comparison-caption">Original Look</div>
-          </div>
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/trendy-freckles-after.jpg"
-                alt="After trendy freckles customization concentrated mainly across the nose"
-                loading="lazy">
-              <span class="comparison-label">After</span>
-            </div>
-            <div class="comparison-caption">Trendy Freckles</div>
-          </div>
-
+        <div class="freckles-portrait">
+          <img src="freckles-trendy.webp?v=natural7" alt="Trendy Freckles: A defined concentration of tiny freckles on the nose, with a few lightly scattered across the cheeks and cheekbones for a harmonious finish." width="1122" height="1402" loading="lazy" decoding="async">
         </div>
-
         <div class="color-card-footer">
-          <p>
-            A trendy freckles style featuring a concentration
-            of freckles mainly across the nose, creating
-            a distinctive and modern beauty look.
-          </p>
+          <p>A defined concentration of tiny freckles on the nose, with a few lightly scattered across the cheeks and cheekbones for a harmonious finish.</p>
         </div>
-
       </article>
-
-      <!-- 03 SOFT FRECKLES -->
 
       <article class="color-card" id="soft">
-
         <div class="color-card-header">
           <div>
-            <span class="color-card-number">03 / 03</span>
+            <span class="color-card-number">03 / 07</span>
             <h3>Soft Freckles</h3>
           </div>
-          <span class="color-indicator indicator-soft"></span>
+          <span class="color-indicator" style="background:#c49a7e" aria-hidden="true"></span>
         </div>
-
-        <div class="comparison">
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/soft-freckles-before.jpg"
-                alt="Before soft freckles customization"
-                loading="lazy">
-              <span class="comparison-label">Before</span>
-            </div>
-            <div class="comparison-caption">Original Look</div>
-          </div>
-
-          <div class="comparison-item">
-            <div class="comparison-image">
-              <img src="assets/images/customizations/freckles/soft-freckles-after.jpg"
-                alt="After soft freckles customization"
-                loading="lazy">
-              <span class="comparison-label">After</span>
-            </div>
-            <div class="comparison-caption">Soft Freckles</div>
-          </div>
-
+        <div class="freckles-portrait">
+          <img src="freckles-soft.webp?v=natural7" alt="Soft Freckles: Fine, delicate, visible light-brown freckles scattered softly across the face for a naturally understated finish." width="1122" height="1402" loading="lazy" decoding="async">
         </div>
-
         <div class="color-card-footer">
-          <p>
-            Very subtle and delicate freckles,
-            almost imperceptible at first glance,
-            for a soft and understated finish.
-          </p>
+          <p>Fine, delicate, visible light-brown freckles scattered softly across the face for a naturally understated finish.</p>
         </div>
-
       </article>
+
+      <article class="color-card" id="sun-kissed">
+        <div class="color-card-header">
+          <div>
+            <span class="color-card-number">04 / 07</span>
+            <h3>Sun-Kissed Freckles</h3>
+          </div>
+          <span class="color-indicator" style="background:#bd825d" aria-hidden="true"></span>
+        </div>
+        <div class="freckles-portrait">
+          <img src="freckles-sun-kissed.webp?v=natural7" alt="Sun-Kissed Freckles: A continuous, gently fading band of warm freckles across the nose and upper cheekbones, with a mostly clear forehead and chin." width="1122" height="1402" loading="lazy" decoding="async">
+        </div>
+        <div class="color-card-footer">
+          <p>A continuous, gently fading band of warm freckles across the nose and upper cheekbones, with a mostly clear forehead and chin.</p>
+        </div>
+      </article>
+
+      <article class="color-card" id="halo">
+        <div class="color-card-header">
+          <div>
+            <span class="color-card-number">05 / 07</span>
+            <h3>Halo Freckles</h3>
+          </div>
+          <span class="color-indicator" style="background:#b47856" aria-hidden="true"></span>
+        </div>
+        <div class="freckles-portrait">
+          <img src="freckles-halo.webp?v=natural7" alt="Halo Freckles: A scattering across the forehead, nose and upper cheeks with occasional lower-face accents, lending dimension to the upper face." width="1122" height="1402" loading="lazy" decoding="async">
+        </div>
+        <div class="color-card-footer">
+          <p>A scattering across the forehead, nose and upper cheeks with occasional lower-face accents, lending dimension to the upper face.</p>
+        </div>
+      </article>
+
+      <article class="color-card" id="cheek-veil">
+        <div class="color-card-header">
+          <div>
+            <span class="color-card-number">06 / 07</span>
+            <h3>Cheek Veil Freckles</h3>
+          </div>
+          <span class="color-indicator" style="background:#c29a80" aria-hidden="true"></span>
+        </div>
+        <div class="freckles-portrait">
+          <img src="freckles-cheek-veil.webp?v=natural7" alt="Cheek Veil Freckles: Delicate clusters across both upper cheeks and cheekbones, with a mostly clear nose bridge, forehead and chin." width="1122" height="1402" loading="lazy" decoding="async">
+        </div>
+        <div class="color-card-footer">
+          <p>Delicate clusters across both upper cheeks and cheekbones, with a mostly clear nose bridge, forehead and chin.</p>
+        </div>
+      </article>
+
+      <article class="color-card" id="cocoa">
+        <div class="color-card-header">
+          <div>
+            <span class="color-card-number">07 / 07</span>
+            <h3>Cocoa Freckles</h3>
+          </div>
+          <span class="color-indicator" style="background:#85553a" aria-hidden="true"></span>
+        </div>
+        <div class="freckles-portrait">
+          <img src="freckles-cocoa.webp?v=natural7" alt="Cocoa Freckles: Rich cocoa-brown freckles with a denser, more defined distribution across the nose, cheeks and lower face for a bold beauty look." width="1122" height="1402" loading="lazy" decoding="async">
+        </div>
+        <div class="color-card-footer">
+          <p>Rich cocoa-brown freckles with a denser, more defined distribution across the nose, cheeks and lower face for a bold beauty look.</p>
+        </div>
+      </article>
+
 
     </div>
 
@@ -1262,5 +1203,6 @@ document.getElementById("currentYear").textContent =
   new Date().getFullYear();
 </script>
 
+<script src="aria-widget.js?v=natural7" defer></script>
 </body>
 </html>
