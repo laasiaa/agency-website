@@ -1928,7 +1928,7 @@ const BeautyVisual = (() => {
     const span=document.createElement("span");
     span.className="visual-thumb"; span.setAttribute("aria-hidden","true");
     if(kind==="nose"||kind==="lips"){span.innerHTML=kind==="nose"?noseIllustration(value):lipsIllustration(value);return span;}
-    const frecklesPhotos={"Classic Doll Freckles":"freckles-classic-doll.png","Trendy Freckles":"freckles-trendy.webp?v=natural7","Soft Freckles":"freckles-soft.webp?v=natural7","Sun-Kissed Freckles":"freckles-sun-kissed.webp?v=natural7","Halo Freckles":"freckles-halo.webp?v=natural7","Cheek Veil Freckles":"freckles-cheek-veil.webp?v=natural7","Cocoa Freckles":"freckles-cocoa.webp?v=natural7"};
+    const frecklesPhotos={"Classic Doll Freckles":"assets/images/freckles-classic-doll.png","Trendy Freckles":"assets/images/freckles-trendy.webp?v=natural7","Soft Freckles":"assets/images/freckles-soft.webp?v=natural7","Sun-Kissed Freckles":"assets/images/freckles-sun-kissed.webp?v=natural7","Halo Freckles":"assets/images/freckles-halo.webp?v=natural7","Cheek Veil Freckles":"assets/images/freckles-cheek-veil.webp?v=natural7","Cocoa Freckles":"assets/images/freckles-cocoa.webp?v=natural7"};
     if(kind==="freckles"){
       span.dataset.kind="freckles";
       if(Object.hasOwn(frecklesPhotos,value)){
