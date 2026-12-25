@@ -16,12 +16,86 @@
     {name:"TRIPLE SET",price:"€75",effects:3,revisions:5,details:"Three independent effects; up to two Face Styles per effect."},
     {name:"PREMIUM",price:"€100+",effects:1,revisions:5,details:"One original Face Style. Final price subject to quotation."}
   ];
-  const OPTIONS={
+  const LASH_DETAILS=Object.freeze({"None":["No added eyelashes.","Nessuna ciglia aggiunta."],"Normal Lashes":["Long, curled classic lashes with even definition.","Ciglia classiche lunghe e incurvate, con definizione uniforme."],"Catlashes":["Classic definition combined with a fuller, elongated outer corner.","Definizione classica con maggiore densità e allungamento esterno."],"Soft Catlashes":["Lightweight, subtle lashes that sweep gently outward.","Ciglia leggere e discrete, dolcemente allungate all’esterno."],"Angel Lashes":["Separated wispy clusters and longer accents for an airy, open-eyed look.","Ciuffi leggeri separati e accenti lunghi per uno sguardo aperto."],"Volume Lashes":["Fuller, denser lashes with a softly flared silhouette.","Ciglia più piene e dense, con apertura a ventaglio."],"Extra Volume Lashes":["Maximum-density bold lashes; fixed maximum volume, no intensity adjustment.","Ciglia molto dense, a volume massimo fisso, senza regolazione di intensità."],"Sunflower":["Long, separated fine lashes that softly fan outward, with a lightly lifted outer corner.","Ciglia fini, lunghe e separate, aperte a ventaglio verso una coda leggermente sollevata."],"Birdy":["Airy, individually defined lashes with graceful outward curves and a softly open look.","Ciglia leggere e definite singolarmente, con curve delicate verso l’esterno."],"Spark":["A compact, lightly defined upper fringe with a delicate lifted finish.","Frangia superiore compatta e delicatamente definita, con un leggero effetto lifting."],"Cute Natural Lashes":["A subtle, softly curled fringe for natural definition and a gentle outer lift.","Ciglia naturali, morbidamente incurvate e appena allungate all’esterno."],"Manga Lashes":["Distinct separated lash points and airy gaps, with playful manga-inspired definition.","Ciuffi separati e piccoli spazi ariosi, per un look ispirato ai manga."],"Brown Wispy":["Warm-brown, softly irregular lashes with elongated, lightweight wisps.","Ciglia marroni calde, morbidamente irregolari, con ciuffi lunghi e leggeri."],"Short Top":["Shorter, compact upper lashes with a defined and balanced silhouette.","Ciglia superiori corte e compatte, per una silhouette equilibrata e definita."],"Light Wispy":["Fine separated wisps and delicate longer accents for an airy look.","Ciuffi fini e separati con accenti più lunghi per un effetto arioso."],"Short Spiky":["Compact, sharply tapered clusters with defined pointed accents.","Ciuffi compatti, appuntiti e ben definiti."],"Long Spiky":["Long, distinctive pointed lashes interspersed with shorter, softer strands.","Ciglia lunghe e appuntite alternate a fili più corti e morbidi."],"Feline Lashes":["Defined, outward-swept pointed clusters for a more angular feline silhouette.","Ciuffi appuntiti orientati all’esterno per una silhouette felina più grafica."],"Thick Wispy":["Rich, layered density with irregular wispy tips and a dramatic outer sweep.","Densità stratificata, punte irregolari e coda esterna marcata."],"Short Wispy":["Compact, shorter feathery wisps with subtle separated accents.","Ciuffi corti e morbidi, con leggere punte separate."],"Light Brown Wispy":["Soft light-brown wisps with delicate separation and understated definition.","Ciuffi marrone chiaro, separati e delicatamente definiti."],"Long Top":["Longer upper lashes with visible separation and a softly open-eyed look.","Ciglia superiori lunghe e separate, per uno sguardo aperto."],"Simple":["Neatly curved, understated lashes for an easy, balanced enhancement.","Ciglia ordinate e incurvate, per una definizione discreta ed equilibrata."],"Feathered":["Finely layered, feathery strands with a softly flared, voluminous finish.","Fili fini e stratificati, con volume morbido e apertura a ventaglio."],"Long Wispy":["Delicate long wisps and airy gaps with gently elongated outer tips.","Ciuffi lunghi e delicati, ariosi, con punte esterne allungate."],"Doll (open-eye)":["Regularly spaced, curved upper lashes and defined lower lashes for an open, rounded look.","Ciglia superiori regolari e incurvate e inferiori definite, per uno sguardo rotondo e aperto."],"Black Wispy":["Dark, compact wispy lashes with softly tapered tips and natural separation.","Ciglia nere, compatte e leggere, con punte morbide e separazione naturale."]});
+const ALL_LASHES=Object.keys(LASH_DETAILS);
+const MINI_LASHES=["None","Normal Lashes","Catlashes","Soft Catlashes","Angel Lashes"];
+const MINI_FRECKLES=["None","Classic Doll Freckles","Trendy Freckles","Soft Freckles"];
+const LASH_ALIASES=Object.freeze({"Doll":"Normal Lashes","Cat":"Catlashes","Soft Cat":"Soft Catlashes","Classic Doll Lashes":"Normal Lashes","Little Devil":"Normal Lashes","Cat Eye Lashes":"Soft Catlashes","Cat Eye":"Feline Lashes","Doll (open-eye)":"Doll (open-eye)"});
+const canonicalLashes=v=>Object.hasOwn(LASH_ALIASES,v)?LASH_ALIASES[v]:v;
+const advancedLashes=v=>!MINI_LASHES.includes(canonicalLashes(v));
+const LASH_FACTS="There are 26 selectable lash styles plus None (27 choices). MINI offers "+MINI_LASHES.join(", ")+". BASIC and above offer all 26 styles plus None. "+Object.entries(LASH_DETAILS).map(([name,d])=>name+": "+d[0]).join("; ")+". Normal Lashes is the previous classic Doll style (Little Devil asset); Doll (open-eye) is the distinct new Effect House Doll asset, not Doll Lashes. Feline Lashes corresponds to Cat Eye, not Cat Eye Lashes. The 20 new styles are illustrative and requestable, subject to founder verification in Effect House before final confirmation. Never claim these new styles are installed or technically verified. Extra Volume Lashes has fixed maximum volume, no intensity or lash modifications. None means no added lashes. Only one style per effect. MINI has no intensity changes; BASIC preset intensity; MULTI-STYLE, TRIPLE SET, PREMIUM offer independent advanced intensity. Ready-to-Order still allows no more than two aesthetic change categories for +€10, no structural changes.";
+const BLUSH_FACTS="Blush: None (no added blush), Normal (standard studio blush), Rosy (soft rosy pink), Red (red-toned flush), Peach (warm peach). The catalog images illustrate these shades. Independent intensity by package; optional HEX within the approved color family from MULTI-STYLE, TRIPLE SET, PREMIUM only, not blue or purple.";
+function lashNamesIn(s){const str=String(s).toLowerCase();return ALL_LASHES.slice(1).sort((a,b)=>b.length-a.length).filter(n=>n!=="Simple"&&str.includes(n.toLowerCase())).filter((n,i,a)=>!a.slice(0,i).some(x=>x.toLowerCase().includes(n.toLowerCase())));}
+function lashQuestion(s){return /eyelash|lashes|ciglia|pestañas|cils/i.test(s)||lashNamesIn(s).length>0;}
+function lashInfo(s,l){const italian=l==="it",onlyMini=/\bmini\b/i.test(s)&&!/\b(?:basic|multi.style|triple set|premium)\b/i.test(s),found=lashNamesIn(s);
+const rule=italian?"MINI: "+MINI_LASHES.join(", ")+". Da BASIC in poi: tutte le 26 varianti, oltre a None. Un solo stile per effetto; Extra Volume Lashes ha volume massimo fisso. I 20 modelli nuovi sono illustrativi e richiedono verifica in Effect House.":"MINI: "+MINI_LASHES.join(", ")+". BASIC and above: all 26 styles plus None. One style per effect; Extra Volume Lashes has fixed maximum volume. The 20 new styles are illustrative and subject to Effect House verification.";
+return (found.length?found.map(n=>n+" — "+LASH_DETAILS[n][italian?1:0]).join("; "): (onlyMini?MINI_LASHES:ALL_LASHES).join(", "))+ ". "+rule;}
+function frecklesQuestion(s){return /freckles|lentiggin|pecas|taches de rousseur/i.test(s);}
+function frecklesInfo(s,l){const miniOnly=/\bmini\b/i.test(s)&&!/\b(?:basic|multi.style|triple set|premium)\b/i.test(s);const en=["Classic Doll Freckles — across the face","Trendy Freckles — concentrated on the nose with sparse cheek accents","Soft Freckles — fine, lightly dispersed","Sun-Kissed Freckles — warm band across nose and cheekbones","Halo Freckles — forehead, nose and upper cheeks","Cheek Veil Freckles — clusters on the upper cheeks","Cocoa Freckles — dense, defined cocoa-brown freckles"];const it=["Classic Doll Freckles — classiche, distribuite sul viso","Trendy Freckles — concentrate sul naso, con pochi accenti sulle guance","Soft Freckles — leggere, distribuite delicatamente","Sun-Kissed Freckles — fascia calda su naso e zigomi","Halo Freckles — fronte, naso e guance alte","Cheek Veil Freckles — concentrate sulle guance alte","Cocoa Freckles — marroni scure, dense e definite"];const selected=(l==="it"?it:en).slice(0,miniOnly?3:7);return (l==="it"?"Lentiggini: ":"Freckles: ")+selected.join("; ")+(l==="it"?". None = nessuna. MINI: le prime tre oppure nessuna; da BASIC tutti e sette i tipi. Intensità 1–100% solo da MULTI-STYLE, TRIPLE SET e PREMIUM nei Custom Effects.":". None = no added freckles. MINI: first three styles or None; BASIC and above: all seven. Custom Effects intensity 1–100% only in MULTI-STYLE, TRIPLE SET and PREMIUM.");}
+function blushInfo(l){return l==="it"?"Blush: None — nessun blush; Normal — blush standard dello studio; Rosy — rosa delicato; Red — rossore sui toni del rosso; Peach — pesca caldo. L’intensità dipende dal pacchetto. Da MULTI-STYLE, TRIPLE SET e PREMIUM è possibile scegliere una tonalità HEX della famiglia selezionata.":"Blush: None — no added blush; Normal — studio standard; Rosy — soft rosy pink; Red — red-toned flush; Peach — warm peach. Intensity depends on package. MULTI-STYLE, TRIPLE SET and PREMIUM allow an optional custom HEX within the selected color family.";}
+const OPTIONS={
     face:["Natural Face","Doll Face","Bratz Face","Cute Face","Babe Face"],
     eye:["Original Eye Color","Blue","Green","Grey","Red","Light Purple","Dark Purple","Hazel","Black","Brown","Light Pink","Hazel Green","Amber","Honey"],
-    lashes:["None","Doll","Cat","Soft Cat","Angel Lashes","Volume Lashes","Extra Volume Lashes"],
-    freckles:["None","Normal","Trendy","Soft"],blush:["None","Normal","Rosy","Red","Peach"],skin:["Natural Skin","Smooth Skin"],eyeliner:["No","Yes"]
+    lashes:ALL_LASHES,
+    freckles:["None","Classic Doll Freckles","Trendy Freckles","Soft Freckles","Sun-Kissed Freckles","Halo Freckles","Cheek Veil Freckles","Cocoa Freckles"],blush:["None","Normal","Rosy","Red","Peach"],skin:["Natural Skin","Smooth Skin"],eyeliner:["No","Cat Eyeliner","Simple Brown Eyeliner","White Eyeliner","Fine Flick Black","Heavy Flick Black","Winged Brown","Medium Flick Brown","Heavy Winged Brown","Cat Eye Heavy","Ultra Fine Brown","Cat Eye Medium","Cat Eye Light"]
   };
+const EYELINER_DETAILS = {"Cat Eyeliner":{"en":"Soft, softly lifted black wing with diffused edges.","it":"Nero sfumato, coda delicatamente rialzata e contorni morbidi."},"Simple Brown Eyeliner":{"en":"Subtle cocoa-brown definition with a small, soft wing.","it":"Marrone cacao, definizione delicata e coda piccola e morbida."},"White Eyeliner":{"en":"Crisp white upper line with a bright, lifted wing.","it":"Tratto bianco luminoso e coda netta e rialzata."},"Fine Flick Black":{"en":"Fine, precise black upper line with a slim pointed flick.","it":"Tratto nero sottile e preciso, coda fine e appuntita."},"Heavy Flick Black":{"en":"Stronger black definition with a compact, thicker outer flick.","it":"Nero più marcato con coda esterna più compatta e spessa."},"Winged Brown":{"en":"Warm brown line with a longer, tapered, lifted wing.","it":"Marrone caldo con coda lunga, affusolata e rialzata."},"Medium Flick Brown":{"en":"Medium-weight brown definition with a moderate outer flick.","it":"Marrone scuro, spessore medio e coda moderata."},"Heavy Winged Brown":{"en":"Broad chocolate-brown line and bold, elongated lifted wing.","it":"Marrone cioccolato intenso, coda ampia e allungata."},"Cat Eye Heavy":{"en":"Dramatic, sharply defined black cat-eye wing with substantial thickness.","it":"Cat eye nero deciso, molto definito e spesso."},"Ultra Fine Brown":{"en":"Discreet, very thin brown definition with a tiny tapered extension.","it":"Marrone molto sottile e discreto, piccola coda affusolata."},"Cat Eye Medium":{"en":"Balanced black cat-eye wing with medium weight and a lifted finish.","it":"Cat eye nero dallo spessore medio, equilibrato e rialzato."},"Cat Eye Light":{"en":"Lightly defined black cat-eye with a shorter, finer lifted line.","it":"Cat eye nero più leggero, sottile e con coda più corta."}};
+const CLASSIC_EYELINER="Fine Flick Black";
+const canonicalEyeliner=v=>v==="Yes"||v==="Classic"||v==="Classic Eyeliner"?CLASSIC_EYELINER:v==="None"?"No":v;
+const advancedEyeliner=v=>!["No",CLASSIC_EYELINER].includes(canonicalEyeliner(v));
+const EYELINER_FACTS = "Eyeliner: No means no added eyeliner; Fine Flick Black is the classic MINI option (and legacy Yes maps to it). BASIC and higher packages offer all 12 approved eyeliner styles. BASIC and above retain independent eyeliner intensity; MINI has no intensity control. Ready-to-Order keeps the maximum two aesthetic changes and existing intensity rules. Available styles: Cat Eyeliner — Soft, softly lifted black wing with diffused edges.; Simple Brown Eyeliner — Subtle cocoa-brown definition with a small, soft wing.; White Eyeliner — Crisp white upper line with a bright, lifted wing.; Fine Flick Black — Fine, precise black upper line with a slim pointed flick.; Heavy Flick Black — Stronger black definition with a compact, thicker outer flick.; Winged Brown — Warm brown line with a longer, tapered, lifted wing.; Medium Flick Brown — Medium-weight brown definition with a moderate outer flick.; Heavy Winged Brown — Broad chocolate-brown line and bold, elongated lifted wing.; Cat Eye Heavy — Dramatic, sharply defined black cat-eye wing with substantial thickness.; Ultra Fine Brown — Discreet, very thin brown definition with a tiny tapered extension.; Cat Eye Medium — Balanced black cat-eye wing with medium weight and a lifted finish.; Cat Eye Light — Lightly defined black cat-eye with a shorter, finer lifted line.. These are illustrative visual references, not a guarantee of exact appearance.";
+function eyelinerQuestion(s){return /eyeliner|eye liner|cat eye|cat-eye|flick black|flick brown|winged brown|ultra fine brown/i.test(s);}
+function eyelinerInfo(s,l="en"){
+  const q=String(s).toLowerCase();
+  const keys=Object.keys(EYELINER_DETAILS).sort((a,b)=>b.length-a.length);
+  const hits=new Set((q.match(new RegExp(keys.join("|"),"gi"))||[]).map(x=>x.toLowerCase()));
+  const matches=Object.entries(EYELINER_DETAILS).filter(([name])=>hits.has(name.toLowerCase()));
+  const miniOnly=/\bmini\b/i.test(q)&&!/basic|multi.style|triple set|premium/i.test(q);
+  const selected=matches.length?matches:miniOnly?[[CLASSIC_EYELINER,EYELINER_DETAILS[CLASSIC_EYELINER]]]:Object.entries(EYELINER_DETAILS);
+  const list=selected.map(([n,d])=>n+" — "+(l==="it"?d.it:d.en)).join("; ");
+  const rule=l==="it"?"MINI: nessuno o Fine Flick Black, senza intensità. Da BASIC: tutte le 12 varianti e regolazione indipendente dell’intensità.":l==="es"?"MINI: ninguno o Fine Flick Black, sin intensidad. Desde BASIC: los 12 estilos y ajuste de intensidad.":l==="fr"?"MINI : aucun ou Fine Flick Black, sans intensité. À partir de BASIC : 12 styles et intensité.":"MINI: No or Fine Flick Black, without intensity adjustment. BASIC and above: all 12 styles and independent eyeliner intensity.";
+  return (matches.length?list+". ":list+". ")+rule;
+}
+const PROFILE_FIELDS=Object.freeze({
+  face:["Face appearance","Aspetto del viso","Aspecto facial","Aspect du visage"],
+  eyes:["Eyes","Occhi","Ojos","Yeux"], lashes:["Lashes","Ciglia","Pestañas","Cils"],
+  freckles:["Freckles","Lentiggini","Pecas","Taches de rousseur"],
+  blush:["Blush","Blush","Rubor","Blush"], skin:["Skin finish","Pelle","Piel","Peau"],
+  eyeliner:["Eyeliner","Eyeliner","Delineador","Eyeliner"]
+});
+const PROFILE_RULES="Product profiles describe publicly confirmed visual features, not exact Effect House assets. Only a value in the explicit assets field is a confirmed public asset or parameter. Never identify an exact Face Style, preset, texture, color HEX or intensity from a photo or appearance description. Missing values are unknown, not absent. Never claim access to Effect House or private project files. Use the actual named product's profile and distinguish confirmed features from creative suggestions. For comparisons, compare the same categories and note missing data.";
+function profileFocus(s){
+  const q=String(s).toLowerCase();
+  const a=[];
+  for(const [k,re] of Object.entries({face:/face|viso|volto|faccial|struttur|proporzion|cara|visage/,eyes:/occhi|iris|eye colou?r|eye shade|color.*eye|ojos|yeux|tonalit[àa]|iride/,lashes:/lashes|ciglia|pesta[nñ]as|cils/,freckles:/freckles|lentiggin|pecas|taches de rousseur/,blush:/blush|fard|rubor/,skin:/pelle|skin|finish|levig|smoothing|peau/,eyeliner:/eyeliner|cat eye|eye liner|delineador/})){
+    if(re.test(q))a.push(k);
+  }
+  return a;
+}
+function profileQuestion(s){return profileFocus(s).length>0||/differenz|different|compar|confront|versus|vs|asset|modello|preset|model|texture|parametr|esatt|exact|intensit|composizion|caratteristic|component|effetti utilizzati|come (?:è |e )?(?:fatto|creato)|what.*(?:used|made)|which.*(?:used|made)/i.test(s);}
+function profileAnswer(products,question,l){
+  if(!profileQuestion(question)||!products.length)return null;
+  const fields=profileFocus(question);
+  const names=fields.length?fields:Object.keys(PROFILE_FIELDS);
+  const ix=({en:0,it:1,es:2,fr:3})[l]??0;
+  const unknown=ix===1?"non specificato":ix===2?"no especificado":ix===3?"non précisé":"not specified";
+  const exact=ix===1?"asset/parametro confermato":ix===2?"recurso/parámetro confirmado":ix===3?"ressource/paramètre confirmé":"confirmed asset/parameter";
+  const lines=products.filter(p=>p.status==="listed").map(p=>{
+    const v=p.profile?.visual||{}, a=p.profile?.assets||{};
+    return p.name+": "+names.map(k=>{
+      const value=v[k]?.[l]||v[k]?.en;
+      const asset=a[k];
+      return PROFILE_FIELDS[k][ix]+": "+(value||unknown)+(asset?" ("+exact+": "+asset+")":"");
+    }).join("; ")+".";
+  });
+  if(!lines.length)return null;
+  const note=ix===1?"Le caratteristiche visive provengono dalla scheda pubblica. I modelli, gli asset e i parametri esatti di Effect House non indicati sono da confermare: non posso dedurli dalle immagini.":ix===2?"Las características son públicas. Los recursos y parámetros exactos no indicados deben confirmarse.":ix===3?"Les caractéristiques visuelles sont publiques. Les ressources et paramètres exacts non indiqués restent à confirmer.":"Visual characteristics come from the public listing. Exact Effect House assets and parameters not explicitly specified remain unconfirmed; I cannot infer them from images.";
+  return lines.join("\n\n")+"\n\n"+note;
+}
+
+  const FRECKLES_ALIASES=Object.freeze({"Normal":"Classic Doll Freckles","Normal Freckles":"Classic Doll Freckles","Trendy":"Trendy Freckles","Soft":"Soft Freckles"});
+  const canonicalFreckles=value=>Object.hasOwn(FRECKLES_ALIASES,value)?FRECKLES_ALIASES[value]:value;
+  const advancedFreckles=value=>!MINI_FRECKLES.includes(canonicalFreckles(value));
   const EYE_SHADE_PALETTE = {"Blue":[["Ice Blue","#C1E5F0"],["Sky Blue","#88BDE4"],["Ocean Blue","#548FC6"],["Sapphire Blue","#355BB4"],["Deep Blue","#233E6D"]],"Green":[["Light Green","#BCD9A3"],["Apple Green","#94BD65"],["Sage Green","#90A58A"],["Olive Green","#7F8846"],["Emerald Green","#398969"],["Dark Green","#375443"]],"Grey":[["Silver Grey","#CFD5D8"],["Ice Grey","#A6B4BF"],["Smoke Grey","#838B91"],["Dark Grey","#535A65"]],"Red":[["Scarlet","#F04447"],["Cherry Red","#D92D45"],["Ruby Red","#B51C43"],["Crimson Red","#8F1838"],["Burgundy","#60162F"]],"Light Purple":[["Lilac","#DCC6EF"],["Lavender","#C5AFDC"],["Pastel Violet","#B69EDD"],["Orchid","#CE9DDE"]],"Dark Purple":[["Amethyst","#9562BD"],["Deep Violet","#713DA8"],["Plum","#633757"],["Midnight Purple","#382349"]],"Hazel":[["Golden Hazel","#B29C55"],["Olive Hazel","#96934F"],["Warm Hazel","#9F7845"],["Dark Hazel","#71623F"]],"Black":[["Soft Black","#414146"],["Charcoal","#303033"],["Blue Black","#1D2533"],["Jet Black","#101013"]],"Brown":[["Light Brown","#B18B68"],["Caramel Brown","#A4764E"],["Chestnut Brown","#85563E"],["Chocolate Brown","#503126"]],"Light Pink":[["Pearl Pink","#EED8E2"],["Baby Pink","#E4B7CD"],["Rose Pink","#CB94AD"]],"Hazel Green":[["Light Hazel Green","#B4C28A"],["Golden Green","#9FA85A"],["Olive Hazel Green","#818C4A"],["Deep Hazel Green","#576740"]],"Amber":[["Light Amber","#E2B36A"],["Golden Amber","#CB913A"],["Copper Amber","#AF6C36"],["Deep Amber","#865023"]],"Honey":[["Light Honey","#E4C890"],["Golden Honey","#CCA75B"],["Warm Honey","#B99055"],["Dark Honey","#91703D"]]};
 const eyeShade=(family,shade)=>shade===undefined||shade===null||shade===""||shade==="Standard" ? "Standard" : (EYE_SHADE_PALETTE[family]||[]).some(([name])=>name===shade)?shade:null;
 const advancedEyeShade=(left,right)=>[left,right].some(value=>value&&value!=="Standard");
@@ -392,11 +466,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const past=history.filter(m=>m.role==="user").reverse().map(m=>productsNamed(list,m.content)).find(p=>p.length)||[];
     const variantOnly=/^(?:e\s+|and\s+)?(?:personalizzat[oa]|customized|customised|customization|personalizzazione|originale|original|buy original)[?!.\s]*$/i.test(s.trim());
     const explicitPackage=/\b(?:MINI|BASIC|MULTI[- ]STYLE|TRIPLE SET|PREMIUM|pacchett[oi]|packages?)\b/i.test(s);
-    const matched=current.length?current:(!explicitPackage&&(priceIntent(s)||variantOnly))?past:[];
+    const matched=current.length?current:(!explicitPackage&&(priceIntent(s)||variantOnly||profileQuestion(s)))?past:[];
     const creative=creativeIntent(s)||history.some(m=>m.role==="user"&&creativeIntent(m.content));
+    if(!creative&&eyelinerQuestion(s)&&!matched.length)return wrap({reply:eyelinerInfo(s,t("en","it")),link:BASE+"eyeliner.html"});
+    if(!creative&&lashQuestion(s)&&!matched.length)return wrap({reply:lashInfo(s,t("en","it")),link:BASE+"eyelashes.html"});
     if((!creative&&(collectionIntent(s)||matched.length))||(matched.length&&!explicitPackage&&(priceIntent(s)||variantOnly))||(!k?.catalog?.verified&&collectionIntent(s)&&priceIntent(s))){
-      return wrap({reply:k?.catalog?.verified?t("Here is the current published collection. Coming-soon effects are not available to order.","Ecco la collezione attualmente pubblicata. Gli effetti Coming soon non sono ancora ordinabili."):t("I cannot verify the current collection. Please check the catalog.","Non posso verificare il catalogo attuale. Consulta la vetrina."),catalog:k?.catalog?.verified?{...k.catalog,products:matched.length?matched:list}:undefined,link:CATALOG});
+      return wrap({reply:k?.catalog?.verified?(matched.length?profileAnswer(matched,s,t("en","it")):null)||t("Here is the current published collection. Coming-soon effects are not available to order.","Ecco la collezione attualmente pubblicata. Gli effetti Coming soon non sono ancora ordinabili."):t("I cannot verify the current collection. Please check the catalog.","Non posso verificare il catalogo attuale. Consulta la vetrina."),catalog:k?.catalog?.verified?{...k.catalog,products:matched.length?matched:list}:undefined,link:CATALOG});
     }
+    if(!creative&&!matched.length&&frecklesQuestion(s))return wrap({reply:frecklesInfo(s,t("en","it")),link:BASE+"freckles.html"});
+    if(!creative&&!matched.length&&/blush|fard/i.test(s))return wrap({reply:blushInfo(t("en","it")),link:BASE+"blush.html"});
     if(!creative&&priceIntent(s)){
       const packages=k?.packagesVerified?k.packages:[];
       const selected=packages.filter(p=>new RegExp("(^|[^a-z])"+p.name.replace("-","[- ]")+"([^a-z]|$)","i").test(s));
@@ -406,13 +484,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       const words=norm(s).split(" ").filter(w=>w.length>3);
       const score=p=>words.filter(w=>norm(p.name+" "+p.description).includes(w)).length;
       return score(b)-score(a);
-    }).slice(0,5).map(p=>({name:p.name,description:p.description,customize:p.customize}));
-    const facts="Approved beauty choices: "+JSON.stringify(OPTIONS)+". MINI: one existing Face Style, no intensity adjustment or structural changes, normal freckles or none. BASIC: one existing Face Style with minor available adjustments. MULTI-STYLE: two independent effects. TRIPLE SET: three independent effects. PREMIUM: one original Face Style. Ready-to-Order allows Buy Original or two aesthetic changes if customization is offered, without structural changes. Never invent prices or availability.";
-    const evidence=(k?.facts||facts).slice(0,4400);
+    }).slice(0,5).map(p=>({name:p.name,description:p.description,profile:p.profile||null,customize:p.customize}));
+    const facts="Approved beauty choices: "+JSON.stringify(OPTIONS)+". MINI: one existing Face Style, no intensity adjustment or structural changes, Classic Doll Freckles, Trendy Freckles, Soft Freckles or none. Freckles: Classic Doll Freckles (across the face); Trendy Freckles (nose-focused with sparse cheek accents); Soft Freckles (light, delicately dispersed freckles); Sun-Kissed Freckles (warm band across nose and cheekbones); Halo Freckles (mainly forehead, nose and upper cheeks); Cheek Veil Freckles (concentrated on both upper cheeks); Cocoa Freckles (dense, defined cocoa-brown freckles). None means no added freckles. MINI offers None, Classic Doll Freckles, Trendy Freckles or Soft Freckles; BASIC and all higher tiers offer all seven styles. For Custom Effects, freckles intensity is available only in MULTI-STYLE, TRIPLE SET and PREMIUM: Normal, Medium, Very Visible or custom 1–100%, independently per effect. Ready-to-Order retains its existing separate customization and intensity rules. BASIC: one existing Face Style with minor available adjustments. MULTI-STYLE: two independent effects. TRIPLE SET: three independent effects. PREMIUM: one original Face Style. Ready-to-Order allows Buy Original or two aesthetic changes if customization is offered, without structural changes. Never invent prices or availability.";
+    const evidence=(k?.facts||facts).slice(0,16000);
     const publicText=(k?.publicEvidence||"").slice(0,1400);
-    const catalogText=JSON.stringify(relevant).slice(0,1300);
+    const catalogText=JSON.stringify(relevant).slice(0,4000);
     const context=localContext(s,2600);
-    const system=LOCAL_RULES+" APPROVED SHADE RULES: "+EYE_SHADE_FACTS+" PUBLIC FACTS: "+evidence+" PUBLIC WEBSITE EXCERPTS: "+publicText+" VERIFIED LISTED PRODUCTS (empty if unverified): "+catalogText+(creative?CONCEPT_RULES:"");
+    const system=LOCAL_RULES+" LASH CATALOGUE RULES: "+LASH_FACTS+" BLUSH RULES: "+BLUSH_FACTS+" APPROVED SHADE RULES: "+EYE_SHADE_FACTS+" EYELINER RULES: "+EYELINER_FACTS+" PRODUCT PROFILE RULES: "+PROFILE_RULES+" PUBLIC FACTS: "+evidence+" PUBLIC WEBSITE EXCERPTS: "+publicText+" VERIFIED LISTED PRODUCTS (empty if unverified): "+catalogText+(creative?CONCEPT_RULES:"");
     const messages=[{role:"system",content:system},...context,{role:"user",content:s}];
     let reply="";
     if(localKind==="native"){
@@ -435,7 +513,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         const p=JSON.parse(raw.slice(marker+"ARIA_CONCEPT:".length).trim().replace(/^`{3}(?:json)?\s*/i,"").replace(/\s*`{3}$/,""));
         const name=norm(p.name);
         const duplicate=list.some(x=>norm(x.name)===name)||["doll freackles","aria","laasiaa beauty"].includes(name);
-        const needs=p.advanced===true||["Volume Lashes","Extra Volume Lashes"].includes(p.lashes)||["Trendy","Soft"].includes(p.freckles);
+        const needs=p.advanced===true||advancedLashes(p.lashes)||advancedFreckles(p.freckles)||advancedEyeliner(p.eyeliner);
         if(!duplicate&&typeof p.advanced==="boolean"&&typeof p.original==="boolean"&&(!p.original||p.effects===1)){
           const base=DATA[p.original?4:p.effects===3?3:p.effects===2?2:needs?1:0];
           const pkg=k?.packagesVerified?k.packages.find(x=>x.name===base.name):null;
@@ -499,11 +577,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const support={reply:t("For assistance, please contact ","Per assistenza, contatta ")+EMAIL,link:"mailto:"+EMAIL};
     if(/\b(ordine|order|support|assistenza|problem|pagamento|payment|refund|rimborso|contatt|contact)\w*/i.test(s))return support;
     if(/catalog|collection|collezion|ready.to.order|disponibil|porcelain muse|apple baby|pearl angel|novit[àa]/i.test(s))return {reply:t("I cannot verify the live catalog right now. Please check the collection.","Non posso verificare il catalogo in tempo reale. Consulta la collezione."),link:CATALOG};
+    if(eyelinerQuestion(s))return {reply:eyelinerInfo(s,t("en","it")),link:BASE+"eyeliner.html"};
+    if(lashQuestion(s))return {reply:lashInfo(s,t("en","it")),link:BASE+"eyelashes.html"};
+    if(frecklesQuestion(s))return {reply:frecklesInfo(s,t("en","it")),link:BASE+"freckles.html"};
     if(/prezz|costa|package|pacchett|price|cost|mini|basic|premium|multi.style|triple set|revision/i.test(s))return {reply:t("Last configured package information. I cannot verify current prices; check the pricing section before ordering.","Ultimi dati configurati sui pacchetti. Non posso verificare i prezzi attuali: controlla la pagina prezzi prima di ordinare."),packages:DATA.map(p=>({...p,price:null})),link:ORDER};
     if(/fondatrice|founder|doll freackles|chi ha creato|più virale/i.test(s))return {reply:t("LAASIAA BEAUTY was founded by Asia, a digital beauty creator. Her most viral effect is Doll Freackles, with over 34 million TikTok video publications.","LAASIAA BEAUTY è stata fondata da Asia, creatrice di effetti beauty digitali. Il suo filtro più virale è Doll Freackles, con oltre 34 milioni di pubblicazioni video su TikTok.")};
-    if(/freckles|lentiggin/i.test(s))return {reply:"Freckles: None, Normal, Trendy, Soft. MINI: None or Normal.",link:BASE+"index.html#customization-gallery"};
-    if(/eyelash|lashes|ciglia/i.test(s))return {reply:"Eyelashes: None, Doll, Cat, Soft Cat, Angel Lashes. Volume and Extra Volume Lashes are available from BASIC.",link:BASE+"index.html#customization-gallery"};
-    if(/blush|fard/i.test(s))return {reply:"Blush: "+OPTIONS.blush.join(", ")+".",link:BASE+"index.html#customization-gallery"};
+    if(/freckles|lentiggin/i.test(s))return {reply:t("Freckles: Classic Doll Freckles — across the face; Trendy Freckles — nose-focused with sparse cheek accents; Soft Freckles — light, delicately dispersed freckles; Sun-Kissed Freckles — warm band across nose and cheekbones; Halo Freckles — mainly forehead, nose and upper cheeks; Cheek Veil Freckles — concentrated on both upper cheeks; Cocoa Freckles — dense, defined cocoa-brown freckles. None = no added freckles. MINI: None, Classic Doll Freckles, Trendy Freckles or Soft Freckles. BASIC and above: all seven styles. Custom Effects intensity (1–100%) is available from MULTI-STYLE, TRIPLE SET and PREMIUM only.","Lentiggini: Classic Doll Freckles — classiche, distribuite sul viso; Trendy Freckles — concentrate sul naso, con pochi accenti su guance e zigomi; Soft Freckles — leggere, visibili e distribuite delicatamente sul viso; Sun-Kissed Freckles — fascia calda su naso e zigomi; Halo Freckles — soprattutto su fronte, naso e parte alta delle guance; Cheek Veil Freckles — concentrate sulle guance alte e sugli zigomi; Cocoa Freckles — marroni scure, dense e definite sul viso. None = nessuna lentiggine aggiunta. MINI: None, Classic Doll Freckles, Trendy Freckles o Soft Freckles. Da BASIC: tutti e sette gli stili. Nei Custom Effects intensità personalizzabile 1–100% solo in MULTI-STYLE, TRIPLE SET e PREMIUM."),link:BASE+"freckles.html"};
+    if(lashQuestion(s))return {reply:lashInfo(s,t("en","it")),link:BASE+"eyelashes.html"};
+    if(/blush|fard/i.test(s))return {reply:blushInfo(t("en","it")),link:BASE+"blush.html"};
     if(/occhi|eye color|eterocrom|heterochrom|sfumatur|tonalit[àa]|shades?/i.test(s)){
       const term=String(s).toLowerCase();
       const names=Object.keys(EYE_SHADE_PALETTE).filter(f=>term.includes(f.toLowerCase())||EYE_SHADE_PALETTE[f].some(([n])=>term.includes(n.toLowerCase())));
@@ -776,7 +857,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(currentWizard&&currentWizard.isConnected){currentWizard.scrollIntoView({block:"nearest"});return;}
     if(welcomeQuick){welcomeQuick.remove();welcomeQuick=null;}
     const box=el("div","wizard");currentWizard=box;body.append(box);
-    const choice={face:"Natural Face",eye:"Original Eye Color",rightEye:"Original Eye Color",eyeShade:"Standard",rightEyeShade:"Standard",lashes:"Soft Cat",freckles:"None",blush:"None",skin:"Natural Skin",eyeliner:"No",effects:1,advanced:false,original:false};
+    const choice={face:"Natural Face",eye:"Original Eye Color",rightEye:"Original Eye Color",eyeShade:"Standard",rightEyeShade:"Standard",lashes:"Soft Catlashes",freckles:"None",blush:"None",skin:"Natural Skin",eyeliner:"No",effects:1,advanced:false,original:false};
     let step=0;
     function select(label,key,values){
       const labelEl=el("label","field",label),s=el("select");
@@ -832,7 +913,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
         next.disabled=true;let answer;
         try{answer=await request("/match",choice);if(!box.isConnected)return;setState(answer.state,answer.retryAfter);}
         catch{
-          const needs=choice.advanced||["Volume Lashes","Extra Volume Lashes"].includes(choice.lashes)||["Trendy","Soft"].includes(choice.freckles);
+          const needs=choice.advanced||advancedLashes(choice.lashes)||advancedFreckles(choice.freckles)||advancedEyeliner(choice.eyeliner);
           const pkg=DATA[choice.original?4:choice.effects===3?3:choice.effects===2?2:needs?1:0];
           answer={reply:t("Your proposed concept, based on the published package options.","La tua proposta estetica, basata sui pacchetti pubblicati."),match:{...choice,face:choice.original?"Original concept":choice.face,package:{...pkg,price:null},priceVerified:false},link:ORDER};
         }
@@ -847,6 +928,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   function validateMatch(m){
     if(!m||typeof m!=="object"||!DATA.some(p=>p.name===m.package?.name)||![1,2,3].includes(m.effects))return null;
+    m={...m,lashes:canonicalLashes(m.lashes),freckles:canonicalFreckles(m.freckles),eyeliner:canonicalEyeliner(m.eyeliner)};
+    if(m.package.name==="MINI"&&(advancedLashes(m.lashes)||advancedFreckles(m.freckles)||advancedEyeliner(m.eyeliner)))return null;
     const valid=Object.entries(OPTIONS).every(([k,vals])=>k==="face"?vals.includes(m.face)||m.face==="Original concept":vals.includes(m[k]));
     if(!valid||!OPTIONS.eye.includes(m.rightEye)||(m.eye==="Original Eye Color")!==(m.rightEye==="Original Eye Color"))return null;
     const leftShade=eyeShade(m.eye,m.eyeShade),rightShade=eyeShade(m.rightEye,m.rightEyeShade);
