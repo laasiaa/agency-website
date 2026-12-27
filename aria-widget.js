@@ -3,12 +3,15 @@
   "use strict";
   if(document.getElementById("laasiaa-aria")) return;
   const API="https://aria-laasiaa-beauty.laasiaabeautyshop.workers.dev";
-  const BASE="https://laasiaa.github.io/agency-website/";
+  const BASE="https://laasiaabeauty.com/";
   const EMAIL="laasiaabeautyshop@gmail.com";
   const ORDER=BASE+"index.html#order";
   const CATALOG=BASE+"ready-to-order.html";
-  const publicOrigin="https://laasiaa.github.io";
-  const isLive=location.origin===publicOrigin;
+  const publicOrigins=new Set([
+  "https://laasiaabeauty.com",
+  "https://www.laasiaabeauty.com"
+]);
+const isLive=publicOrigins.has(location.origin);
   const DATA=[
     {name:"MINI",price:"€25",effects:1,revisions:2,details:"One existing Face Style. Predefined beauty options; no intensity or structural changes."},
     {name:"BASIC",price:"€35",effects:1,revisions:3,details:"One existing Face Style. Minor facial adjustments and selected intensity controls."},
