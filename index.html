@@ -115,7 +115,6 @@ section{position:relative}
 .face-image{position:relative;aspect-ratio:3/4;overflow:hidden;background:#24231f}
 .face-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .face-card:hover .face-image img{transform:scale(1.055)}
-.face-number{position:absolute;top:14px;left:14px;z-index:2;color:var(--white);font-size:9px;letter-spacing:2px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
 .face-card h3{margin-top:22px;color:var(--ivory);font-family:var(--serif);font-size:23px;font-weight:400}
 .face-card p{margin-top:9px;color:#aaa69b;font-size:11px;line-height:1.8}
 .face-card .face-link{display:inline-block;margin-top:16px;color:var(--gold-light);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
@@ -628,6 +627,13 @@ section{position:relative}
 .photo-options[data-photo-kind="freckles"] .freckles-form-portrait img{object-fit:contain;object-position:center}
 .eyelash-grid:has(.visual-choice:nth-child(8)){max-height:500px;overflow:auto;align-content:start;padding-right:6px;scrollbar-width:thin}
 
+
+/* Approved Face Styles portraits: same 3:4 crop and focal positions throughout. */
+img[src$="/face-styles/dollface.webp"]{object-position:50% 50%}
+img[src$="/face-styles/bratzface.webp"]{object-position:56% 50%}
+img[src$="/face-styles/cuteface.webp"]{object-position:55% 50%}
+img[src$="/face-styles/babeface.webp"]{object-position:50% 22%}
+img[src$="/face-styles/naturalface.webp"]{object-position:50% 50%}
 </style>
 </head>
 
@@ -751,8 +757,7 @@ section{position:relative}
     <div class="face-grid">
       <article class="face-card">
         <div class="face-image">
-          <span class="face-number">01 / 05</span>
-          <img src="assets/images/GVGS9389%5B1%5D.WEBP" alt="Doll Face beauty style" loading="lazy">
+          <img src="assets/images/face-styles/dollface.webp" alt="Doll Face beauty style" loading="lazy">
         </div>
         <h3>Doll Face</h3>
         <p>A delicate, doll-inspired transformation. A slimmer facial appearance, a smaller and more delicate nose, and a refined Barbie-inspired aesthetic.</p>
@@ -760,8 +765,7 @@ section{position:relative}
       </article>
       <article class="face-card">
         <div class="face-image">
-          <span class="face-number">02 / 05</span>
-          <img src="assets/images/bratzface%20(2).WEBP" alt="Bratz Face beauty style" loading="lazy">
+          <img src="assets/images/face-styles/bratzface.webp" alt="Bratz Face beauty style" loading="lazy">
         </div>
         <h3>Bratz Face</h3>
         <p>Bold beauty, inspired by Bratz dolls. A distinctive beauty aesthetic inspired by the iconic Bratz doll look.</p>
@@ -769,8 +773,7 @@ section{position:relative}
       </article>
       <article class="face-card">
         <div class="face-image">
-          <span class="face-number">03 / 05</span>
-          <img src="assets/images/cutefacee.WEBP" alt="Cute Face beauty style" loading="lazy">
+          <img src="assets/images/face-styles/cuteface.webp" alt="Cute Face beauty style" loading="lazy">
         </div>
         <h3>Cute Face</h3>
         <p>Soft features, enhanced beauty. Fuller-looking lips and subtle facial enhancements for a sweet, feminine appearance.</p>
@@ -778,8 +781,7 @@ section{position:relative}
       </article>
       <article class="face-card">
         <div class="face-image">
-          <span class="face-number">04 / 05</span>
-          <img src="assets/images/babeface.WEBP" alt="Babe Face beauty style" loading="lazy">
+          <img src="assets/images/face-styles/babeface.webp" alt="Babe Face beauty style" loading="lazy">
         </div>
         <h3>Babe Face</h3>
         <p>Fuller lips. Effortless beauty. A lip-focused enhancement designed to create a fuller-looking appearance while preserving the original facial structure.</p>
@@ -787,8 +789,7 @@ section{position:relative}
       </article>
       <article class="face-card">
         <div class="face-image">
-          <span class="face-number">05 / 05</span>
-          <img src="assets/images/naturalface.WEBP" alt="Natural Face beauty style" loading="lazy">
+          <img src="assets/images/face-styles/naturalface.webp" alt="Natural Face beauty style" loading="lazy">
         </div>
         <h3>Natural Face</h3>
         <p>Your natural beauty, refined. A natural-looking finish that preserves the original facial structure without major transformations.</p>
@@ -1131,9 +1132,9 @@ section{position:relative}
             </div>
           </div>
           <div class="form-field">
-            <label for="customerTikTok">TikTok Username</label>
+            <label for="customerTikTok">TikTok Username (optional)</label>
             <input type="text" id="customerTikTok" name="TikTok Username"
-              placeholder="@username">
+              maxlength="100" placeholder="@username">
           </div>
         </div>
 
@@ -1285,12 +1286,12 @@ section{position:relative}
         <div class="form-error" id="formError" role="alert"></div>
 
         <button type="submit" class="order-submit" id="submitOrder" disabled>
-          Submit Your Request
+          Review Your Request
         </button>
 
         <p class="form-privacy">
-          By submitting this form, you are sending a project inquiry.
-          Submission does not constitute payment or confirmation of an order.
+          You will review your project details before sending your inquiry.
+          Sending a request does not constitute payment or confirmation of an order.
           Project details, availability and any applicable additional costs will be discussed before work begins.
         </p>
 
@@ -1501,23 +1502,23 @@ const packages = {
 const faceStyles = [
   {
     name:"Doll Face",
-    image:"assets/images/GVGS9389%5B1%5D.WEBP"
+    image:"assets/images/face-styles/dollface.webp"
   },
   {
     name:"Bratz Face",
-    image:"assets/images/bratzface%20(2).WEBP"
+    image:"assets/images/face-styles/bratzface.webp"
   },
   {
     name:"Cute Face",
-    image:"assets/images/cutefacee.WEBP"
+    image:"assets/images/face-styles/cuteface.webp"
   },
   {
     name:"Babe Face",
-    image:"assets/images/babeface.WEBP"
+    image:"assets/images/face-styles/babeface.webp"
   },
   {
     name:"Natural Face",
-    image:"assets/images/naturalface.WEBP"
+    image:"assets/images/face-styles/naturalface.webp"
   }
 ];
 
@@ -3603,7 +3604,23 @@ orderForm.addEventListener("submit",function(event){
     return;
   }
 
-  /* Form is valid. Continue with the existing Formspree submission. */
+  /* Form is valid: review exactly this validated FormData before any transmission. */
+  event.preventDefault();
+  try{
+    if(!window.LAASIAA_CHECKOUT)throw Error("Checkout unavailable");
+    const data=new FormData(orderForm);
+    const summary=window.LAASIAA_CHECKOUT.customSummary(data,config);
+    window.LAASIAA_CHECKOUT.open({
+      data,summary,tiktokKey:"TikTok Username",tiktokInput:document.getElementById("customerTikTok"),
+      onError:message=>showError(message,submitOrder),
+      onSuccess:()=>{
+        orderForm.reset();
+        updatePackageFields();
+      }
+    });
+  }catch(error){
+    showError("The order review could not open. Your selections are unchanged. Please try again or contact support.",submitOrder);
+  }
 });
 
 /* INITIAL STATE */
@@ -3612,7 +3629,8 @@ updatePackageFields();
 
 
 <!-- ARIA AI Beauty Assistant -->
-<script src="/aria-widget.js?v=8" defer></script>
+<script src="/checkout-flow.js?v=11"></script>
+<script src="/aria-widget.js?v=11" defer></script>
 </body>
 </html>
 
