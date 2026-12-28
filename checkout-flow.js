@@ -1,0 +1,116 @@
+/* LAASIAA BEAUTY — same-origin order review. No storage, no payments, no personal data sent to ARIA. */
+(() => {
+  "use strict";
+  const SITE = "https://laasiaabeauty.com";
+  const ENDPOINT = "https://formspree.io/f/meakrgkv";
+  const customContact = ["Full Name", "Email", "TikTok Username"];
+  const readyContact = ["full_name", "email", "tiktok_username", "country", "notes", "privacy_consent"];
+  const currency = n => new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(n);
+  const text = value => typeof value === "string" ? value : "";
+  const fieldRows = (data,exclude) => [...data.entries()].flatMap(([key,value]) => {
+    if(exclude(key)) return [];
+    if(typeof value === "string") return value.trim() ? [{label:key,value}] : [];
+    if(value && value.size > 0) return [{label:key,value:value.name+" · "+(value.size/1048576).toFixed(2)+" MB",attachment:true}];
+    return [];
+  });
+  const faceFiles = {"Doll Face":"dollface.webp","Bratz Face":"bratzface.webp","Cute Face":"cuteface.webp","Babe Face":"babeface.webp","Natural Face":"naturalface.webp"};
+  function customSummary(data, config) {
+    if(!config || !Object.hasOwn({MINI:1,BASIC:1,"MULTI-STYLE":2,"TRIPLE SET":3,PREMIUM:1},config.name))throw Error("Invalid package");
+    const count = {MINI:1,BASIC:1,"MULTI-STYLE":2,"TRIPLE SET":3,PREMIUM:1}[config.name];
+    if(config.count !== count)throw Error("Invalid effect count");
+    const prefixes = Array.from({length:count},(_,i)=>count>1?config.name+" Effect "+(i+1):config.name);
+    const all = fieldRows(data,k=>customContact.includes(k)||k==="Selected Package");
+    const effects = prefixes.map((prefix,i)=> {
+      const fields=all.filter(row=>row.label.startsWith(prefix+" ")).map(row=>({...row,label:row.label.slice(prefix.length+1)}));
+      const faces=fields.filter(row=>/^Face Style (?:1|2)$/.test(row.label) && faceFiles[row.value]).map(row=>({name:row.value,src:"/assets/images/face-styles/"+faceFiles[row.value]}));
+      return {title:config.name==="PREMIUM"?"Original Face Style":"Effect "+(i+1),fields,faces};
+    });
+    if(effects.some(e=>!e.fields.length))throw Error("Missing customization details");
+    return {type:"custom",title:config.name,count,revisions:config.revisions,price:config.name==="PREMIUM"?"From €100":config.price,quote:config.name==="PREMIUM",effects,
+      contact:{name:text(data.get("Full Name")),email:text(data.get("Email")),tiktok:text(data.get("TikTok Username"))},
+      other:all.filter(row=>!prefixes.some(prefix=>row.label.startsWith(prefix+" ")))};
+  }
+  function readySummary(data, cart, thumbnails={}) {
+    if(!Array.isArray(cart)||!cart.length)throw Error("Empty bag");
+    const items=cart.map(p=>{
+      if(!Number.isFinite(p.price)||!Number.isInteger(p.quantity)||p.quantity<1)throw Error("Invalid item");
+      const changes=Array.isArray(p.customizations)?p.customizations:[];
+      return {title:p.name,quantity:p.quantity,price:currency(p.price*p.quantity),unitPrice:currency(p.price),basePrice:currency(p.basePrice),customFee:currency(p.customizationFee),customized:changes.length>0,image:thumbnails[p.id]||null,
+        fields:changes.map(c=>({label:c.category,value:c.selection+(c.intensity?" — Intensity: "+(c.intensity==="Custom Intensity"?c.intensityPercentage+"%":c.intensity):"")}))};
+    });
+    return {type:"ready",title:"Ready-to-Order",count:cart.reduce((n,p)=>n+p.quantity,0),price:currency(cart.reduce((n,p)=>n+p.price*p.quantity,0)),quote:false,effects:items,
+      contact:{name:text(data.get("full_name")),email:text(data.get("email")),tiktok:text(data.get("tiktok_username")),country:text(data.get("country"))},
+      other:fieldRows(data,k=>readyContact.includes(k)||["order_summary","order_total","products_json"].includes(k)).concat(fieldRows(data,k=>!["notes","privacy_consent"].includes(k)))};
+  }
+  function orderReview({data,summary,tiktokKey,tiktokInput,onSuccess,onError}) {
+    if(window.location.origin!==SITE)throw Error("Order review is available only on laasiaabeauty.com.");
+    if(document.getElementById("laasiaa-checkout-review"))throw Error("A review is already open.");
+    if(!(data instanceof FormData)||!summary||!["TikTok Username","tiktok_username"].includes(tiktokKey))throw Error("Invalid order draft.");
+    // The form and File objects remain in the original document. Only display
+    // values and attachment names go to our same-origin checkout page.
+    const previousFocus=document.activeElement;
+    const dialog=document.createElement("dialog");
+    dialog.id="laasiaa-checkout-review";
+    dialog.setAttribute("aria-label","Order review");
+    dialog.style.cssText="position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111110;color:#f3eee5;overflow:hidden";
+    const iframe=document.createElement("iframe");
+    iframe.title="Review your order";
+    iframe.style.cssText="display:block;width:100%;height:100%;border:0";
+    // The same domain is mandatory. Never use a wildcard targetOrigin.
+    iframe.src=SITE+"/checkout.html?review=1";
+    dialog.append(iframe);
+    let nonce=crypto.randomUUID(),busy=false,finished=false,uncertain=false,ready=false,timeout;
+    const tell=(type,payload={})=>{
+      if(iframe.contentWindow)iframe.contentWindow.postMessage({type,nonce,...payload},SITE);
+    };
+    const close=(tiktok)=>{
+      if(busy)return;
+      if(typeof tiktok==="string"&&tiktokInput&&!finished)tiktokInput.value=tiktok.trim().slice(0,100);
+      clearTimeout(timeout);
+      window.removeEventListener("message",receive);
+      if(dialog.open)dialog.close();
+      dialog.remove();
+      // No personal draft or uploads remain in our review state.
+      data=null;summary=null;nonce="";
+      if(previousFocus?.isConnected)previousFocus.focus();
+    };
+    const receive=async event=>{
+      if(event.origin!==SITE||event.source!==iframe.contentWindow||!event.data||typeof event.data!=="object")return;
+      const msg=event.data;
+      if(msg.type==="laasiaa-checkout-ready"&&!ready){
+        ready=true;
+        clearTimeout(timeout);
+        tell("laasiaa-checkout-init",{summary});
+        return;
+      }
+      if(!ready||msg.nonce!==nonce)return;
+      if(msg.type==="laasiaa-checkout-back"){close(msg.tiktok);return;}
+      if(msg.type!=="laasiaa-checkout-confirm"||busy||finished||uncertain)return;
+      if(typeof msg.tiktok!=="string"||msg.tiktok.length>100){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
+      busy=true;
+      tell("laasiaa-checkout-busy");
+      data.set(tiktokKey,msg.tiktok.trim());
+      try{
+        const response=await fetch(ENDPOINT,{method:"POST",body:data,headers:{Accept:"application/json"},signal:AbortSignal.timeout(45000)});
+        if(!response.ok){
+          tell("laasiaa-checkout-error",{message:"The request was not accepted. Please check the details or contact support before trying again."});
+          return;
+        }
+        finished=true;
+        data=null;summary=null;
+        tell("laasiaa-checkout-success");
+        try{onSuccess?.();}catch(e){console.error("Could not reset the source form",e);}
+      }catch(e){
+        // A network failure can occur after acceptance. Never auto-retry.
+        uncertain=true;
+        tell("laasiaa-checkout-uncertain",{message:"We could not verify whether the request was received. Please contact laasiaabeautyshop@gmail.com before sending it again."});
+      }finally{busy=false;}
+    };
+    dialog.addEventListener("cancel",e=>{e.preventDefault();if(!busy)close();});
+    window.addEventListener("message",receive);
+    document.body.append(dialog);
+    try{dialog.showModal();}catch(e){close();throw e;}
+    timeout=setTimeout(()=>{if(!ready){close();onError?.("The checkout did not load. Your selections are unchanged. Please try again.");}},15000);
+  }
+  window.LAASIAA_CHECKOUT=Object.freeze({customSummary,readySummary,open:orderReview});
+})();
