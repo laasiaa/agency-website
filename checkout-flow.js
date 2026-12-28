@@ -26,7 +26,7 @@
       return {title:config.name==="PREMIUM"?"Original Face Style":"Effect "+(i+1),fields,faces};
     });
     if(effects.some(e=>!e.fields.length))throw Error("Missing customization details");
-    return {type:"custom",title:config.name,count,revisions:config.revisions,price:config.name==="PREMIUM"?"From €100":config.price,quote:config.name==="PREMIUM",effects,
+    return {type:"custom",title:config.name,count,revisions:config.revisions,price:config.name==="PREMIUM"?"From €199":config.price,quote:config.name==="PREMIUM",effects,
       contact:{name:text(data.get("Full Name")),email:text(data.get("Email")),tiktok:text(data.get("TikTok Username"))},
       other:all.filter(row=>!prefixes.some(prefix=>row.label.startsWith(prefix+" ")))};
   }
