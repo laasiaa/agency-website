@@ -18,7 +18,7 @@
     return box;
   };
   function render(summary,preview=false){
-    if(!summary||!Array.isArray(summary.effects)||!summary.effects.length||!["custom","ready"].includes(summary.type))return;
+    if(!summary||!Array.isArray(summary.effects)||!summary.effects.length||!["custom","ready","mixed"].includes(summary.type))return;
     demo=preview;initialized=true;
     $("empty").hidden=true;$("review").hidden=false;$("backTop").hidden=false;
     // The logo must not navigate away from an embedded review.
@@ -63,14 +63,16 @@
     }
     $("checkoutTikTok").value=summary.contact?.tiktok||"";
     $("costLines").replaceChildren();
-    if(summary.type==="ready"){
+    if(summary.type==="mixed"){
+      for(const line of summary.costLines||[]){const row=make("div","line");row.append(make("span","",line.title),make("span","value",line.price));$("costLines").append(row);}
+    }else if(summary.type==="ready"){
       for(const effect of summary.effects){const row=make("div","line");row.append(make("span","",effect.title+" × "+effect.quantity),make("span","value",effect.price));$("costLines").append(row);}
     }else{
       const row=make("div","line");row.append(make("span","",summary.title+" package"),make("span","value",summary.price));$("costLines").append(row);
     }
     $("totalLabel").textContent=summary.quote?"Starting price":"Request total";
     $("totalValue").textContent=summary.price;
-    $("paymentNote").textContent=summary.quote?"The final price depends on the complexity of your original effect. No payment is collected at this stage.":"No payment is collected at this stage. Your request will be reviewed and payment details shared separately.";
+    $("paymentNote").textContent=summary.quote?"The final price includes a Premium project that needs a quotation. No payment is collected at this stage.":"No payment is collected at this stage. Your request will be reviewed and payment details shared separately.";
     if(preview){$("notice").textContent="Demonstration only · No order will be sent."; $("confirm").textContent="Send order request (demo)";}
   }
   const send=(type,extra={})=>{
