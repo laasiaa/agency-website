@@ -328,7 +328,6 @@
       clip-path: inset(0 0 0 var(--position));
     }
 
-    #pearl-angel .ba-before { clip-path: inset(0 calc(100% - var(--position)) 0 0); }
 
     .ba-label {
       position: absolute;
@@ -342,13 +341,12 @@
       pointer-events: none;
     }
 
-    .ba-label.before {
-      left: 12px;
-    }
-
-    .ba-label.after {
-      right: 12px;
-    }
+    /* Every product uses the same orientation: AFTER on the left,
+       BEFORE revealed on the right. Hide labels for invisible sides. */
+    .ba-label.before { right: 12px; }
+    .ba-label.after { left: 12px; }
+    .ba-slider:not(.is-before-visible) .ba-label.before,
+    .ba-slider.is-after-hidden .ba-label.after { visibility: hidden; }
 
     .ba-divider {
       position: absolute;
@@ -365,7 +363,7 @@
     .ba-handle {
       position: absolute;
       z-index: 6;
-      left: var(--position);
+      left: clamp(17px, var(--position), calc(100% - 17px));
       top: 50%;
       transform: translate(-50%, -50%);
       width: 34px;
@@ -1941,7 +1939,7 @@
     </div>
   </dialog>
 
-  <script src="/cart-store.js?v=14"></script>
+  <script src="/cart-store.js?v=15"></script>
   <script>
     /* PRODUCT DATA */
 
@@ -2606,9 +2604,16 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
     document.querySelectorAll(".ba-slider").forEach(slider => {
       const range = slider.querySelector(".ba-range");
 
-      range.addEventListener("input", () => {
-        slider.style.setProperty("--position", `${range.value}%`);
-      });
+      const updateComparison = () => {
+        const value = Number(range.value);
+        slider.style.setProperty("--position", `${value}%`);
+        slider.classList.toggle("is-before-visible", value <= 85);
+        slider.classList.toggle("is-after-hidden", value < 15);
+        range.setAttribute("aria-valuetext", `${value}% after, ${100-value}% before`);
+      };
+      range.value = "100";
+      updateComparison();
+      range.addEventListener("input", updateComparison);
     });
 
     /* ORDER FORM */
@@ -2673,9 +2678,10 @@ img[src$="/face-styles/cuteface.webp"]{object-position:55% 50%}
 img[src$="/face-styles/babeface.webp"]{object-position:50% 22%}
 img[src$="/face-styles/naturalface.webp"]{object-position:50% 50%}
 </style>
-  <script src="/checkout-flow.js?v=14"></script>
-  <script src="/aria-widget.js?v=14" defer></script>
+  <script src="/checkout-flow.js?v=15"></script>
+  <script src="/aria-widget.js?v=15" defer></script>
 
+<script type="module" src="/seasonal-experience.mjs?v=15"></script>
 </body>
 </html>
 

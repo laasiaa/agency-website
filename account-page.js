@@ -1,0 +1,60 @@
+/* Disabled in all builds until the backend, privacy notice and Turnstile are verified. No ARIA or analytics here. */
+(() => {
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const SITE='https://laasiaabeauty.com',API='https://api.laasiaabeauty.com';
+ const sitekey=document.querySelector('meta[name=lb-turnstile-sitekey]').content;
+ if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
+ let token=new URLSearchParams(location.hash.slice(1)).get('verify');
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ const goodToken=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
+ if(!goodToken)token=null;
+ let busy=false,widget=null,captchaToken=null,turnstileReady=false;
+ const setStatus=msg=>$('status').textContent=msg;
+ const api=async(path,body)=>{
+  const response=await fetch(API+'/account/'+path,{method:body===undefined?'GET':'POST',credentials:'include',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});
+  const data=await response.json();if(!response.ok)throw Error(typeof data.error==='string'?data.error:'Account service unavailable');return data;
+ };
+ function resetCaptcha(target){
+  if(widget!==null){window.turnstile.remove(widget);widget=null;}
+  captchaToken=null;
+  if(turnstileReady&&target)widget=window.turnstile.render('#captcha-'+target,{sitekey,action:'account_login',callback:v=>captchaToken=v,'expired-callback':()=>captchaToken=null,'error-callback':()=>{captchaToken=null;setStatus('Security check unavailable. Please try again later.');}});
+ }
+ function show(mode){
+  $('auth').hidden=false;$('profile').hidden=true;
+  $('login').hidden=mode!=='login';$('request').hidden=mode!=='request';$('verify').hidden=mode!=='verify';
+  $('auth-title').textContent=mode==='login'?'Sign in':mode==='request'?'Confirm your email':'Set your password';
+  resetCaptcha(mode==='verify'?null:mode);
+ }
+ async function refresh(){
+  const data=await api('me');if(!data.signedIn)return false;
+  $('auth').hidden=true;$('profile').hidden=false;$('profile-email').textContent=data.email;resetCaptcha(null);
+  const rows=$('orders');rows.replaceChildren();
+  for(const order of data.orders||[]){
+   const row=document.createElement('p');row.className='line';const a=document.createElement('span'),b=document.createElement('span');
+   a.textContent=order.id+' · '+order.state;b.textContent=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(order.amount_cents/100);row.append(a,b);rows.append(row);
+  }
+  if(!rows.childElementCount)rows.textContent='No confirmed orders yet.';
+  setStatus('Your account is signed in.');return true;
+ }
+ function guarded(fn){
+  return async e=>{e.preventDefault();if(busy)return;busy=true;const form=e.currentTarget,buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
+   try{await fn();}catch(err){setStatus(err.message||'Account service unavailable.');}finally{busy=false;buttons.forEach(b=>b.disabled=false);if(widget!==null){captchaToken=null;window.turnstile.reset(widget);}}};
+ }
+ $('login').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');const password=$('password').value;$('password').value='';await api('login',{email:$('email').value,password,captcha:captchaToken});await refresh();}));
+ $('request').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');await api('start',{email:$('request-email').value,consent:$('consent').checked,captcha:captchaToken});setStatus('If the request is eligible, check your email for a secure link.');}));
+ $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');$('new-password').value=$('confirm-password').value='';await api('verify',{token,password});token=null;await refresh();}));
+ $('show-register').onclick=$('show-recovery').onclick=()=>{if(busy)return;$('request-email').value=$('email').value;show('request');};
+ document.querySelectorAll('.back').forEach(button=>button.onclick=()=>{if(busy)return;token=null;show('login');});
+ $('logout').onclick=async()=>{if(busy)return;busy=true;try{await api('logout',{});show('login');setStatus('Signed out.');}catch(e){setStatus(e.message);}finally{busy=false;}};
+ // Load only after explicit release. Account fields remain disabled until configuration and health checks succeed.
+ (async()=>{try{
+  const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
+  await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.head.append(script);});
+  if(!window.turnstile)throw Error('Security check unavailable.');
+  turnstileReady=true;
+  if(token){$('login-fields').disabled=false;show('verify');setStatus('Confirm your email by choosing your password.');return;}
+  if(await refresh())return;
+  $('login-fields').disabled=false;show('login');setStatus('Sign in or create your account.');
+ }catch{setStatus('Account service unavailable. Guest ordering remains available.');}})();
+})();
