@@ -1,4 +1,9 @@
 import {activeSeason} from './season-calendar.mjs?v=15';
+// The account entry is present year-round, independently of seasonal dates.
+const accountNav=document.querySelector('header nav');
+if(accountNav&&!accountNav.querySelector('a[href="/account.html"]')){
+ const entry=document.createElement('a');entry.href='/account.html';entry.textContent='Beauty Club · Login';accountNav.append(entry);
+}
 const ID='lb-seasonal-experience';
 const STYLE='lb-seasonal-style';
 let current='';
