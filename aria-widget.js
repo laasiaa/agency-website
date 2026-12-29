@@ -538,7 +538,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    /blush|fard|rubor/i,
    /lentiggin|freckles|pecas|taches de rousseur/i,
    /\bpelle\b|smooth skin|natural skin|\bskin\b|peau/i,
-   /eyeliner|eye liner/i
+   /eyeliner|eye liner/i,
+ /contour|illuminant|highlighter|dreamy|grainy|bloom|vintage|2015/i
   ];
   const wantsLook=s=>/\b(?:vorrei|voglio|mi piacerebbe|desidero|cerco|mi serve|i want|i would like|i'd like|quiero|me gustaría|je veux|j'aimerais)\b/i.test(s);
   const effectCountText=s=>/\b(?:[123]|un[oa]?|due|tre|one|two|three|dos|tres|deux|trois)\s+(?:effett[oi]|filtr[oi]|effects?|filters?|efectos?|filtros?|effets?|filtres?)\b/i.test(s);
@@ -549,7 +550,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(/\b(?:oppure|or|versus|vs|instead|invece|entre|oder|alternativ[ae]|original[ei]?|premium|ready[- ]to[- ]order|catalog\w*|collezion\w*|collection|porcelain muse|apple baby|pearl angel|coming soon)\b/i.test(q))return null;
     if(/\b(?:non|not|no|without|senza|neither)\s+(?:(?:voglio|vorrei|want|need|desidero|cerco)\s+)?(?:2|3|due|tre|two|three|dos|tres|deux|trois)\b/i.test(q))return null;
     if(/\b(?:[123]|due|tre|two|three|dos|tres|deux|trois)\s*(?:\/|o\b|or\b|ou\b|y\b|e\b|and\b|to\b|a\b|à\b|[-–])\s*(?:[123]|due|tre|two|three|dos|tres|deux|trois)\b/i.test(q))return null;
-    const counts=[...q.matchAll(/\b(1|2|3|un[oa]?|due|tre|one|two|three|dos|tres|deux|trois)\s+(?:(?:custom|personalizzati|independent|indipendenti)\s+)?(?:effett[oi]|filtr[oi]|effects?|filters?|efectos?|filtros?|effets?|filtres?)\b/gi)]
+    const counts=[...q.matchAll(/\b(1|2|3|un[oa]?|due|tre|one|two|three|dos|tres|deux|trois)\s+(?:(?:custom|personalizzati|personalizzate|independent|indipendenti)\s+){0,3}(?:effett[oi]|filtr[oi]|effects?|filters?|efectos?|filtros?|effets?|filtres?)\b/gi)]
       .map(m=>/^(?:2|due|two|dos|deux)$/i.test(m[1])?2:/^(?:3|tre|three|tres|trois)$/i.test(m[1])?3:1);
     if(!counts.length||new Set(counts).size!==1||counts[0]===1)return null;
     const name=counts[0]===2?"MULTI-STYLE":"TRIPLE SET";
@@ -792,7 +793,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   // The full safe session stays in the current tab; it is not truncated after each reply.
   // The model receives all turns that fit, or a balanced selection for very long chats.
-  const CONTEXT_BUDGET=14000;
+  const CONTEXT_BUDGET=22000;
   function remember(s,a){
     if(!a||!s||personal(s))return;
     let reply=String(a.reply||"").trim();
