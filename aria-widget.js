@@ -363,6 +363,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .concept-palette i{width:20px;height:20px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #e3cdd5}
 @media(max-height:480px){.panel{min-height:0;height:calc(100dvh - 90px)}}
 @media(prefers-reduced-motion:reduce){.launcher,.panel,.aria-rose-aurore{animation:none!important;transition:none!important}}
+
+/* Compact phone-only chat. Desktop sizing and artwork retain their original rules. */
+@media(max-width:540px){
+ :host{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+ .panel{right:12px;bottom:max(14px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 24px));height:min(500px,74dvh);min-height:0;border-radius:18px}
+ .launcher[aria-expanded="true"]{display:none}
+ .head{padding:10px 12px;gap:8px}.head .orb{width:36px;height:36px}.head h2{font-size:20px}.brand{font-size:8px;letter-spacing:.7px}.head .state{font-size:10px}
+ .icon{width:34px;height:34px}.body{padding:12px 10px;gap:10px;overscroll-behavior:contain}.bubble{font-size:13px;padding:9px 10px;max-width:92%}.msg .mini-orb{width:22px;height:22px}.quick{padding-left:0;gap:6px}.quick button{padding:9px 8px;font-size:12px;min-height:38px}
+ .foot{padding:8px 10px}.composer input{font-size:16px}.privacy{font-size:9px;line-height:1.35;margin-top:5px}.wizard{margin-left:0;padding:10px}
+}
 </style>
 <button class="launcher" type="button" aria-label="Open ARIA" aria-expanded="false">
   <span class="orb">${orb("launch")}<i class="badge-dot"></i></span>
@@ -566,6 +576,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     return "";
   }
   function publicOrderFAQ(s){
+    if(/contour|contouring|illuminant|highlighter|grainy|dreamy|2015|bloom|vintage|editorial finish/i.test(s)&&!designIntent(s,history))return {reply:t("Contouring, pearl or dewy highlighter, dreamy soft focus, grainy film and 2015-inspired warmth can be requested in a PREMIUM original brief. Bloom, cool editorial and warm vintage are also creative directions. They are requests for studio review, not ready-made filters or guaranteed inclusions: feasibility and the final quote are confirmed before payment.","Nel brief PREMIUM puoi richiedere contouring, illuminante perlato o dewy, dreamy soft focus, grana film e tonalità ispirate al 2015. Ti suggerisco anche bloom, cool editorial e warm vintage. Sono richieste creative da valutare, non filtri già pronti o aggiunte garantite: fattibilità e preventivo finale vengono confermati prima del pagamento."),link:ORDER};
+    if(/beauty club|login|registr|acced|account|punti|points|birthday|compleanno|invita.*amic|referral|diamond|pearl|gold/i.test(s)&&!/pearl angel/i.test(s))return {reply:t("Beauty Club has its own account page. The programme is Pearl at registration, Gold after €100 in purchases and Diamond after €300. Earn 1 point per euro actually spent; 100 points give €5 off an eligible order of at least €30. Points expire after 12 months. Birthday: 10% once a year on at least €30. Invite a friend: €5 after their first purchase of at least €35. Activation is still being completed; sign-in and rewards must show as active in your account before use. You can order as a guest.","Il Beauty Club ha una pagina clienti dedicata: Pearl alla registrazione, Gold dopo 100 € di acquisti, Diamond dopo 300 €. Accumuli 1 punto per euro effettivamente speso; 100 punti valgono 5 € su un ordine idoneo di almeno 30 €. I punti scadono dopo 12 mesi. Compleanno: 10% una volta l’anno su almeno 30 €. Invita un’amica: 5 € dopo il suo primo acquisto di almeno 35 €. L’attivazione è ancora in corso: accesso e premi devono risultare attivi nell’account prima dell’utilizzo. Puoi ordinare anche come ospite."),link:BASE+"account.html"};
+
     if(/(?:stile facciale|face style|proporzion|modello facciale)/i.test(s)&&!/(?:modific|cambiar|change|customiz)/i.test(s)){
       const originals=[["Porcelain Muse","Doll Face",29.90],["Apple Baby","Doll Face",29.90],["Pearl Angel","Doll Face",32.90],["Velvet Cherry","Babe Face",34.90],["Coconut Pink Bratz T+","Bratz Face",39.90]].filter(([name])=>s.toLowerCase().includes(name.toLowerCase().replace(/ t\+$/,"")));
       if(originals.length)return {reply:originals.map(([name,face,price])=>name+": "+face+t(" — original €"," — originale €")+price.toFixed(2)+t(", customized €",", personalizzato €")+(price+10).toFixed(2)).join("\n"),link:CATALOG};
@@ -970,7 +983,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   function open(){
     panel.hidden=false;launcher.setAttribute("aria-expanded","true");
-    input.focus({preventScroll:true});refresh();
+    if(!matchMedia("(max-width:540px)").matches)input.focus({preventScroll:true});refresh();
     startStatusMonitor();saveSession();
   }
   function startStatusMonitor(){
