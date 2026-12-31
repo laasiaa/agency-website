@@ -1549,7 +1549,7 @@
 
 
         <!-- PRODUCT 06: FROSTED LILAC -->
-        <article class="product-card" id="frosted-lilac" data-aria-profile='{&quot;visual&quot;:{&quot;eyes&quot;:{&quot;en&quot;:&quot;Cool icy blue eyes&quot;,&quot;it&quot;:&quot;Occhi azzurri freddi&quot;},&quot;lashes&quot;:{&quot;en&quot;:&quot;Softly defined lashes&quot;,&quot;it&quot;:&quot;Ciglia delicatamente definite&quot;},&quot;blush&quot;:{&quot;en&quot;:&quot;Soft rosy cheeks&quot;,&quot;it&quot;:&quot;Guance delicatamente rosate&quot;},&quot;skin&quot;:{&quot;en&quot;:&quot;Smooth, luminous finish&quot;,&quot;it&quot;:&quot;Finish liscio e luminoso&quot;}},&quot;assets&quot;:{}}'>
+        <article class="product-card" id="frosted-lilac" data-aria-profile='{&quot;visual&quot;:{&quot;face&quot;:{&quot;en&quot;:&quot;Natural Face&quot;,&quot;it&quot;:&quot;Natural Face&quot;},&quot;eyes&quot;:{&quot;en&quot;:&quot;Light purple eyes&quot;,&quot;it&quot;:&quot;Occhi lilla chiaro&quot;},&quot;lashes&quot;:{&quot;en&quot;:&quot;Volume Lashes&quot;,&quot;it&quot;:&quot;Volume Lashes&quot;},&quot;blush&quot;:{&quot;en&quot;:&quot;Rose blush, #D77F91 at 80% opacity&quot;,&quot;it&quot;:&quot;Blush rosa #D77F91 con opacità 80%&quot;},&quot;lips&quot;:{&quot;en&quot;:&quot;Rosy Nude Pink lips&quot;,&quot;it&quot;:&quot;Labbra Rosy Nude Pink&quot;}},&quot;assets&quot;:{&quot;face&quot;:&quot;Natural Face&quot;,&quot;eyes&quot;:&quot;Light purple&quot;,&quot;lashes&quot;:&quot;Volume Lashes&quot;}}'>
           <div class="product-visual">
             <span class="product-number">06 / SIGNATURE</span>
             <div class="ba-slider" style="--position:100%">
@@ -1563,7 +1563,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>FROSTED LILAC</h3>
-            <p class="product-description">A cool, luminous beauty look with icy blue eyes, softly defined lashes, a delicate rosy flush and a polished nude-rose lip. A refined, softly frosted finish.</p>
+            <p class="product-description">Natural Face with light purple eyes and Volume Lashes. A rose blush (#D77F91, 80% opacity) and Rosy Nude Pink lips complete the look.</p>
             <div class="product-bottom"><span class="product-price">€29.90</span>
               <button class="add-button" type="button" data-add="frosted-lilac">Buy Original</button>
             </div>
@@ -1920,6 +1920,7 @@
       <section class="original-profile" aria-labelledby="originalProfileTitle">
         <h3 id="originalProfileTitle">Already in this effect</h3>
         <dl id="originalProfileList"></dl>
+      <p id="profileReviewNotice" hidden>Some exact Effect House settings still require studio review. Your request will be checked for duplicate final effects before confirmation.</p>
         <p>Confirmed identical options are unavailable. A different Face Style counts as one of your two changes. The color finish stays fixed. Choices whose exact base settings are not confirmed are reviewed before payment.</p>
       </section>
       <form id="customizeForm">
@@ -2099,7 +2100,8 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       "apple-baby": {face:"Doll Face"},
       "pearl-angel": {face:"Doll Face"},
       "velvet-cherry": {face:"Babe Face", eyelashesIntensity:"Medium", lashes:"Soft Catlashes", freckles:"None", skin:"Smooth Skin"},
-      "coconut-pink-bratz-t-plus": {face:"Bratz Face", eyeFamily:"Natural eye color", eyelashesIntensity:"Medium", lashes:"Catlashes", skin:"Smooth Skin", blush:"Normal"}
+      "coconut-pink-bratz-t-plus": {face:"Bratz Face", eyeFamily:"Natural eye color", eyelashesIntensity:"Medium", lashes:"Catlashes", skin:"Smooth Skin", blush:"Normal"},
+      "frosted-lilac": {face:"Natural Face", eyeFamily:"Light purple", lashes:"Volume Lashes", blush:"Frosted Lilac Rose", blushOpacity:80}
     });
     function originalOptionReason(productId, name, value, state) {
       const base=READY_ORIGINALS[productId];
@@ -2107,6 +2109,9 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       if(value===ADJUST_INTENSITY){
         if(name==="lashes"&&base.eyelashesIntensity)return "";
         if(name==="eyes"&&base.eyeFamily==="Natural eye color")return "No added eye color to adjust";
+        if(name==="eyes"&&base.eyeFamily)return "";
+        if(name==="lashes"&&base.lashes&&base.lashes!=="None")return "";
+        if(name==="blush"&&base.blushOpacity!==undefined)return "";
         if(name==="freckles"&&base.freckles==="None")return "No freckles to adjust";
         return "Original intensity not yet verified";
       }
@@ -2125,13 +2130,15 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       }
       if(state.lashes===ADJUST_INTENSITY&&base?.eyelashesIntensity===state.lashesIntensity)
         return "This lash intensity is already included. Choose a different intensity.";
+      if(state.blush===ADJUST_INTENSITY&&base?.blushOpacity===Number(state.blushPercentage)&&state.blushIntensity==="Custom Intensity")
+        return "This blush opacity is already included. Choose a different opacity.";
       return "";
     }
     const EYE_COLORS = ["Natural eye color","Blue","Green","Grey","Red","Light purple","Dark purple","Hazel","Black","Brown","Light Pink","Hazel Green","Amber","Honey"];
     const CUSTOM_CATEGORIES = [
       {key:"face",label:"Face Style",kind:"face",options:["Doll Face","Bratz Face","Cute Face","Babe Face","Natural Face"],hints:{}},
       {key:"freckles", label:"Freckles", kind:"freckles", options:["None","Classic Doll Freckles","Trendy Freckles","Soft Freckles","Sun-Kissed Freckles","Halo Freckles","Cheek Veil Freckles","Cocoa Freckles"], hints:{"None":"Remove added freckles","Classic Doll Freckles":"Across the face","Trendy Freckles":"Nose-focused with sparse cheek accents","Soft Freckles":"Light, delicately dispersed freckles","Sun-Kissed Freckles":"Warm band across nose and cheekbones","Halo Freckles":"Mainly forehead, nose and upper cheeks","Cheek Veil Freckles":"Concentrated on both upper cheeks","Cocoa Freckles":"Dense, defined cocoa-brown freckles"}},
-      {key:"blush",label:"Blush",kind:"blush",options:["None","Normal","Rosy","Red","Peach"],hints:{"None":"Remove added blush"}},
+      {key:"blush",label:"Blush",kind:"blush",options:["None","Normal","Rosy","Red","Peach","Frosted Lilac Rose"],hints:{"None":"Remove added blush","Frosted Lilac Rose":"#D77F91, standard opacity 80%"}},
       {key:"lashes",label:"Eyelashes",kind:"lashes",options:["None","Normal Lashes","Catlashes","Soft Catlashes","Angel Lashes","Volume Lashes","Extra Volume Lashes","Sunflower","Birdy","Spark","Cute Natural Lashes","Manga Lashes","Brown Wispy","Short Top","Light Wispy","Short Spiky","Long Spiky","Feline Lashes","Thick Wispy","Short Wispy","Light Brown Wispy","Long Top","Simple","Feathered","Long Wispy","Doll (open-eye)","Black Wispy"],hints:{"None":"No added eyelashes.","Normal Lashes":"Long, curled classic lashes with even definition.","Catlashes":"Classic definition combined with a fuller, elongated outer corner.","Soft Catlashes":"Lightweight, subtle lashes that sweep gently outward.","Angel Lashes":"Separated wispy clusters and longer accents for an airy, open-eyed look.","Volume Lashes":"Fuller, denser lashes with a softly flared silhouette.","Extra Volume Lashes":"Maximum-density bold lashes; fixed maximum volume, no intensity adjustment.","Sunflower":"Long, separated fine lashes that softly fan outward, with a lightly lifted outer corner. Illustrative; subject to Effect House verification.","Birdy":"Airy, individually defined lashes with graceful outward curves and a softly open look. Illustrative; subject to Effect House verification.","Spark":"A compact, lightly defined upper fringe with a delicate lifted finish. Illustrative; subject to Effect House verification.","Cute Natural Lashes":"A subtle, softly curled fringe for natural definition and a gentle outer lift. Illustrative; subject to Effect House verification.","Manga Lashes":"Distinct separated lash points and airy gaps, with playful manga-inspired definition. Illustrative; subject to Effect House verification.","Brown Wispy":"Warm-brown, softly irregular lashes with elongated, lightweight wisps. Illustrative; subject to Effect House verification.","Short Top":"Shorter, compact upper lashes with a defined and balanced silhouette. Illustrative; subject to Effect House verification.","Light Wispy":"Fine separated wisps and delicate longer accents for an airy look. Illustrative; subject to Effect House verification.","Short Spiky":"Compact, sharply tapered clusters with defined pointed accents. Illustrative; subject to Effect House verification.","Long Spiky":"Long, distinctive pointed lashes interspersed with shorter, softer strands. Illustrative; subject to Effect House verification.","Feline Lashes":"Defined, outward-swept pointed clusters for a more angular feline silhouette. Illustrative; subject to Effect House verification.","Thick Wispy":"Rich, layered density with irregular wispy tips and a dramatic outer sweep. Illustrative; subject to Effect House verification.","Short Wispy":"Compact, shorter feathery wisps with subtle separated accents. Illustrative; subject to Effect House verification.","Light Brown Wispy":"Soft light-brown wisps with delicate separation and understated definition. Illustrative; subject to Effect House verification.","Long Top":"Longer upper lashes with visible separation and a softly open-eyed look. Illustrative; subject to Effect House verification.","Simple":"Neatly curved, understated lashes for an easy, balanced enhancement. Illustrative; subject to Effect House verification.","Feathered":"Finely layered, feathery strands with a softly flared, voluminous finish. Illustrative; subject to Effect House verification.","Long Wispy":"Delicate long wisps and airy gaps with gently elongated outer tips. Illustrative; subject to Effect House verification.","Doll (open-eye)":"Regularly spaced, curved upper lashes and defined lower lashes for an open, rounded look. Illustrative; subject to Effect House verification.","Black Wispy":"Dark, compact wispy lashes with softly tapered tips and natural separation. Illustrative; subject to Effect House verification."}},
       {key:"skin",label:"Skin",kind:"skin",options:["Natural Skin","Smooth Skin"],hints:{"Natural Skin":"No smoothing","Smooth Skin":"Smoothing applied"}},
       {key:"eyeliner",label:"Eyeliner",kind:"eyeliner",options:["No","Cat Eyeliner","Simple Brown Eyeliner","White Eyeliner","Fine Flick Black","Heavy Flick Black","Winged Brown","Medium Flick Brown","Heavy Winged Brown","Cat Eye Heavy","Ultra Fine Brown","Cat Eye Medium","Cat Eye Light"],hints:{"No":"No added eyeliner","Cat Eyeliner":"Soft, softly lifted black wing with diffused edges.","Simple Brown Eyeliner":"Subtle cocoa-brown definition with a small, soft wing.","White Eyeliner":"Crisp white upper line with a bright, lifted wing.","Fine Flick Black":"Fine, precise black upper line with a slim pointed flick.","Heavy Flick Black":"Stronger black definition with a compact, thicker outer flick.","Winged Brown":"Warm brown line with a longer, tapered, lifted wing.","Medium Flick Brown":"Medium-weight brown definition with a moderate outer flick.","Heavy Winged Brown":"Broad chocolate-brown line and bold, elongated lifted wing.","Cat Eye Heavy":"Dramatic, sharply defined black cat-eye wing with substantial thickness.","Ultra Fine Brown":"Discreet, very thin brown definition with a tiny tapered extension.","Cat Eye Medium":"Balanced black cat-eye wing with medium weight and a lifted finish.","Cat Eye Light":"Lightly defined black cat-eye with a shorter, finer lifted line."}}
@@ -2366,8 +2373,10 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       summary.replaceChildren();
       let visual={};
       try{visual=JSON.parse(document.getElementById(productId).dataset.ariaProfile).visual||{};}catch{}
-      const labels={face:"Face Style",eyes:"Eye Colors",blush:"Blush",lashes:"Eyelashes",freckles:"Freckles",skin:"Skin",eyeliner:"Eyeliner",finish:"Color finish"};
+      const labels={face:"Face Style",eyes:"Eye Colors",blush:"Blush",lashes:"Eyelashes",freckles:"Freckles",skin:"Skin",eyeliner:"Eyeliner",lips:"Lip color",finish:"Color finish"};
       const face=READY_ORIGINALS[productId]?.face||"Original facial proportions";
+      const review=document.getElementById("profileReviewNotice");
+      if(review)review.hidden=productId!=="frosted-lilac";
       document.querySelectorAll(".rto-face-reference-grid figure").forEach(figure=>{
         figure.hidden=figure.querySelector("figcaption")?.textContent.trim()!==face;
       });
