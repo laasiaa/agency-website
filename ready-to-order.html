@@ -1325,6 +1325,38 @@
 .custom-option.original-unavailable label{opacity:.65;cursor:not-allowed}.custom-option.original-unavailable label strong{text-decoration:line-through}
 .custom-option .original-option-note{color:#c6ad83;font-size:10px;display:block;line-height:1.3}
 </style>
+
+<style id="rto-editorial-card-layout">
+  .product-grid { align-items:stretch; }
+  .product-card { display:flex; flex-direction:column; }
+  .product-card > .product-visual, .product-card > .coming-visual { flex:none; }
+  .product-card > .product-info, .product-card > .coming-info {
+    flex:1; display:flex; flex-direction:column; min-width:0;
+  }
+  .product-card .product-info h3 {
+    min-height:2.2em; overflow-wrap:break-word;
+  }
+  .product-card .product-description {
+    min-height:0; flex:1; font-size:12px; line-height:1.6;
+    overflow:visible; overflow-wrap:break-word;
+  }
+  .product-card .product-bottom { margin-top:auto; padding-top:12px; }
+  .product-card .product-description { padding-bottom:14px; }
+  .product-card .product-bottom .add-button { min-height:40px; }
+  .product-card .customize-button { min-height:42px; }
+  .product-card .coming-status { margin-top:auto; }
+  .product-card .coming-info p { padding-bottom:12px; }
+  @media (max-width:700px) {
+    .product-card .product-description { font-size:11px; }
+  }
+  @media (max-width:600px) {
+    .product-card .product-info h3 { min-height:2.2em; }
+    .product-card .product-description { font-size:11px; line-height:1.55; padding-bottom:12px; }
+    .product-card .product-bottom { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding-top:10px; }
+    .product-card .product-bottom .add-button { width:100%; min-height:40px; font-size:9px; }
+    .product-card .customize-button { min-height:43px; font-size:8px; }
+  }
+</style>
 </head>
 
 <body>
@@ -1414,13 +1446,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>PORCELAIN MUSE</h3>
-            <p class="product-description">
-              An elegant doll-inspired beauty transformation featuring a
-              distinctly sculpted facial appearance, refined proportions
-              and a delicate porcelain-like finish. Enhanced icy eyes,
-              softly rosy cheeks and beautifully defined lashes complete
-              this sophisticated, feminine look.
-            </p>
+            <p class="product-description">A timeless, doll-inspired beauty look with a porcelain-soft appearance and a captivating icy gaze. Delicate romantic tones and refined proportions create a polished, elegant aesthetic.</p>
 
             <div class="product-bottom">
               <span class="product-price">€29.90</span>
@@ -1472,13 +1498,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>APPLE BABY</h3>
-            <p class="product-description">
-              A distinctive doll-inspired beauty transformation, featuring
-              visibly enhanced facial proportions and a beautifully refined,
-              doll-like appearance. Soft apple-green eyes and delicate
-              freckles add a fresh, playful touch, creating a captivating
-              balance between bold facial styling and youthful femininity.
-            </p>
+            <p class="product-description">A playful, doll-inspired beauty look with a fresh apple-green gaze and a sweet, expressive appearance. Delicate details create a youthful, feminine aesthetic with a distinctive charm.</p>
 
             <div class="product-bottom">
               <span class="product-price">€29.90</span>
@@ -1530,12 +1550,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>PEARL ANGEL</h3>
-            <p class="product-description">
-              A soft, angelic beauty look pairing cool blue-grey eyes with
-              delicately defined, lifted lashes. A veil of freckles across
-              the nose and cheeks and a warm rosy blush enhance the fresh,
-              luminous finish.
-            </p>
+            <p class="product-description">An angelic beauty look with a cool, serene gaze and a naturally fresh appearance. Soft warmth and delicate details create a luminous, romantic aesthetic with an airy elegance.</p>
 
             <div class="product-bottom">
               <span class="product-price">€32.90</span>
@@ -1549,12 +1564,12 @@
 
 
         <!-- PRODUCT 06: FROSTED LILAC -->
-        <article class="product-card" id="frosted-lilac" data-aria-profile='{"visual":{"face":{"en":"Natural Face","it":"Natural Face"},"eyes":{"en":"Light purple eyes","it":"Occhi lilla chiaro"},"lashes":{"en":"Volume Lashes","it":"Volume Lashes"},"blush":{"en":"Rose blush, #D77F91 at 80% opacity","it":"Blush rosa #D77F91 con opacità 80%"},"lips":{"en":"Rosy Nude Pink lips","it":"Labbra Rosy Nude Pink"}},"assets":{"face":"Natural Face","eyes":"Light purple","lashes":"Volume Lashes"}}'>
+        <article class="product-card" id="frosted-lilac" data-aria-profile='{"visual":{"face":{"en":"Cute Face","it":"Cute Face"},"eyes":{"en":"Light purple eyes","it":"Occhi lilla chiaro"},"lashes":{"en":"Volume Lashes","it":"Volume Lashes"},"blush":{"en":"Rose blush, #D77F91 at 80% opacity","it":"Blush rosa #D77F91 con opacità 80%"},"lips":{"en":"Rosy Nude Pink lips","it":"Labbra Rosy Nude Pink"}},"assets":{"face":"Cute Face","eyes":"Light purple","lashes":"Volume Lashes"}}'>
           <div class="product-visual">
             <span class="product-number">06 / SIGNATURE</span>
             <div class="ba-slider" style="--position:100%">
-              <div class="ba-after"><img src="assets/images/FROSTED-LILAC-AFTER.webp" alt="FROSTED LILAC final beauty effect" loading="lazy"></div>
-              <div class="ba-before"><img src="assets/images/FROSTED-LILAC-BEFORE.webp" alt="FROSTED LILAC original face before the effect" loading="lazy"></div>
+              <div class="ba-after"><img src="assets/images/FROSTED-LILAC-CUTE-AFTER.webp" alt="FROSTED LILAC final beauty effect" loading="lazy"></div>
+              <div class="ba-before"><img src="assets/images/FROSTED-LILAC-CUTE-BEFORE.webp" alt="FROSTED LILAC original face before the effect" loading="lazy"></div>
               <span class="ba-label before">BEFORE</span><span class="ba-label after">AFTER</span>
               <div class="ba-divider"></div><div class="ba-handle">↔</div>
               <input class="ba-range" type="range" min="0" max="100" value="100" aria-label="Compare original face and FROSTED LILAC effect">
@@ -1563,7 +1578,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>FROSTED LILAC</h3>
-            <p class="product-description">Natural Face with light purple eyes and Volume Lashes. A rose blush (#D77F91, 80% opacity) and Rosy Nude Pink lips complete the look.</p>
+            <p class="product-description">An ethereal beauty look with an icy lilac gaze, delicate facial proportions and a soft rosy warmth. A dreamy, romantic aesthetic that balances a cool elegance with a sweet, expressive appearance.</p>
             <div class="product-bottom"><span class="product-price">€29.90</span>
               <button class="add-button" type="button" data-add="frosted-lilac">Buy Original</button>
             </div>
@@ -1588,7 +1603,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>VELVET CHERRY</h3>
-            <p class="product-description">A refined Babe Face beauty effect with honey-hazel eyes, delicately lifted Soft Catlashes, smooth skin and a rich cherry-rose blush. A polished, elegant signature look.</p>
+            <p class="product-description">A refined beauty look with a warm, honey-toned gaze and a subtly lifted expression. Rich cherry-rose tones bring depth and romance to an elegant, velvety aesthetic.</p>
             <div class="product-bottom"><span class="product-price">€34.90</span>
               <button class="add-button" type="button" data-add="velvet-cherry">Buy Original</button>
             </div>
@@ -1611,7 +1626,7 @@
           <div class="product-info">
             <div class="product-category">Signature Collection</div>
             <h3>COCONUT PINK BRATZ T+</h3>
-            <p class="product-description">A statement Bratz Face beauty effect with natural eye color, medium Catlashes, light freckles and smooth skin. A dreamy pink color treatment creates a soft, luminous finish.</p>
+            <p class="product-description">A bold, doll-inspired beauty look with a captivating, elongated gaze and softly dreamy pink tones. Expressive proportions create a playful, glamorous aesthetic with a distinctive editorial character.</p>
             <div class="product-bottom"><span class="product-price">€39.90</span>
               <button class="add-button" type="button" data-add="coconut-pink-bratz-t-plus">Buy Original</button>
             </div>
@@ -2101,7 +2116,7 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       "pearl-angel": {face:"Doll Face"},
       "velvet-cherry": {face:"Babe Face", eyelashesIntensity:"Medium", lashes:"Soft Catlashes", freckles:"None", skin:"Smooth Skin"},
       "coconut-pink-bratz-t-plus": {face:"Bratz Face", eyeFamily:"Natural eye color", eyelashesIntensity:"Medium", lashes:"Catlashes", skin:"Smooth Skin", blush:"Normal"},
-      "frosted-lilac": {face:"Natural Face", eyeFamily:"Light purple", lashes:"Volume Lashes", blush:"Frosted Lilac Rose", blushOpacity:80}
+      "frosted-lilac": {face:"Cute Face", eyeFamily:"Light purple", lashes:"Volume Lashes", blush:"Frosted Lilac Rose", blushOpacity:80}
     });
     function originalOptionReason(productId, name, value, state) {
       const base=READY_ORIGINALS[productId];
