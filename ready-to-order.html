@@ -1568,8 +1568,8 @@
           <div class="product-visual">
             <span class="product-number">06 / SIGNATURE</span>
             <div class="ba-slider" style="--position:100%">
-              <div class="ba-after"><img src="assets/images/FROSTED-LILAC-CUTE-AFTER.webp" alt="FROSTED LILAC final beauty effect" loading="lazy"></div>
-              <div class="ba-before"><img src="assets/images/FROSTED-LILAC-CUTE-BEFORE.webp" alt="FROSTED LILAC original face before the effect" loading="lazy"></div>
+              <div class="ba-after"><img src="assets/images/FROSTED-LILAC-CUTE-AFTER.webp" alt="FROSTED LILAC final beauty effect" loading="eager" decoding="async"></div>
+              <div class="ba-before"><img src="assets/images/FROSTED-LILAC-CUTE-BEFORE.webp" alt="FROSTED LILAC original face before the effect" loading="eager" decoding="async"></div>
               <span class="ba-label before">BEFORE</span><span class="ba-label after">AFTER</span>
               <div class="ba-divider"></div><div class="ba-handle">↔</div>
               <input class="ba-range" type="range" min="0" max="100" value="100" aria-label="Compare original face and FROSTED LILAC effect">
@@ -2668,6 +2668,39 @@ const LASH_VOLUME_PHOTOS={"volume lashes":"data:image/webp;base64,UklGRrK/AABXRU
       range.value = "100";
       updateComparison();
       range.addEventListener("input", updateComparison);
+
+      // Map the pointer to the full image width. Native range thumb geometry
+      // varies by browser, especially at the ends on mobile Safari.
+      let activePointer = null;
+      const moveComparison = event => {
+        const bounds = slider.getBoundingClientRect();
+        if (!bounds.width) return;
+        const percent = Math.max(0, Math.min(100,
+          (event.clientX - bounds.left) / bounds.width * 100));
+        range.value = String(Math.round(percent));
+        updateComparison();
+      };
+      range.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (activePointer !== null) return;
+        activePointer = event.pointerId;
+        event.preventDefault();
+        range.setPointerCapture(event.pointerId);
+        moveComparison(event);
+      });
+      range.addEventListener("pointermove", event => {
+        if (event.pointerId === activePointer) moveComparison(event);
+      });
+      const endComparison = event => {
+        if (event.pointerId !== activePointer) return;
+        activePointer = null;
+        if (range.hasPointerCapture(event.pointerId)) range.releasePointerCapture(event.pointerId);
+      };
+      range.addEventListener("pointerup", endComparison);
+      range.addEventListener("pointercancel", endComparison);
+      range.addEventListener("lostpointercapture", event => {
+        if (event.pointerId === activePointer) activePointer = null;
+      });
     });
 
     /* ORDER FORM */
