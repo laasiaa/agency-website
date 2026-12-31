@@ -30,7 +30,7 @@ async function mutate(fn){
  });
 }
 const PACKAGES={MINI:2500,BASIC:3500,"MULTI-STYLE":5500,"TRIPLE SET":7500,PREMIUM:10000};
-const PRODUCTS={"porcelain-muse":2990,"apple-baby":2990,"pearl-angel":3290,"velvet-cherry":3490,"coconut-pink-bratz-t-plus":3990};
+const PRODUCTS={"frosted-lilac":2990,"porcelain-muse":2990,"apple-baby":2990,"pearl-angel":3290,"velvet-cherry":3490,"coconut-pink-bratz-t-plus":3990};
 function cents(item){if(item.type==="custom"&&Object.hasOwn(PACKAGES,item.package))return PACKAGES[item.package];
  if(item.type==="ready"&&Object.hasOwn(PRODUCTS,item.line.id))return PRODUCTS[item.line.id]+(item.line.customizations.length?1000:0);
  throw Error("Unknown bag item.");}
