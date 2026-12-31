@@ -29,6 +29,10 @@
  async function refresh(){
   const data=await api('me');if(!data.signedIn)return false;
   $('auth').hidden=true;$('profile').hidden=false;$('profile-email').textContent=data.email;resetCaptcha(null);
+  const club=data.club;
+  $('club-level').textContent=club?.level||'—';
+  $('club-points').textContent=Number.isSafeInteger(club?.unexpiredEarnedPoints)?String(club.unexpiredEarnedPoints):'—';
+  $('club-expiry').textContent=club?.nextPointsExpiry?'Next points expiry: '+new Date(club.nextPointsExpiry*1000).toLocaleDateString('en-GB',{timeZone:'UTC'}):'';
   const rows=$('orders');rows.replaceChildren();
   for(const order of data.orders||[]){
    const row=document.createElement('p');row.className='line';const a=document.createElement('span'),b=document.createElement('span');
