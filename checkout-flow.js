@@ -100,7 +100,7 @@
       if(!ready||msg.nonce!==nonce)return;
       if(msg.type==="laasiaa-checkout-back"){close(msg.tiktok);return;}
       if(msg.type!=="laasiaa-checkout-confirm"||busy||finished||uncertain)return;
-      if(typeof msg.tiktok!=="string"||msg.tiktok.length>100||typeof msg.usePoints!=="boolean"||(msg.useBirthday!==undefined&&typeof msg.useBirthday!=="boolean")||(msg.usePoints&&msg.useBirthday)){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
+      if(typeof msg.captcha!=="string"||!msg.captcha||msg.captcha.length>2048||typeof msg.tiktok!=="string"||msg.tiktok.length>100||typeof msg.usePoints!=="boolean"||(msg.useBirthday!==undefined&&typeof msg.useBirthday!=="boolean")||(msg.usePoints&&msg.useBirthday)){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
       busy=true;
       tell("laasiaa-checkout-busy");
       data.set(tiktokKey,msg.tiktok.trim());
@@ -126,16 +126,19 @@
         }
         const endpoint=signedIn
           ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":msg.useBirthday?"&reward=birthday":"")+(items?"&items="+encodeURIComponent(items):"")
-          : ENDPOINT;
-        const response=await fetch(endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},credentials:signedIn?"include":"omit",signal:AbortSignal.timeout(50000)});
-        if(signedIn && response.status>=500)throw Error("Request confirmation unavailable");
+          : "https://api.laasiaabeauty.com/account/guest-request?id="+nonce;
+        if(!signedIn)data.set("order_captcha",msg.captcha);
+        const response=await fetch(endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},credentials:signedIn?"include":"omit",signal:AbortSignal.timeout(75000)});
+        if(response.status>=500)throw Error("Request confirmation unavailable");
         if(!response.ok){
           tell("laasiaa-checkout-error",{message:"The request was not accepted. Please check the details or contact support before trying again."});
           return;
         }
+        const receipt=await response.json();
+        data.delete("order_captcha");
         finished=true;
         data=null;summary=null;
-        tell("laasiaa-checkout-success");
+        tell("laasiaa-checkout-success",{notifications:receipt.notifications});
         try{onSuccess?.();}catch(e){console.error("Could not reset the source form",e);}
       }catch(e){
         // A network failure can occur after acceptance. Never auto-retry.
