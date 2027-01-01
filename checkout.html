@@ -40,7 +40,7 @@ input{display:block;width:100%;padding:11px 12px;background:#111110;color:var(--
 .footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.summary-col{position:static}.wrap{padding-top:32px}.panel{padding:21px}}
 @media(max-width:470px){.wrap{padding:25px 14px 40px}.header{padding:17px 14px}.logo{font-size:16px;letter-spacing:1px}.panel{padding:17px}.specs{grid-template-columns:1fr}.effect-head h3{font-size:20px}.package-name{font-size:23px}.face{width:83px}}
-</style>
+[hidden]{display:none!important}</style>
 </head>
 <body>
 <header class="header">
@@ -77,6 +77,7 @@ input{display:block;width:100%;padding:11px 12px;background:#111110;color:var(--
           <h2 id="summaryHeading">Order summary</h2>
           <div id="costLines"></div>
           <div class="line total"><span id="totalLabel">Request total</span><span class="value" id="totalValue"></span></div>
+          <label id="pointsChoice" hidden><input type="checkbox" id="usePoints"> Use 100 Beauty Points for a €5 discount (eligible orders only)</label>
           <p class="note" id="paymentNote">No payment is collected at this stage. Your order request will be reviewed and payment details shared separately.</p>
           <button type="button" class="action" id="confirm">Send order request</button>
           <button type="button" class="action secondary" id="backBottom">Edit selections</button>
@@ -87,7 +88,7 @@ input{display:block;width:100%;padding:11px 12px;background:#111110;color:var(--
   </div>
 </main>
 <footer class="footer">LAASIAA BEAUTY · <a href="mailto:laasiaabeautyshop@gmail.com">Contact support</a><a href="/account.html">Beauty Club · Login</a></footer>
-<script src="/checkout-page.js?v=14"></script>
+<script src="/checkout-page.js?v=15"></script>
 
 <script type="module" src="/seasonal-experience.mjs?v=17"></script>
 </body>

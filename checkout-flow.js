@@ -57,7 +57,7 @@
     iframe.title="Review your order";
     iframe.style.cssText="display:block;width:100%;height:100%;border:0";
     // The same domain is mandatory. Never use a wildcard targetOrigin.
-    iframe.src=SITE+"/checkout.html?review=1";
+    iframe.src=SITE+"/checkout.html?review=1&rev=17";
     dialog.append(iframe);
     let nonce=crypto.randomUUID(),busy=false,finished=false,uncertain=false,ready=false,timeout;
     const tell=(type,payload={})=>{
@@ -80,13 +80,27 @@
       if(msg.type==="laasiaa-checkout-ready"&&!ready){
         ready=true;
         clearTimeout(timeout);
-        tell("laasiaa-checkout-init",{summary});
+        let pointsAvailable=false;
+        let eligible=false;
+        try{
+          const lines=JSON.parse(data.get("products_json"));
+          const prices={"frosted-lilac":2990,"porcelain-muse":2990,"apple-baby":2990,"pearl-angel":3290,"velvet-cherry":3490,"coconut-pink-bratz-t-plus":3990};
+          const packages={MINI:2500,BASIC:3500,"MULTI-STYLE":5500,"TRIPLE SET":7500};
+          eligible=Array.isArray(lines)&&lines.length>0&&lines.every(i=>i.type==="ready"?Object.hasOwn(prices,i.id):i.type==="custom"&&!i.quote&&Object.hasOwn(packages,i.package))&&lines.reduce((n,i)=>n+(i.type==="ready"?prices[i.id]:packages[i.package]),0)>=3000;
+        }catch{}
+        if(summary?.type==="mixed"&&!summary.quote&&eligible){
+          try{
+            const r=await fetch("https://api.laasiaabeauty.com/account/me",{credentials:"include",cache:"no-store",signal:AbortSignal.timeout(10000)});
+            if(r.ok){const a=await r.json();pointsAvailable=a.signedIn===true&&a.club?.redemptionActive===true&&a.club.unexpiredEarnedPoints>=100;}
+          }catch{}
+        }
+        tell("laasiaa-checkout-init",{summary:{...summary,pointsAvailable}});
         return;
       }
       if(!ready||msg.nonce!==nonce)return;
       if(msg.type==="laasiaa-checkout-back"){close(msg.tiktok);return;}
       if(msg.type!=="laasiaa-checkout-confirm"||busy||finished||uncertain)return;
-      if(typeof msg.tiktok!=="string"||msg.tiktok.length>100){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
+      if(typeof msg.tiktok!=="string"||msg.tiktok.length>100||typeof msg.usePoints!=="boolean"){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
       busy=true;
       tell("laasiaa-checkout-busy");
       data.set(tiktokKey,msg.tiktok.trim());
@@ -102,8 +116,9 @@
           tell("laasiaa-checkout-error",{message:"Account connection is unavailable. No request was sent. Please try again or contact support."});
           return;
         }
+        if(msg.usePoints&&!signedIn){tell("laasiaa-checkout-error",{message:"Sign in again to use points. No request was sent."});return;}
         const endpoint=signedIn
-          ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)
+          ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":"")
           : ENDPOINT;
         const response=await fetch(endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},credentials:signedIn?"include":"omit",signal:AbortSignal.timeout(50000)});
         if(signedIn && response.status>=500)throw Error("Request confirmation unavailable");

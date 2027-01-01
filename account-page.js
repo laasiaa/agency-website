@@ -25,7 +25,7 @@
  const sitekey=document.querySelector('meta[name=lb-turnstile-sitekey]').content;
  if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
  let token=new URLSearchParams(location.hash.slice(1)).get('verify');
- if(location.hash && !['#profile','#orders','#club-details'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+ if(location.hash && !['#profile','#orders','#club-details','#access-details'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
  const goodToken=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
  if(!goodToken)token=null;
  let busy=false,widget=null,captchaToken=null,turnstileReady=false;
@@ -52,19 +52,30 @@
   $('club-level').textContent=club?.level||'—';
   $('club-points').textContent=Number.isSafeInteger(club?.unexpiredEarnedPoints)?String(club.unexpiredEarnedPoints):'—';
   $('club-expiry').textContent=club?.nextPointsExpiry?'Next points expiry: '+new Date(club.nextPointsExpiry*1000).toLocaleDateString('en-GB',{timeZone:'UTC'}):'';
+  const points=Number.isSafeInteger(club?.unexpiredEarnedPoints)?club.unexpiredEarnedPoints:0;
+  const spent=Number.isSafeInteger(club?.qualifyingSpendCents)?club.qualifyingSpendCents:0;
+  const euro=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n/100);
+  const target=club?.nextLevelCents;
+  $('level-progress').value=target?Math.min(100,spent/target*100):100;
+  $('level-progress-text').textContent=target?euro(spent)+' of '+euro(target)+' toward '+club.nextLevel:'Diamond level reached · '+euro(spent)+' in qualifying purchases';
+  $('points-progress').value=points>=100?100:points;
+  $('points-progress-text').textContent=points+' available points · '+Math.floor(points/100)+' reward(s) of €5';
+  $('use-points').hidden=!(club?.redemptionActive&&points>=100);
+  $('points-note').textContent=points>=100?'Select the points reward when reviewing an eligible shopping bag.':'Earn '+(100-points)+' more points for your first €5 reward.';
+
   const rows=$('orders');rows.replaceChildren();
   for(const order of data.orders||[]){
    const row=document.createElement('p');row.className='line';const a=document.createElement('span'),b=document.createElement('span');
    if(typeof order.id==='string'&&order.id.startsWith('lb16_req_')){
-    a.textContent='Order request · '+order.id.slice(9,17);
-    b.textContent='Sent for review · '+new Date(order.created_at*1000).toLocaleDateString('en-GB');
+    a.textContent='Order request · '+order.id;
+    b.textContent=(order.state==='paid'?'Paid':'Sent for review')+' · '+new Date(order.created_at*1000).toLocaleDateString('en-GB');
    }else{
     a.textContent=order.id+' · '+order.state;b.textContent=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(order.amount_cents/100);
    }
    row.append(a,b);rows.append(row);
   }
   if(!rows.childElementCount)rows.textContent='No orders or requests yet.';
-  if(['#profile','#orders','#club-details'].includes(location.hash)){
+  if(['#profile','#orders','#club-details','#access-details'].includes(location.hash)){
    const target=$(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());
   }
   setStatus('Your account is signed in.');return true;
@@ -78,6 +89,10 @@
  $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');$('new-password').value=$('confirm-password').value='';await api('verify',{token,password});token=null;if(await refresh())returnToBoutique();}));
  $('show-register').onclick=$('show-recovery').onclick=()=>{if(busy)return;$('request-email').value=$('email').value;show('request');};
  document.querySelectorAll('.back').forEach(button=>button.onclick=()=>{if(busy)return;token=null;show('login');});
+ $('reset-access').onclick=()=>{
+  $('request-email').value=$('profile-email').textContent;
+  show('request');setStatus('Request a secure email link to reset your password.');
+ };
  $('logout').onclick=async()=>{if(busy)return;busy=true;try{await api('logout',{});show('login');setStatus('Signed out.');}catch(e){setStatus(e.message);}finally{busy=false;}};
  // Load only after explicit release. Account fields remain disabled until configuration and health checks succeed.
  (async()=>{try{
