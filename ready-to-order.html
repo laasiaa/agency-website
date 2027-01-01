@@ -2770,6 +2770,38 @@ img[src$="/face-styles/naturalface.webp"]{object-position:50% 50%}
   <script src="/aria-widget.js?v=28" defer></script>
 
 <script type="module" src="/seasonal-experience.mjs?v=18"></script>
+<script>
+(()=>{
+ 'use strict';
+ const api='https://api.laasiaabeauty.com/account/favorites';
+ const cards=[...document.querySelectorAll('article.product-card[id]')].filter(c=>c.querySelector('[data-add]'));
+ if(!cards.length)return;
+ const style=document.createElement('style');style.textContent='.lb-fav{border:1px solid #9a8562;background:transparent;color:inherit;min-height:40px;padding:8px 12px;cursor:pointer;font:inherit;border-radius:4px}.lb-fav[aria-pressed=true]{color:#c6ad83}.lb-fav-panel{margin:18px 0;padding:12px 0;color:inherit}.lb-fav-panel summary{cursor:pointer;color:inherit}.lb-fav-panel a{color:inherit;text-decoration:underline}.lb-fav-message{font-size:12px;line-height:1.4}';document.head.append(style);
+ const panel=document.createElement('details');panel.className='lb-fav-panel';const heading=document.createElement('summary');heading.textContent='Your favorites';const list=document.createElement('div');panel.append(heading,list);cards[0].parentElement.before(panel);
+ let signed=false,saved=new Set(),ready=false;
+ const buttons=new Map();
+ function render(){
+  for(const [id,b] of buttons){b.textContent=saved.has(id)?'♥ Saved':'♡ Add to favorites';b.setAttribute('aria-pressed',String(saved.has(id)));}
+  list.replaceChildren();
+  if(ready&&!signed){const a=document.createElement('a');a.href='/account.html';a.textContent='Sign in to save favorites';list.append(a);return;}
+  if(!saved.size){list.textContent=ready?'No favorites yet.':'Loading favorites…';return;}
+  for(const id of saved){const card=cards.find(c=>c.id===id);if(!card)continue;const a=document.createElement('a');a.href='#'+id;a.textContent=card.querySelector('h3')?.textContent||id;const p=document.createElement('p');p.append(a);list.append(p);}
+ }
+ async function load(){try{const r=await fetch(api,{credentials:'include',cache:'no-store'});signed=r.ok;if(signed){const j=await r.json();saved=new Set(j.favorites||[]);}else if(r.status!==401)throw Error();}catch{signed=false;}finally{ready=true;render();}}
+ for(const card of cards){
+  const id=card.id,add=card.querySelector('[data-add]');if(add)add.textContent='Add to bag';
+  const b=document.createElement('button');b.type='button';b.className='lb-fav';b.textContent='♡ Add to favorites';b.setAttribute('aria-label','Favorite '+(card.querySelector('h3')?.textContent||id));b.setAttribute('aria-pressed','false');
+  const msg=document.createElement('div');msg.className='lb-fav-message';msg.setAttribute('role','status');
+  (card.querySelector('.product-bottom')||card).append(b,msg);buttons.set(id,b);
+  b.addEventListener('click',async()=>{
+   if(!ready){msg.textContent='Please wait.';return;}
+   if(!signed){msg.replaceChildren();const a=document.createElement('a');a.href='/account.html';a.textContent='Sign in to save favorites';msg.append(a);return;}
+   b.disabled=true;msg.textContent='';try{const r=await fetch(api,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,saved:!saved.has(id)})});if(r.status===401){signed=false;throw Error('Please sign in again.');}if(!r.ok)throw Error('Unable to update favorites. Please try again.');const j=await r.json();saved=new Set(j.favorites||[]);render();}catch(e){msg.textContent=e.message;}finally{b.disabled=false;}
+  });
+ }
+ load();window.addEventListener('pageshow',load);
+})();
+</script>
 </body>
 </html>
 
