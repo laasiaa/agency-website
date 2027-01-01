@@ -7,6 +7,7 @@
  const icons={
   person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.6-8 8-8s8 3 8 8"/>',
   bag:'<path d="M5 8h14l1 13H4L5 8z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+  heart:'<path d="M20.8 8.6c0 4.1-5.3 8-8.8 10.7C8.5 16.6 3.2 12.7 3.2 8.6a4.8 4.8 0 0 1 8.8-2.7 4.8 4.8 0 0 1 8.8 2.7z"/>',
   star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>'
  };
  const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
@@ -22,11 +23,11 @@
  const home=group();link(home,'Home','/');const personal=group();const explore=group();
  heading(explore,'Explore');
  for(const a of original.querySelectorAll('a')){
-  if(a.textContent.trim().toLowerCase()==='home'||a.classList.contains('nav-cta')||a.getAttribute('href')==='/cart.html')continue;
+  if(a.textContent.trim().toLowerCase()==='home'||a.classList.contains('nav-cta')||['/cart.html','/favorites.html'].includes(a.getAttribute('href')))continue;
   const href=a.getAttribute('href');link(explore,a.textContent.trim(),href.startsWith('#')?'/'+href:href);
  }
  const cta=group();link(cta,'Custom Effect','/#order',null,'lb-menu-cta');
- function guest(){personal.replaceChildren();heading(personal,'Your space');link(personal,'Sign in / Create account','/account.html','person');link(personal,'My favorites','/favorites.html','star');link(personal,'Shopping Bag','/cart.html','bag');}
+ function guest(){personal.replaceChildren();heading(personal,'Your space');link(personal,'Sign in / Create account','/account.html','person');link(personal,'My favorites','/favorites.html','heart');link(personal,'Shopping Bag','/cart.html','bag');}
  function member(a,p){
   personal.replaceChildren();heading(personal,'Your space');
   const identity=document.createElement('div');identity.className='lb-menu-identity';
@@ -38,7 +39,7 @@
   const info=document.createElement('span');info.className='lb-menu-personal';const name=document.createElement('strong');name.textContent=p?.firstName||'My account';
   const sub=document.createElement('small');sub.textContent=(a.club?.level||'Beauty Club')+' · '+a.email;info.append(name,sub);identity.append(avatar,info);personal.append(identity);
   link(personal,'My account','/my-account.html','person');link(personal,'My orders','/my-orders.html','bag');
-  link(personal,'My favorites','/favorites.html','star');link(personal,'Beauty Points','/beauty-points.html','star');link(personal,'Shopping Bag','/cart.html','bag');
+  link(personal,'My favorites','/favorites.html','heart');link(personal,'Beauty Points','/beauty-points.html','star');link(personal,'Shopping Bag','/cart.html','bag');
   const out=document.createElement('button');out.type='button';out.className='lb-menu-button';out.textContent='Sign out';personal.append(out);
   out.onclick=async()=>{out.disabled=true;try{
    const r=await fetch('https://api.laasiaabeauty.com/account/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(15000)});
