@@ -74,6 +74,8 @@
     $("totalValue").textContent=summary.price;
     $('pointsChoice').hidden=!(summary.pointsAvailable&&summary.type==='mixed'&&!summary.quote);
     $('usePoints').checked=false;
+    $('birthdayChoice').hidden=!(summary.birthdayAvailable&&summary.type==='mixed'&&!summary.quote);
+    $('useBirthday').checked=false;
 
     $("paymentNote").textContent=summary.quote?"The final price includes a Premium project that needs a quotation. No payment is collected at this stage.":"No payment is collected at this stage. Your request will be reviewed and payment details shared separately.";
     if(preview){$("notice").textContent="Demonstration only · No order will be sent."; $("confirm").textContent="Send order request (demo)";}
@@ -87,7 +89,12 @@
     if(demo){status("In the published site, this returns to the original form with every selection preserved.");return;}
     send("laasiaa-checkout-back",{tiktok:$("checkoutTikTok").value});
   }
+  $('useBirthday').addEventListener('change',()=>{
+    if($('useBirthday').checked)$('usePoints').checked=false;
+    $('paymentNote').textContent=$('useBirthday').checked?'Your 10% birthday gift will be reserved for review. The studio confirms the final total before payment.':'No payment is collected at this stage. Your request will be reviewed and payment details shared separately.';
+  });
   $('usePoints').addEventListener('change',()=>{
+    if($('usePoints').checked)$('useBirthday').checked=false;
     $('paymentNote').textContent=$('usePoints').checked
       ? '€5 in points will be reserved for this request. The studio confirms the eligible final total before payment.'
       : 'No payment is collected at this stage. Your request will be reviewed and payment details shared separately.';
@@ -99,7 +106,7 @@
     if(!$("checkoutTikTok").checkValidity()){$("checkoutTikTok").reportValidity();return;}
     submitting=true;
     $("confirm").disabled=true;$("confirm").textContent="Sending request…";$("backTop").disabled=true;$("backBottom").disabled=true;
-    send("laasiaa-checkout-confirm",{tiktok:$("checkoutTikTok").value,usePoints:!$('pointsChoice').hidden&&$('usePoints').checked});
+    send("laasiaa-checkout-confirm",{tiktok:$("checkoutTikTok").value,usePoints:!$('pointsChoice').hidden&&$('usePoints').checked,useBirthday:!$('birthdayChoice').hidden&&$('useBirthday').checked});
   });
   window.addEventListener("message",event=>{
     if(event.origin!==SITE||event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=="object")return;
