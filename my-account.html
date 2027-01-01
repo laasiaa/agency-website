@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>My account | LAASIAA BEAUTY</title><link rel="stylesheet" href="/customer-area.css?v=23"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>My account | LAASIAA BEAUTY</title><link rel="stylesheet" href="/customer-area.css?v=24"></head>
 <body data-page="my-account"><header class="top"><a class="brand" href="/">LAASIAA<small>BEAUTY</small></a><a href="/">← Back to boutique</a></header>
 <div class="shell" id="area" hidden><nav class="side" id="customer-nav" aria-label="Customer navigation"></nav><main><p class="eyebrow">Customer space</p><h1>My account</h1><p id="intro">Your personal details and profile picture.</p><p class="status" id="status" role="status" aria-live="polite"></p><section class="card profile-hero"><div class="identity"><button type="button" class="avatar-edit" id="choose-photo" aria-label="Change profile photo"><span class="avatar" id="avatar-preview"></span><span class="avatar-pencil" aria-hidden="true">✎</span></button><div><span class="pill" id="profile-level">Beauty Club</span><h2 id="profile-name">Your profile</h2><p id="profile-mail"></p></div></div>
 <p>Click your profile picture to choose a photo. Adjust its crop before saving.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
@@ -7,18 +7,22 @@
 <label>Horizontal position <input id="crop-x" type="range" min="0" max="100" value="50"></label>
 <label>Vertical position <input id="crop-y" type="range" min="0" max="100" value="50"></label></div></div>
 <div class="row"><button type="submit" form="profile-form">Save profile and photo</button><button type="button" class="secondary" id="remove-photo">Remove photo</button></div></section>
-<form class="card" id="profile-form"><h2>Personal details</h2><p id="birthday-display"></p><div class="fields">
-
-<label>Last name<input id="last" autocomplete="family-name" maxlength="100"></label>
+<section class="card"><h2>Account details</h2>
+<div class="account-detail"><span>First name</span><strong id="detail-first">—</strong></div>
+<div class="account-detail"><span>Surname</span><strong id="detail-last">—</strong></div>
+<div class="birthday-detail"><span class="cake-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 18h22v10H5zM4 18c2-3 4-3 6 0 2-3 4-3 6 0 2-3 4-3 6 0 2-3 4-3 6 0M10 15v-5m6 5V8m6 7v-5M10 7v-1m6-1V3m6 4V6"/></svg></span><div><span>Birthday</span><strong id="detail-birth">—</strong><small>Registration detail · read only</small></div></div>
+<div class="account-detail"><span>Email</span><strong id="detail-email">—</strong></div>
+<div class="account-detail"><span>Password</span><strong aria-label="Password hidden">••••••••</strong><a class="action secondary" href="/account.html?reset=1">Change password</a></div>
+<p class="hint">Your registration details are read only. Contact support if a correction is needed.</p>
+<section id="identity-setup" hidden><h3>Complete your registration details</h3><form id="identity-form">
+<label>First name<input id="identity-name" autocomplete="given-name" maxlength="100" required></label>
+<label>Surname<input id="identity-last" autocomplete="family-name" maxlength="100" required></label>
+<label>Date of birth<input id="identity-birth" type="date" autocomplete="bday" min="1900-01-01" required></label>
+<button>Save registration details</button></form></section></section>
+<form class="card" id="profile-form"><h2>Additional details</h2><div class="fields">
 <label>Country<input id="country" autocomplete="country-name" maxlength="100"></label>
 <label>City<input id="city" autocomplete="address-level2" maxlength="100"></label></div>
-<button type="submit">Save profile</button></form>
-<section class="card" id="identity-setup" hidden><h2>Complete your registration details</h2><p>Set your name and birthday once for your account and birthday gift.</p>
-<form id="identity-form"><label>First name<input id="identity-name" maxlength="100" autocomplete="given-name" required></label>
-<div class="fields"><label>Birth month<select id="identity-month" required></select></label><label>Birth day<select id="identity-day" required></select></label></div><button>Save registration details</button></form></section>
-<section class="card"><h2>Email and security</h2><label>Verified sign-in email<input id="current-email" readonly></label>
-<form id="email-form"><label>New email<input id="new-email" type="email" autocomplete="email" maxlength="254" required></label><button class="secondary">Send verification link</button></form>
-<p>Confirm the link from your new address in the browser where you are signed in.</p>
-<a class="action secondary" href="/account.html?reset=1">Reset password by email</a></section></main></div>
+<button type="submit">Save additional details</button></form>
+</main></div>
 <main id="gate" class="card" style="max-width:620px;margin:40px auto"><h2>Customer space</h2><p id="gate-text">Checking your session…</p><a id="signin" class="action" href="/account.html" hidden>Sign in</a></main>
-<script src="/customer-area.js?v=23" defer></script></body></html>
+<script src="/customer-area.js?v=24" defer></script></body></html>

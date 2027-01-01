@@ -28,9 +28,7 @@
  if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
  const hashParams=new URLSearchParams(location.hash.slice(1));
  let token=hashParams.get('verify'),setup=hashParams.get('setup')==='1';
- const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
- for(const [id,labels] of [['birth-month',months],['birth-day',Array.from({length:31},(_,i)=>String(i+1))]]){const el=$(id);el.append(new Option('Select', ''));labels.forEach((v,i)=>el.append(new Option(v,String(i+1).padStart(2,'0'))));}
- if(location.hash && !['#profile','#orders','#club-details','#access-details'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+
  const goodToken=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
  if(!goodToken)token=null;
  let busy=false,widget=null,captchaToken=null,turnstileReady=false,registration=false;
@@ -92,9 +90,9 @@
  }
  $('login').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');const password=$('password').value;$('password').value='';await api('login',{email:$('email').value,password,captcha:captchaToken});if(await refresh())returnToBoutique();}));
  $('request').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');await api('start',{email:$('request-email').value,consent:$('consent').checked,captcha:captchaToken,registration});setStatus('If the request is eligible, check your email for a secure link.');}));
- $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');const firstName=$('register-name').value.trim(),birthday=$('birth-month').value+'-'+$('birth-day').value;
- if(setup&&(!firstName||!/^\d{2}-\d{2}$/.test(birthday)))throw Error('Enter your first name and birthday.');
- await api('verify',{token,password,firstName,birthday});$('new-password').value=$('confirm-password').value='';token=null;if(await refresh())returnToBoutique();}));
+ $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');const firstName=$('register-name').value.trim(),lastName=$('register-last').value.trim(),birthDate=$('register-birth').value;
+ if(setup&&(!firstName||!lastName||!birthDate))throw Error('Enter your first name, surname and date of birth.');
+ await api('verify',{token,password,firstName,lastName,birthDate});$('new-password').value=$('confirm-password').value='';token=null;if(await refresh())returnToBoutique();}));
  $('show-register').onclick=()=>{registration=true;if(busy)return;$('request-email').value=$('email').value;show('request');};
  $('show-recovery').onclick=()=>{registration=false;if(busy)return;$('request-email').value=$('email').value;show('request');};
  document.querySelectorAll('.back').forEach(button=>button.onclick=()=>{if(busy)return;token=null;show('login');});

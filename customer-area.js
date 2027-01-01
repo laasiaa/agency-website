@@ -27,23 +27,22 @@
   return c;
  }
  async function profile(){
-  const p=await api('profile');$('last').value=p.lastName;$('country').value=p.country;$('city').value=p.city;$('current-email').value=p.email;
+  const p=await api('profile');$('country').value=p.country;$('city').value=p.city;
   $('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';
   $('profile-mail').textContent=p.email;
   const membership=await api('me');$('profile-level').textContent=(membership.club?.level||'Pearl')+' member';
-  $('birthday-display').textContent=p.birthday?'Birthday: '+p.birthday.split('-').reverse().join('/')+' (day/month)':'Birthday not set.';
+  $('detail-first').textContent=p.firstName||'—';
+  $('detail-last').textContent=p.lastName||'—';
+  $('detail-email').textContent=p.email;
+  $('detail-birth').textContent=p.birthDate?new Date(p.birthDate+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC'}):p.birthday?p.birthday.split('-').reverse().join('/')+' · year not set':'—';
+  $('identity-setup').hidden=p.identityComplete;
   if(!p.identityComplete){
-   $('identity-setup').hidden=false;
-   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-   for(const [id,labels] of [['identity-month',months],['identity-day',Array.from({length:31},(_,i)=>String(i+1))]]){
-    const el=$(id);el.append(new Option('Select',''));labels.forEach((v,i)=>el.append(new Option(v,String(i+1).padStart(2,'0'))));
-   }
-   $('identity-name').value=p.firstName||'';
+   $('identity-name').value=p.firstName||'';$('identity-last').value=p.lastName||'';
    $('identity-form').onsubmit=async e=>{e.preventDefault();e.submitter.disabled=true;try{
-    await api('identity',{firstName:$('identity-name').value,birthday:$('identity-month').value+'-'+$('identity-day').value});
+    await api('identity',{firstName:$('identity-name').value,lastName:$('identity-last').value,birthDate:$('identity-birth').value});
     $('identity-setup').hidden=true;await profile();status('Registration details saved.');
    }catch(err){status(err.message);}finally{e.submitter.disabled=false;}};
-  }else $('identity-setup').hidden=true;
+  }
   let avatar=p.avatar,bitmap=null,zoom=1;
   $('choose-photo').onclick=()=>$('photo').click();
   const preview=()=>{const el=$('avatar-preview');el.replaceChildren();if(avatar)el.append(avatarCanvas(avatar));else el.innerHTML=svg('my-account');};
@@ -64,10 +63,10 @@
   $('crop-x').oninput=$('crop-y').oninput=crop;
   $('remove-photo').onclick=()=>{bitmap?.close();bitmap=null;avatar=null;$('photo').value='';$('crop-controls').hidden=true;preview();status('Photo removed from preview. Save profile to confirm.');};
   $('profile-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{
-   await api('profile',{lastName:$('last').value,country:$('country').value,city:$('city').value,avatar});$('profile-name').textContent=[p.firstName,$('last').value.trim()].filter(Boolean).join(' ')||'Your profile';status('Profile saved.');
+   await api('profile',{country:$('country').value,city:$('city').value,avatar});$('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';status('Profile saved.');
   }catch(err){status(err.message);}finally{button.disabled=false;}};
-  $('email-form').onsubmit=async e=>{e.preventDefault();e.submitter.disabled=true;try{await api('email-change',{email:$('new-email').value});status('Verification link sent to your new email.');$('email-form').reset();}catch(err){status(err.message);}finally{e.submitter.disabled=false;}};
-  if(token){try{await api('email-confirm',{token});status('Email verified and updated.');$('current-email').value=(await api('profile')).email;}catch(e){status(e.message);}}
+
+  if(token)status('Email changes require support.');
  }
  async function orders(){
   let cursor=null;async function load(){
