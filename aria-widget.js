@@ -545,8 +545,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       [/rosy blush|blush rosat/i,"blush",/rosy|rosa/i]
     ];
     const wanted=patterns.filter(([q])=>q.test(s));if(!wanted.length)return null;
-    const candidates=list.filter(p=>p.status==="listed"&&wanted.every(([,field,re])=>re.test(p.profile?.visual?.[field]?.en||"")||re.test(p.profile?.visual?.[field]?.it||"")));
-    if(!candidates.length)return {reply:t("I cannot confirm a matching ready-made effect from the recorded features. Explore the collection or describe your preferences for a custom effect.","Non trovo un effetto pronto che corrisponda alle caratteristiche registrate. Esplora la collezione o descrivi le tue preferenze per un effetto personalizzato."),link:CATALOG};
+    const scored=list.filter(p=>p.status==="listed").map(p=>{
+      const matches=wanted.filter(([,field,re])=>re.test(p.profile?.visual?.[field]?.en||"")||re.test(p.profile?.visual?.[field]?.it||""));
+      return {p,matches};
+    }).filter(x=>x.matches.length).sort((a,b)=>b.matches.length-a.matches.length);
+    const candidates=scored.filter(x=>x.matches.length===wanted.length).map(x=>x.p);
+    if(!candidates.length){
+      if(!scored.length)return {reply:t("I cannot confirm a matching ready-made effect from the recorded features. Explore the collection or describe your preferences for a custom effect.","Non trovo un effetto pronto che corrisponda alle caratteristiche registrate. Esplora la collezione o descrivi le tue preferenze per un effetto personalizzato."),link:CATALOG};
+      const closest=scored[0].p, fields=closest.profile?.visual||{}, ix=lang==="it"?1:0;
+      const requested=wanted.map(([,field])=>field);
+      const detail=requested.map(k=>PROFILE_FIELDS[k][ix]+": "+(fields[k]?.[lang]||fields[k]?.en||(ix?"non specificato":"not specified"))).join("; ");
+      return {reply:t("No exact match is confirmed. The closest recorded option is ","Nessuna corrispondenza esatta confermata. L’alternativa più vicina in catalogo è ")+closest.name+" — "+detail+".",catalog:{verified:true,products:[closest]},link:CATALOG};
+    }
     return {reply:t("These listed effects match the recorded features you mentioned.","Questi effetti in catalogo corrispondono alle caratteristiche che hai indicato."),catalog:{verified:true,products:candidates.slice(0,4)},link:CATALOG};
   }
   const priceIntent=s=>/prezz\w*|quanto (?:costa|viene)|price|\bcost\b|pacchett\w*|package|revision|\bmini\b|\bbasic\b|multi.style|triple set|premium/i.test(s);
@@ -984,7 +994,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(welcomeQuick){welcomeQuick.remove();welcomeQuick=null;}
     message(s,"user");
     if(/beauty match/i.test(s)){wizard();return;}
-    const businessFAQ=publicOrderFAQ(s);
+    // Product-specific questions must reach the verified catalogue first.
+    const businessFAQ=profileQuestion(s)?null:publicOrderFAQ(s);
     if(businessFAQ){const answer={...businessFAQ,mode:"verified"};display(answer);remember(s,answer);return;}
     const currentHistory=contextFor(s);
     if(!isLive){
@@ -1007,9 +1018,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const timer=setTimeout(()=>controller.abort(),60000);
     try{
       let a;
+      if(profileQuestion(s)&&!priceIntent(s)){
+        const knowledge=await publicKnowledge(controller.signal);
+        const catalog=knowledge?.catalog;
+        if(catalog?.verified&&Array.isArray(catalog.products)){
+          const named=productsNamed(catalog.products,s);
+          const listed=named.filter(p=>p.status==="listed");
+          if(listed.length){
+            const reply=profileAnswer(listed,s,t("en","it"));
+            if(reply)a={reply,state:"online",mode:"verified",catalog:{...catalog,products:listed},link:CATALOG};
+          }else if(named.length){
+            a={reply:t("This effect is coming soon and is not available to order.","Questo effetto è in arrivo e non è ancora ordinabile."),state:"online",mode:"verified",link:CATALOG};
+          }
+        }
+      }
       // Use the verified catalogue for factual comparisons and recommendations
       // in both online and optional device modes.
-      if(/consigli|sugger|raccomand|recommend|suggest|quale.*(?:filtro|effetto)|which.*(?:filter|effect)|differenz|different|compar|confront|prima.*dopo|before.*after|what.*(?:changed|change|see)/i.test(s)){
+      if(!a&&/consigli|sugger|raccomand|recommend|suggest|quale.*(?:filtro|effetto)|which.*(?:filter|effect)|differenz|different|compar|confront|prima.*dopo|before.*after|what.*(?:changed|change|see)/i.test(s)){
         const knowledge=await publicKnowledge(controller.signal);
         const catalog=knowledge?.catalog;
         if(catalog?.verified&&Array.isArray(catalog.products)){
