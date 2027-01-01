@@ -57,7 +57,7 @@
     iframe.title="Review your order";
     iframe.style.cssText="display:block;width:100%;height:100%;border:0";
     // The same domain is mandatory. Never use a wildcard targetOrigin.
-    iframe.src=SITE+"/checkout.html?review=1&rev=23";
+    iframe.src=SITE+"/checkout.html?review=1&rev=24";
     dialog.append(iframe);
     let nonce=crypto.randomUUID(),busy=false,finished=false,uncertain=false,ready=false,timeout;
     const tell=(type,payload={})=>{
