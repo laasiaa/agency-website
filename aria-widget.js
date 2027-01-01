@@ -1149,3 +1149,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     window.addEventListener("pageshow",e=>{if(e.persisted){reset(false);panel.hidden=true;launcher.setAttribute("aria-expanded","false");restoreSession();}refresh();startStatusMonitor();});
   }
 })();
+
+// Beauty Club navigation. Session data stays separate from ARIA.
+;(() => {
+  'use strict';
+  if (location.origin !== 'https://laasiaabeauty.com') return;
+  const links = Array.from(document.querySelectorAll('a[href]')).filter(a => {
+    try { return new URL(a.href).origin === location.origin && new URL(a.href).pathname === '/account.html' && /beauty club.*login/i.test(a.textContent); }
+    catch { return false; }
+  });
+  if (!links.length) return;
+  const original = links.map(a => a.textContent);
+  let pending = false;
+  let checked = 0;
+  async function sync() {
+    if (pending || Date.now() - checked < 1500) return;
+    pending = true;
+    try {
+      const response = await fetch('https://api.laasiaabeauty.com/account/me', {credentials:'include', cache:'no-store', signal:AbortSignal.timeout(8000)});
+      if (!response.ok) return;
+      const {signedIn} = await response.json();
+      links.forEach((a, i) => { a.textContent = signedIn === true ? 'My Account' : original[i]; });
+    } catch { /* Leave the existing navigation available if the API is offline. */ }
+    finally { checked = Date.now(); pending = false; }
+  }
+  sync();
+  addEventListener('pageshow', sync);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+})();
