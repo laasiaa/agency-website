@@ -1207,8 +1207,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  function guest(){content.replaceChildren();link('Sign in / Create account','/account.html');section.hidden=false;}
  function member(email){
   content.replaceChildren();const e=document.createElement('span');e.className='customer-email';e.textContent=email;content.append(e);
-  link('My account','/account.html#profile');link('My orders','/account.html#orders');link('Beauty Club · Points','/account.html#club-details');
-  link('Access settings','/account.html#access-details');
+  link('My account','/my-account.html');link('My orders','/my-orders.html');link('Beauty Points','/beauty-points.html');
+  const account=content.querySelector('a');
+  account.classList.add('menu-account-person');
+  account.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;margin-right:8px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.6-8 8-8s8 3 8 8"/></svg>');
   const button=document.createElement('button');button.type='button';button.textContent='Sign out';content.append(button);
   const status=document.createElement('span');status.setAttribute('role','status');content.append(status);
   button.onclick=async()=>{button.disabled=true;try{

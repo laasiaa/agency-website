@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id);
  const SITE='https://laasiaabeauty.com',API='https://api.laasiaabeauty.com';
  // Return only to known boutique pages. Never redirect to an external URL.
- const pages=new Set(['/','/index.html','/ready-to-order.html','/cart.html','/checkout.html','/eye-colors.html','/eyelashes.html','/eyeliner.html','/blush.html','/freckles.html']);
+ const pages=new Set(['/','/my-account.html','/my-orders.html','/beauty-points.html','/index.html','/ready-to-order.html','/cart.html','/checkout.html','/eye-colors.html','/eyelashes.html','/eyeliner.html','/blush.html','/freckles.html']);
  function boutiqueReturn(value){
   try{
    const url=new URL(value,SITE);
@@ -18,7 +18,9 @@
    return url.pathname+(query.size?'?'+query.toString():'')+hash;
   }catch{return null;}
  }
- const returnPath=boutiqueReturn(document.referrer)||'/index.html';
+ const params=new URLSearchParams(location.search);
+ const requested=params.get('next');
+ const returnPath=(requested&&['/my-account.html','/my-orders.html','/beauty-points.html'].includes(requested)?requested:null)||boutiqueReturn(document.referrer)||'/index.html';
  const backLink=document.querySelector('header a');
  if(backLink)backLink.href=returnPath;
  function returnToBoutique(){location.replace(returnPath);}
@@ -101,7 +103,10 @@
   if(!window.turnstile)throw Error('Security check unavailable.');
   turnstileReady=true;
   if(token){$('login-fields').disabled=false;show('verify');setStatus('Confirm your email by choosing your password.');return;}
-  if(await refresh())return;
+  if(await refresh()){
+   if(params.get('reset')==='1'){$('reset-access').click();return;}
+   location.replace('/my-account.html');return;
+  }
   $('login-fields').disabled=false;show('login');setStatus('Sign in or create your account.');
  }catch{setStatus('Account service unavailable. Guest ordering remains available.');}})();
 })();
