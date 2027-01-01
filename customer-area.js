@@ -12,6 +12,26 @@
  for(const [key,label] of links){const a=document.createElement('a');a.href='/'+key+'.html';a.innerHTML=svg(key);a.append(document.createTextNode(label));if(key===page)a.setAttribute('aria-current','page');nav.append(a);}
  const out=document.createElement('button');out.type='button';out.textContent='Sign out';nav.append(out);
  const status=s=>{$('status').textContent=s;};
+ // Revalidate private views restored from the browser's back/forward cache.
+ // A session can have been ended in another tab while this page was hidden.
+ let sessionReady=false,checkingSession=false;
+ async function revalidateSession(){
+  if(!sessionReady||checkingSession||document.hidden)return;
+  checkingSession=true;
+  try{
+   const r=await fetch(API+'status',{credentials:'include',cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!r.ok)return;
+   const data=await r.json();
+   if(!data.signedIn){
+    $('area').hidden=true;
+    location.replace('/account.html?next='+encodeURIComponent('/'+page+'.html'));
+   }
+  }catch{/* Preserve the current view during a temporary network outage. */}
+  finally{checkingSession=false;}
+ }
+ addEventListener('pageshow',e=>{if(e.persisted){$('area').hidden=true;location.reload();}});
+ document.addEventListener('visibilitychange',revalidateSession);
+
  async function api(path,body){
   const r=await fetch(API+path,{method:body===undefined?'GET':'POST',credentials:'include',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
   const data=await r.json();if(!r.ok)throw Error(data.error||'Service unavailable');return data;
@@ -129,6 +149,7 @@
  }
  (async()=>{try{
   const a=await api('me');if(!a.signedIn){$('gate-text').textContent=token?'Sign in to the original account in this browser, then request a new email link.':'Sign in to open your customer space.';$('signin').hidden=false;return;}
+  sessionReady=true;
   $('gate').hidden=true;$('area').hidden=false;
   if(page==='my-account')await profile();else if(page==='my-orders')await orders();else if(page==='beauty-points')await points(a);
  }catch(e){$('gate-text').textContent='Account service unavailable. Please try again later.';$('signin').hidden=false;status(e.message);}})();
