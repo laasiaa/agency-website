@@ -3,6 +3,25 @@
  "use strict";
  const $=id=>document.getElementById(id);
  const SITE='https://laasiaabeauty.com',API='https://api.laasiaabeauty.com';
+ // Return only to known boutique pages. Never redirect to an external URL.
+ const pages=new Set(['/','/index.html','/ready-to-order.html','/cart.html','/checkout.html','/eye-colors.html','/eyelashes.html','/eyeliner.html','/blush.html','/freckles.html']);
+ function boutiqueReturn(value){
+  try{
+   const url=new URL(value,SITE);
+   if(url.origin!==SITE||url.username||url.password||!pages.has(url.pathname))return null;
+   const query=new URLSearchParams();
+   for(const key of ['rev','lang','currency']){
+    const v=url.searchParams.get(key);
+    if(v&&/^[a-zA-Z0-9_-]{1,40}$/.test(v))query.set(key,v);
+   }
+   const hash=/^#[a-zA-Z0-9_-]{1,100}$/.test(url.hash)?url.hash:'';
+   return url.pathname+(query.size?'?'+query.toString():'')+hash;
+  }catch{return null;}
+ }
+ const returnPath=boutiqueReturn(document.referrer)||'/index.html';
+ const backLink=document.querySelector('header a');
+ if(backLink)backLink.href=returnPath;
+ function returnToBoutique(){location.replace(returnPath);}
  const sitekey=document.querySelector('meta[name=lb-turnstile-sitekey]').content;
  if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
  let token=new URLSearchParams(location.hash.slice(1)).get('verify');
@@ -51,9 +70,9 @@
   return async e=>{e.preventDefault();if(busy)return;busy=true;const form=e.currentTarget,buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
    try{await fn();}catch(err){setStatus(err.message||'Account service unavailable.');}finally{busy=false;buttons.forEach(b=>b.disabled=false);if(widget!==null){captchaToken=null;window.turnstile.reset(widget);}}};
  }
- $('login').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');const password=$('password').value;$('password').value='';await api('login',{email:$('email').value,password,captcha:captchaToken});await refresh();}));
+ $('login').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');const password=$('password').value;$('password').value='';await api('login',{email:$('email').value,password,captcha:captchaToken});if(await refresh())returnToBoutique();}));
  $('request').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');await api('start',{email:$('request-email').value,consent:$('consent').checked,captcha:captchaToken});setStatus('If the request is eligible, check your email for a secure link.');}));
- $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');$('new-password').value=$('confirm-password').value='';await api('verify',{token,password});token=null;await refresh();}));
+ $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');$('new-password').value=$('confirm-password').value='';await api('verify',{token,password});token=null;if(await refresh())returnToBoutique();}));
  $('show-register').onclick=$('show-recovery').onclick=()=>{if(busy)return;$('request-email').value=$('email').value;show('request');};
  document.querySelectorAll('.back').forEach(button=>button.onclick=()=>{if(busy)return;token=null;show('login');});
  $('logout').onclick=async()=>{if(busy)return;busy=true;try{await api('logout',{});show('login');setStatus('Signed out.');}catch(e){setStatus(e.message);}finally{busy=false;}};
