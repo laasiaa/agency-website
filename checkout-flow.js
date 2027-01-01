@@ -136,7 +136,7 @@
             lines=effects.map(e=>({title:e.title,id:ids[String(e.title).toUpperCase()]||'',price:effects.length===1?summary.price:''}));
           }else lines=[{title:summary.title||'Custom effect',price:summary.price||'',id:''}];
           const cleanRows=rows=>(Array.isArray(rows)?rows:[]).slice(0,40).map(r=>({label:String(r.label||'').slice(0,200),value:String(r.value||'').slice(0,500)}));
-          data.set('order_email_details',JSON.stringify({title:summary.title,price:summary.price,lines:lines.slice(0,20),effects:effects.slice(0,40).map(e=>({title:e.title,fields:cleanRows(e.fields)}))}));
+          data.set('order_email_details',JSON.stringify({title:summary.title,price:summary.price,other:cleanRows(summary.other),lines:lines.slice(0,20),effects:effects.slice(0,40).map(e=>({title:e.title,fields:cleanRows(e.fields)}))}));
         }catch{}
         const endpoint=signedIn
           ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":msg.useBirthday?"&reward=birthday":"")+(items?"&items="+encodeURIComponent(items):"")
