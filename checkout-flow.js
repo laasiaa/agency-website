@@ -124,6 +124,20 @@
             items=JSON.stringify(lines.map(i=>i.type==="ready"?{type:"ready",id:i.id,modified:Array.isArray(i.customizations)&&i.customizations.length>0}:{type:"custom",package:i.package}));
           }catch{}
         }
+        // Send a bounded display summary for the email templates. Prices remain estimates.
+        try{
+          const ids={'PORCELAIN MUSE':'porcelain-muse','APPLE BABY':'apple-baby','PEARL ANGEL':'pearl-angel','FROSTED LILAC':'frosted-lilac','VELVET CHERRY':'velvet-cherry','COCONUT PINK BRATZ T+':'coconut-pink-bratz-t-plus'};
+          const effects=Array.isArray(summary.effects)?summary.effects:[];
+          let lines=[];
+          if(summary.type==='mixed'){
+            const brief=JSON.parse(data.get('products_json')||'[]');
+            lines=brief.map((b,i)=>({title:b.type==='ready'?b.title:b.package,id:b.type==='ready'?b.id:'',price:summary.costLines?.[i]?.price||''}));
+          }else if(summary.type==='ready'){
+            lines=effects.map(e=>({title:e.title,id:ids[String(e.title).toUpperCase()]||'',price:effects.length===1?summary.price:''}));
+          }else lines=[{title:summary.title||'Custom effect',price:summary.price||'',id:''}];
+          const cleanRows=rows=>(Array.isArray(rows)?rows:[]).slice(0,40).map(r=>({label:String(r.label||'').slice(0,200),value:String(r.value||'').slice(0,500)}));
+          data.set('order_email_details',JSON.stringify({title:summary.title,price:summary.price,lines:lines.slice(0,20),effects:effects.slice(0,40).map(e=>({title:e.title,fields:cleanRows(e.fields)}))}));
+        }catch{}
         const endpoint=signedIn
           ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":msg.useBirthday?"&reward=birthday":"")+(items?"&items="+encodeURIComponent(items):"")
           : "https://api.laasiaabeauty.com/account/guest-request?id="+nonce;
