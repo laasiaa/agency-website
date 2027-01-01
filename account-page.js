@@ -21,16 +21,19 @@
  const params=new URLSearchParams(location.search);
  const requested=params.get('next');
  const returnPath=(requested&&['/my-account.html','/my-orders.html','/beauty-points.html'].includes(requested)?requested:null)||boutiqueReturn(document.referrer)||'/index.html';
- const backLink=document.querySelector('header a');
+ const backLink=document.getElementById('back-boutique');
  if(backLink)backLink.href=returnPath;
  function returnToBoutique(){location.replace(returnPath);}
  const sitekey=document.querySelector('meta[name=lb-turnstile-sitekey]').content;
  if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
- let token=new URLSearchParams(location.hash.slice(1)).get('verify');
+ const hashParams=new URLSearchParams(location.hash.slice(1));
+ let token=hashParams.get('verify'),setup=hashParams.get('setup')==='1';
+ const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ for(const [id,labels] of [['birth-month',months],['birth-day',Array.from({length:31},(_,i)=>String(i+1))]]){const el=$(id);el.append(new Option('Select', ''));labels.forEach((v,i)=>el.append(new Option(v,String(i+1).padStart(2,'0'))));}
  if(location.hash && !['#profile','#orders','#club-details','#access-details'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
  const goodToken=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
  if(!goodToken)token=null;
- let busy=false,widget=null,captchaToken=null,turnstileReady=false;
+ let busy=false,widget=null,captchaToken=null,turnstileReady=false,registration=false;
  const setStatus=msg=>$('status').textContent=msg;
  const api=async(path,body)=>{
   const response=await fetch(API+'/account/'+path,{method:body===undefined?'GET':'POST',credentials:'include',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(20000)});
@@ -44,6 +47,7 @@
  function show(mode){
   $('auth').hidden=false;$('profile').hidden=true;
   $('login').hidden=mode!=='login';$('request').hidden=mode!=='request';$('verify').hidden=mode!=='verify';
+  $('registration-details').hidden=!setup;
   $('auth-title').textContent=mode==='login'?'Sign in':mode==='request'?'Confirm your email':'Set your password';
   resetCaptcha(mode==='verify'?null:mode);
  }
@@ -87,9 +91,12 @@
    try{await fn();}catch(err){setStatus(err.message||'Account service unavailable.');}finally{busy=false;buttons.forEach(b=>b.disabled=false);if(widget!==null){captchaToken=null;window.turnstile.reset(widget);}}};
  }
  $('login').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');const password=$('password').value;$('password').value='';await api('login',{email:$('email').value,password,captcha:captchaToken});if(await refresh())returnToBoutique();}));
- $('request').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');await api('start',{email:$('request-email').value,consent:$('consent').checked,captcha:captchaToken});setStatus('If the request is eligible, check your email for a secure link.');}));
- $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');$('new-password').value=$('confirm-password').value='';await api('verify',{token,password});token=null;if(await refresh())returnToBoutique();}));
- $('show-register').onclick=$('show-recovery').onclick=()=>{if(busy)return;$('request-email').value=$('email').value;show('request');};
+ $('request').addEventListener('submit',guarded(async()=>{if(!captchaToken)throw Error('Complete the security check.');await api('start',{email:$('request-email').value,consent:$('consent').checked,captcha:captchaToken,registration});setStatus('If the request is eligible, check your email for a secure link.');}));
+ $('verify').addEventListener('submit',guarded(async()=>{if(!token)throw Error('Request a new verification link.');const password=$('new-password').value;if(password!==$('confirm-password').value)throw Error('Passwords do not match.');const firstName=$('register-name').value.trim(),birthday=$('birth-month').value+'-'+$('birth-day').value;
+ if(setup&&(!firstName||!/^\d{2}-\d{2}$/.test(birthday)))throw Error('Enter your first name and birthday.');
+ await api('verify',{token,password,firstName,birthday});$('new-password').value=$('confirm-password').value='';token=null;if(await refresh())returnToBoutique();}));
+ $('show-register').onclick=()=>{registration=true;if(busy)return;$('request-email').value=$('email').value;show('request');};
+ $('show-recovery').onclick=()=>{registration=false;if(busy)return;$('request-email').value=$('email').value;show('request');};
  document.querySelectorAll('.back').forEach(button=>button.onclick=()=>{if(busy)return;token=null;show('login');});
  $('reset-access').onclick=()=>{
   $('request-email').value=$('profile-email').textContent;
@@ -102,7 +109,7 @@
   await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.head.append(script);});
   if(!window.turnstile)throw Error('Security check unavailable.');
   turnstileReady=true;
-  if(token){$('login-fields').disabled=false;show('verify');setStatus('Confirm your email by choosing your password.');return;}
+  if(token){$('login-fields').disabled=false;show('verify');setStatus(setup?'Complete your registration.':'Confirm your email by choosing your password.');return;}
   if(await refresh()){
    if(params.get('reset')==='1'){$('reset-access').click();return;}
    location.replace('/my-account.html');return;
