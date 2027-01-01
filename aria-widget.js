@@ -979,7 +979,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const timer=setTimeout(()=>controller.abort(),60000);
     try{
       let a;
-      if(localKind){
+      // Use the verified catalogue for factual comparisons and recommendations
+      // in both online and optional device modes.
+      if(/consigli|sugger|raccomand|recommend|suggest|quale.*(?:filtro|effetto)|which.*(?:filter|effect)|differenz|different|compar|confront|prima.*dopo|before.*after|what.*(?:changed|change|see)/i.test(s)){
+        const knowledge=await publicKnowledge(controller.signal);
+        const catalog=knowledge?.catalog;
+        if(catalog?.verified&&Array.isArray(catalog.products)){
+          const listed=catalog.products.filter(p=>p.status==="listed");
+          const rec=catalogueRecommendation(listed,s);
+          const named=productsNamed(listed,s);
+          const comparison=named.length&&!priceIntent(s)&&!designIntent(s,history)&&profileQuestion(s);
+          if(rec)a={...rec,state:"online",mode:"verified"};
+          else if(comparison){
+            const reply=profileAnswer(named,s,t("en","it"));
+            if(reply)a={reply,state:"online",mode:"verified",catalog:{...catalog,products:named},link:CATALOG};
+          }
+        }
+      }
+      if(localKind&&!a){
         try{a=await localAnswer(s,controller);}
         catch(error){
           if(controller.signal.aborted||pendingController!==controller)throw error;
