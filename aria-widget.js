@@ -1177,3 +1177,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   addEventListener('pageshow', sync);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 })();
+
+// Keep Beauty Club out of the white site header on desktop and mobile.
+;(() => {
+  document.querySelectorAll('header a[href]').forEach(a => {
+    try {
+      const url = new URL(a.href);
+      if (url.origin === location.origin && url.pathname === '/account.html') a.remove();
+    } catch { /* Leave unrelated links untouched. */ }
+  });
+})();
