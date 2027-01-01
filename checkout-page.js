@@ -19,7 +19,7 @@
   };
   function render(summary,preview=false){
     if(!summary||!Array.isArray(summary.effects)||!summary.effects.length||!["custom","ready","mixed"].includes(summary.type))return;
-    demo=preview;initialized=true;
+    demo=preview;initialized=true;if(!preview)setupOrderVerification();
     $("empty").hidden=true;$("review").hidden=false;$("backTop").hidden=false;
     // The logo must not navigate away from an embedded review.
     $("homeLink").removeAttribute("href");
@@ -83,6 +83,16 @@
   const send=(type,extra={})=>{
     if(window.parent!==window&&nonce)window.parent.postMessage({type,nonce,...extra},SITE);
   };
+ 
+ let orderToken='',orderWidget=null;
+ function setupOrderVerification(){
+  if(orderWidget!==null||document.getElementById('order-verification'))return;
+  const box=document.createElement('div');box.id='order-verification';box.style.margin='16px 0';
+  $('confirm').before(box);
+  const renderWidget=()=>{try{orderWidget=window.turnstile.render(box,{sitekey:'0x4AAAAAAHLuOO-hDJb-H7Vw',action:'order_request',callback:v=>{orderToken=v;},'expired-callback':()=>{orderToken='';},'error-callback':()=>{orderToken='';status('Security verification is unavailable. Please try again later.','error');}});}catch{status('Security verification is unavailable. Please try again later.','error');}};
+  if(window.turnstile){renderWidget();return;}
+  const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.onload=renderWidget;script.onerror=()=>status('Security verification is unavailable. Please try again later.','error');document.head.append(script);
+ }
   function status(message,style=""){ $("notice").textContent=message;$("notice").className="notice "+style; }
   function back(){
     if(submitting)return;
@@ -103,10 +113,10 @@
   $("confirm").addEventListener("click",()=>{
     if(!initialized||submitting||done||uncertain)return;
     if(demo){status("This is an interactive demonstration. No request or payment has been sent.");return;}
-    if(!$("checkoutTikTok").checkValidity()){$("checkoutTikTok").reportValidity();return;}
+    if(!orderToken){status("Please complete the security verification before sending.","error");return;} if(!$("checkoutTikTok").checkValidity()){$("checkoutTikTok").reportValidity();return;}
     submitting=true;
     $("confirm").disabled=true;$("confirm").textContent="Sending request…";$("backTop").disabled=true;$("backBottom").disabled=true;
-    send("laasiaa-checkout-confirm",{tiktok:$("checkoutTikTok").value,usePoints:!$('pointsChoice').hidden&&$('usePoints').checked,useBirthday:!$('birthdayChoice').hidden&&$('useBirthday').checked});
+    send("laasiaa-checkout-confirm",{captcha:orderToken,tiktok:$("checkoutTikTok").value,usePoints:!$('pointsChoice').hidden&&$('usePoints').checked,useBirthday:!$('birthdayChoice').hidden&&$('useBirthday').checked});
   });
   window.addEventListener("message",event=>{
     if(event.origin!==SITE||event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=="object")return;
@@ -121,9 +131,10 @@
       if(m.type==="laasiaa-checkout-success"){
         done=true;$("confirm").disabled=true;$("confirm").textContent="Request sent";$("checkoutTikTok").disabled=true;
         $("backTop").textContent="Return to site";$("backBottom").textContent="Return to site";
-        status("Thank you. Your order request was received. No payment has been made.","success");
+        status(m.notifications?.customer===false?"Request received. Your email confirmation could not be verified. Please contact support if needed.":"Thank you. Your order request was received. No payment has been made.","success");
       }else{
-        uncertain=m.type==="laasiaa-checkout-uncertain";
+        orderToken="";if(orderWidget!==null&&window.turnstile)window.turnstile.reset(orderWidget);
+ uncertain=m.type==="laasiaa-checkout-uncertain";
         $("confirm").disabled=uncertain;$("confirm").textContent=uncertain?"Delivery not verified":"Send order request";
         status(m.message||"Unable to send the request. Please contact support.","error");
       }
