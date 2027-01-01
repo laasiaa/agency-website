@@ -91,7 +91,22 @@
       tell("laasiaa-checkout-busy");
       data.set(tiktokKey,msg.tiktok.trim());
       try{
-        const response=await fetch(ENDPOINT,{method:"POST",body:data,headers:{Accept:"application/json"},signal:AbortSignal.timeout(45000)});
+        // Check the server session before sending. Signed-in requests are forwarded
+        // once by the account API and recorded as requests awaiting review.
+        let signedIn;
+        try{
+          const status=await fetch("https://api.laasiaabeauty.com/account/status",{credentials:"include",cache:"no-store",signal:AbortSignal.timeout(10000)});
+          if(!status.ok)throw Error("Account status unavailable");
+          signedIn=(await status.json()).signedIn===true;
+        }catch(e){
+          tell("laasiaa-checkout-error",{message:"Account connection is unavailable. No request was sent. Please try again or contact support."});
+          return;
+        }
+        const endpoint=signedIn
+          ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)
+          : ENDPOINT;
+        const response=await fetch(endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},credentials:signedIn?"include":"omit",signal:AbortSignal.timeout(50000)});
+        if(signedIn && response.status>=500)throw Error("Request confirmation unavailable");
         if(!response.ok){
           tell("laasiaa-checkout-error",{message:"The request was not accepted. Please check the details or contact support before trying again."});
           return;

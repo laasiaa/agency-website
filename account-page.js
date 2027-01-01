@@ -36,9 +36,15 @@
   const rows=$('orders');rows.replaceChildren();
   for(const order of data.orders||[]){
    const row=document.createElement('p');row.className='line';const a=document.createElement('span'),b=document.createElement('span');
-   a.textContent=order.id+' · '+order.state;b.textContent=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(order.amount_cents/100);row.append(a,b);rows.append(row);
+   if(typeof order.id==='string'&&order.id.startsWith('lb16_req_')){
+    a.textContent='Order request · '+order.id.slice(9,17);
+    b.textContent='Sent for review · '+new Date(order.created_at*1000).toLocaleDateString('en-GB');
+   }else{
+    a.textContent=order.id+' · '+order.state;b.textContent=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(order.amount_cents/100);
+   }
+   row.append(a,b);rows.append(row);
   }
-  if(!rows.childElementCount)rows.textContent='No confirmed orders yet.';
+  if(!rows.childElementCount)rows.textContent='No orders or requests yet.';
   setStatus('Your account is signed in.');return true;
  }
  function guarded(fn){
