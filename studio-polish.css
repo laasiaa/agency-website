@@ -1,0 +1,81 @@
+/* LAASIAA BEAUTY · visual refinement. Existing colors, content and flows stay intact. */
+:root{--studio-gold:#b59b70;--studio-deep-gold:#735b36;--studio-ink:#282722;--studio-line:rgba(143,117,77,.26)}
+:focus-visible{outline:2px solid #997944!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Home */
+.header .menu-toggle{width:44px;height:44px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;font-size:23px;line-height:1}
+.header .menu-toggle:hover,.header .menu-toggle[aria-expanded=true]{background:#f1e9db;border-color:#e1d4bc}
+.header .logo:focus-visible{border-radius:4px}
+.header .logo-main{letter-spacing:3.3px}
+body:has(.hero-content) .hero-content{max-width:760px}
+body:has(.hero-content) .hero h1{line-height:1.04;letter-spacing:-.025em}
+body:has(.hero-content) .hero-description{font-size:clamp(15px,1.12vw,18px);line-height:1.75;color:#ded8cb;max-width:510px;margin-top:27px}
+body:has(.hero-content) .hero-actions{align-items:center;gap:12px;margin-top:32px}
+body:has(.hero-content) .hero-actions .btn{font-size:11px;letter-spacing:1.35px;padding:0 23px;min-height:50px}
+body:has(.hero-content) .hero-actions a[href="/account.html"]{flex-basis:100%;justify-content:flex-start;border:0;background:none;color:#eee0c7;padding:0;min-height:36px;text-decoration:underline;text-underline-offset:5px}
+body:has(.hero-content) .hero-actions a[href="/account.html"]:hover{color:white}
+body:has(.hero-content) .hero-note{color:#c4b8a3;letter-spacing:2px}
+body:has(.hero-content) .section-description,body:has(.hero-content) .intro-copy p{font-size:15px;line-height:1.8}
+body:has(.hero-content) .price-features li,body:has(.hero-content) .price-subtitle{font-size:14px;line-height:1.65}
+body:has(.hero-content) .price-card{border-radius:3px;box-shadow:0 3px 14px #2b231008}
+body:has(.hero-content) .face-card p{font-size:13px;line-height:1.65}
+body:has(.hero-content) .face-card .face-link{font-size:11px}
+body:has(.hero-content) .ready-preview-info p{font-size:11px;letter-spacing:1px}
+body:has(.hero-content) .form-field label,body:has(.hero-content) .form-label{font-size:11px;letter-spacing:1px}
+body:has(.hero-content) .form-field :is(input,select,textarea):not([type=radio]):not([type=checkbox]){font-size:15px}
+/* Navigation panel */
+.lb-menu-panel{border-color:#d8cab2;box-shadow:0 16px 48px #251b1829;scrollbar-color:#bca784 #fffefa}
+.lb-menu-panel .lb-menu-heading{font-size:11px;letter-spacing:1.5px;margin-top:17px}
+.lb-menu-panel .lb-menu-link,.lb-menu-panel .lb-menu-button{font-size:15px;letter-spacing:.1px;min-height:45px;padding:11px 8px;border-color:#e9e1d4;border-radius:3px}
+.lb-menu-panel .lb-menu-cta{justify-content:center;min-height:46px;color:#604a28}
+.lb-menu-panel .lb-menu-personal small{font-size:13px}
+/* Collection and comparison cards */
+.collection .section-heading p{font-size:15px!important;line-height:1.7!important;color:#655f55!important}
+body:has(.product-grid) .hero{padding-top:clamp(54px,7vw,100px);padding-bottom:clamp(54px,7vw,100px)}
+body:has(.product-grid) .hero p{font-size:15px;line-height:1.75}
+.product-grid{align-items:stretch}
+.product-grid .product-card{display:flex;flex-direction:column;border-color:var(--studio-line);box-shadow:0 3px 16px #2b231008}
+.product-grid .product-info{display:flex;flex-direction:column;flex:1;padding:20px 17px 18px}
+.product-grid .product-info h3{font-size:clamp(23px,2vw,29px);line-height:1.15}
+.product-grid .product-description{font-size:14px!important;line-height:1.65!important;color:#615b50;min-height:0;flex:1}
+.product-grid .product-category{font-size:10px;letter-spacing:1.5px;color:var(--studio-deep-gold)}
+.product-grid .product-bottom{border-top:1px solid var(--studio-line);margin-top:14px;padding-top:14px}
+.product-grid .product-price{font-size:25px;color:#30271b}
+.product-grid .add-button,.product-grid .customize-button{font-size:11px!important;letter-spacing:.8px;min-height:44px!important}
+.ba-slider:focus-within{outline:2px solid #997944;outline-offset:-3px}
+.ba-label{font-size:10px!important;letter-spacing:1px!important}
+.ba-handle{box-shadow:0 2px 9px #0005}
+/* Account, checkout and navigation controls */
+body[data-page] .card{border-color:#ded2bf;box-shadow:0 4px 18px #3c30120a}
+body[data-page] .account-detail{align-items:center}
+body[data-page] .side a[aria-current=page]{background:#f0e5d1;color:#604a28}
+@media(min-width:1001px){
+  .product-grid .product-info h3{min-height:2.3em}
+}
+@media(max-width:700px){
+  body:has(.hero-content) .hero-description{font-size:15px;line-height:1.65}
+  body:has(.hero-content) .hero-actions{gap:9px;margin-top:24px}
+  body:has(.hero-content) .hero-actions .btn{font-size:10px;padding:0 15px;min-height:45px}
+  body:has(.hero-content) .hero-actions a[href="/account.html"]{min-height:32px}
+  .lb-menu-panel .lb-menu-link,.lb-menu-panel .lb-menu-button{min-height:44px}
+  .product-grid .product-info{padding:13px 10px 12px}
+  .product-grid .product-info h3{font-size:21px}
+  .product-grid .product-description{font-size:12px!important;line-height:1.5!important}
+  .product-grid .product-category{font-size:9px;letter-spacing:1px}
+  .product-grid .add-button,.product-grid .customize-button{font-size:9px!important;letter-spacing:.4px}
+}
+/* Collection headers share the ivory navigation treatment of the home page. */
+body[data-studio-section=collection] > header,
+body[data-studio-section=collection] > header.header{background:#fffefa;color:#282722;border-bottom:1px solid #e3d8c6;box-shadow:0 2px 12px #2821160a}
+body[data-studio-section=collection] > header :is(.logo,.logo-main,nav a,.cart-button){color:#30291e}
+body[data-studio-section=collection] > header .logo span{color:#806845}
+body[data-studio-section=collection] > header :is(nav a,.cart-button):hover{color:#735b36}
+body[data-studio-section=collection] > header .cart-count{color:#735b36}
+body[data-studio-section=collection] > header :is(.menu-toggle,.menu-button){color:#282722}
+@media(max-width:700px){
+  body[data-studio-section=collection] > header :is(.nav.active,nav.active){background:#fffefa;color:#282722}
+  body[data-studio-section=collection] > header :is(.nav.active,nav.active) a{color:#40382a}
+}

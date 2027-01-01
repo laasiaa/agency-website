@@ -136,3 +136,11 @@
   // It cannot submit an order or send a payment.
   if(window.location.protocol==="file:"||window.location.hostname==="localhost")window.LAASIAA_CHECKOUT_DEMO=summary=>render(summary,true);
 })();
+
+;(() => {
+  const path=location.pathname.replace(/\.html$/,'').split('/').pop();
+  const collectionPages=['ready-to-order','eye-colors','eyelashes','eyeliner','blush','freckles'];
+  if(collectionPages.includes(path)) document.body.dataset.studioSection='collection';
+  if (document.querySelector('link[data-studio-polish]')) return;
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/studio-polish.css?v=26';link.dataset.studioPolish='';document.head.append(link);
+})();

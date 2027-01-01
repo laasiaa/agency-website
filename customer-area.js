@@ -133,3 +133,11 @@
   if(page==='my-account')await profile();else if(page==='my-orders')await orders();else if(page==='beauty-points')await points(a);
  }catch(e){$('gate-text').textContent='Account service unavailable. Please try again later.';$('signin').hidden=false;status(e.message);}})();
 })();
+
+;(() => {
+  const path=location.pathname.replace(/\.html$/,'').split('/').pop();
+  const collectionPages=['ready-to-order','eye-colors','eyelashes','eyeliner','blush','freckles'];
+  if(collectionPages.includes(path)) document.body.dataset.studioSection='collection';
+  if (document.querySelector('link[data-studio-polish]')) return;
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/studio-polish.css?v=26';link.dataset.studioPolish='';document.head.append(link);
+})();
