@@ -21,3 +21,18 @@ progress{width:100%;height:12px;accent-color:var(--gold)}.pill{border:1px solid 
 .order{border-top:1px solid var(--line);padding:15px 0;overflow-wrap:anywhere}.order small{color:var(--muted)}
 .menu-person{display:inline-flex;align-items:center;gap:8px}.menu-person svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
 @media(max-width:740px){.shell{grid-template-columns:1fr;margin:18px auto;padding:0 16px;gap:12px}.side{position:static;display:flex;flex-wrap:wrap;gap:3px;padding:8px}.side a,.side button{width:auto;padding:8px;font-size:12px}.side svg{width:16px;height:16px}.fields{grid-template-columns:1fr}.top{padding:16px}.card{margin:12px 0}.avatar{width:76px;height:76px}}
+.profile-hero{background:linear-gradient(120deg,#fffefa,#f0e7d7);border-color:#d8c6a8}
+.profile-hero .identity{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.profile-hero .identity h2{margin:8px 0 2px}.profile-hero .identity p{margin:0;overflow-wrap:anywhere}
+.profile-hero .avatar{width:100px;height:100px;border:2px solid #c6ad83;box-shadow:0 3px 14px #80643b20}
+#crop-controls{margin:14px 0}#crop-controls input{width:100%;accent-color:var(--gold)}
+.order-card{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--white);overflow:hidden}
+.order-head{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px;list-style:none}
+.order-head::-webkit-details-marker{display:none}.order-head:after{content:'⌄';color:var(--gold);font-size:20px}
+.order-card[open] .order-head:after{content:'⌃'}
+.order-visual{width:62px;height:62px;border-radius:9px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--gold);font:20px Georgia,serif;flex:none}
+.order-visual img{width:100%;height:100%;object-fit:cover}
+.order-heading{display:grid;gap:3px;flex:1;min-width:0}.order-heading small{color:var(--muted)}
+.order-body{padding:0 16px 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}.order-line{padding:9px 0;border-bottom:1px solid var(--line)}
+.tier-milestones{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.tier{font-size:12px;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:5px 10px}.tier.reached{background:var(--soft);color:var(--gold);border-color:#c4aa7f}
+@media(max-width:520px){.order-head{flex-wrap:wrap}.order-visual{width:50px;height:50px}.profile-hero .avatar{width:76px;height:76px}}

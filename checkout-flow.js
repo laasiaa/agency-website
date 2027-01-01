@@ -117,8 +117,15 @@
           return;
         }
         if(msg.usePoints&&!signedIn){tell("laasiaa-checkout-error",{message:"Sign in again to use points. No request was sent."});return;}
+        let items="";
+        if(summary.type==="mixed"){
+          try{
+            const lines=JSON.parse(data.get("products_json"));
+            items=JSON.stringify(lines.map(i=>i.type==="ready"?{type:"ready",id:i.id,modified:Array.isArray(i.customizations)&&i.customizations.length>0}:{type:"custom",package:i.package}));
+          }catch{}
+        }
         const endpoint=signedIn
-          ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":"")
+          ? "https://api.laasiaabeauty.com/account/request?id="+crypto.randomUUID()+"&kind="+encodeURIComponent(summary.type)+(msg.usePoints?"&reward=points":"")+(items?"&items="+encodeURIComponent(items):"")
           : ENDPOINT;
         const response=await fetch(endpoint,{method:"POST",body:data,headers:{Accept:"application/json"},credentials:signedIn?"include":"omit",signal:AbortSignal.timeout(50000)});
         if(signedIn && response.status>=500)throw Error("Request confirmation unavailable");

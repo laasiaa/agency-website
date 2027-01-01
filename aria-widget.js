@@ -1190,39 +1190,3 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 
 
-// Home navigation and customer account. Account data never enters ARIA.
-;(() => {
- 'use strict';
- if(location.origin!=='https://laasiaabeauty.com'||!['/','/index.html'].includes(location.pathname))return;
- const nav=document.getElementById('mainNav'),toggle=document.getElementById('menuToggle');
- if(!nav||!toggle)return;
- const section=document.createElement('div');section.className='customer-nav';section.hidden=true;
- section.setAttribute('aria-label','Customer account');
- const title=document.createElement('span');title.className='customer-title';title.textContent='Customer account';
- const content=document.createElement('div');content.style.display='contents';section.append(title,content);nav.append(section);
- function link(label,href){const a=document.createElement('a');a.textContent=label;a.href=href;content.append(a);}
- function close(){nav.classList.remove('active');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}
- nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('active')){close();toggle.focus();}});
- function guest(){content.replaceChildren();link('Sign in / Create account','/account.html');section.hidden=false;}
- function member(email){
-  content.replaceChildren();const e=document.createElement('span');e.className='customer-email';e.textContent=email;content.append(e);
-  link('My account','/my-account.html');link('My orders','/my-orders.html');link('Beauty Points','/beauty-points.html');
-  const account=content.querySelector('a');
-  account.classList.add('menu-account-person');
-  account.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;margin-right:8px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.6-8 8-8s8 3 8 8"/></svg>');
-  const button=document.createElement('button');button.type='button';button.textContent='Sign out';content.append(button);
-  const status=document.createElement('span');status.setAttribute('role','status');content.append(status);
-  button.onclick=async()=>{button.disabled=true;try{
-   const r=await fetch('https://api.laasiaabeauty.com/account/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(15000)});
-   if(!r.ok)throw Error();guest();close();location.reload();
-  }catch{status.textContent='Could not sign out. Please try again.';button.disabled=false;}};
-  section.hidden=false;
- }
- let pending=false;
- async function sync(){if(pending)return;pending=true;try{
-  const r=await fetch('https://api.laasiaabeauty.com/account/me',{credentials:'include',cache:'no-store',signal:AbortSignal.timeout(10000)});
-  if(!r.ok)throw Error();const a=await r.json();a.signedIn&&typeof a.email==='string'?member(a.email):guest();
- }catch{guest();}finally{pending=false;}}
- sync();addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
-})();

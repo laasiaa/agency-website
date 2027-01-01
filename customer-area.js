@@ -28,6 +28,9 @@
  }
  async function profile(){
   const p=await api('profile');$('first').value=p.firstName;$('last').value=p.lastName;$('country').value=p.country;$('city').value=p.city;$('current-email').value=p.email;
+  $('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';
+  $('profile-mail').textContent=p.email;
+  const membership=await api('me');$('profile-level').textContent=(membership.club?.level||'Pearl')+' member';
   let avatar=p.avatar,bitmap=null,zoom=1;
   const preview=()=>{const el=$('avatar-preview');el.replaceChildren();if(avatar)el.append(avatarCanvas(avatar));else el.innerHTML=svg('my-account');};
   preview();
@@ -36,17 +39,18 @@
    const c=document.createElement('canvas');c.width=c.height=192;const ctx=c.getContext('2d');
    ctx.fillStyle='#fff';ctx.fillRect(0,0,192,192);
    const side=Math.min(bitmap.width,bitmap.height)/zoom;
-   ctx.drawImage(bitmap,(bitmap.width-side)/2,(bitmap.height-side)/2,side,side,0,0,192,192);
+   ctx.drawImage(bitmap,(bitmap.width-side)*Number($('crop-x').value)/100,(bitmap.height-side)*Number($('crop-y').value)/100,side,side,0,0,192,192);
    const data=ctx.getImageData(0,0,192,192).data;let s='';for(let i=0;i<data.length;i+=8192)s+=String.fromCharCode(...data.subarray(i,i+8192));avatar=btoa(s);preview();
   }
   $('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;
    if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>8*1024*1024){status('Choose a JPG, PNG or WebP under 8 MB.');return;}
-   try{const b=await createImageBitmap(f);bitmap?.close();bitmap=b;zoom=1;$('zoom').value='1';$('crop-controls').hidden=false;crop();status('Photo ready. Save your profile to keep it.');}catch{status('This image could not be opened.');}
+   try{const b=await createImageBitmap(f);bitmap?.close();bitmap=b;zoom=1;$('zoom').value='1';$('crop-x').value=$('crop-y').value='50';$('crop-controls').hidden=false;crop();status('Photo ready. Save your profile to keep it.');}catch{status('This image could not be opened.');}
   };
   $('zoom').oninput=()=>{zoom=Number($('zoom').value);crop();};
+  $('crop-x').oninput=$('crop-y').oninput=crop;
   $('remove-photo').onclick=()=>{bitmap?.close();bitmap=null;avatar=null;$('photo').value='';$('crop-controls').hidden=true;preview();status('Photo removed from preview. Save profile to confirm.');};
   $('profile-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{
-   await api('profile',{firstName:$('first').value,lastName:$('last').value,country:$('country').value,city:$('city').value,avatar});status('Profile saved.');
+   await api('profile',{firstName:$('first').value,lastName:$('last').value,country:$('country').value,city:$('city').value,avatar});$('profile-name').textContent=[$('first').value.trim(),$('last').value.trim()].filter(Boolean).join(' ')||'Your profile';status('Profile saved.');
   }catch(err){status(err.message);}finally{button.disabled=false;}};
   $('email-form').onsubmit=async e=>{e.preventDefault();e.submitter.disabled=true;try{await api('email-change',{email:$('new-email').value});status('Verification link sent to your new email.');$('email-form').reset();}catch(err){status(err.message);}finally{e.submitter.disabled=false;}};
   if(token){try{await api('email-confirm',{token});status('Email verified and updated.');$('current-email').value=(await api('profile')).email;}catch(e){status(e.message);}}
@@ -55,11 +59,38 @@
   let cursor=null;async function load(){
    $('more').disabled=true;try{
     const data=await api('orders'+(cursor?'?cursor='+encodeURIComponent(cursor):''));
-    const list=$('order-list');for(const o of data.orders){
-     const row=document.createElement('div');row.className='order';const title=document.createElement('strong');title.textContent=o.state==='paid'?'Paid purchase':'Order request';
-     const detail=document.createElement('p');detail.textContent='Reference '+o.id+' · '+new Date(o.created_at*1000).toLocaleDateString('en-GB');
-     const state=document.createElement('small');state.textContent=o.state==='manual_review'?'Awaiting review':o.state==='paid'?euro(o.amount_cents)+' · Paid':o.state;
-     row.append(title,detail,state);list.append(row);
+    const list=$('order-list');
+    const catalog={
+     'frosted-lilac':['Frosted Lilac','FROSTED-LILAC-CUTE-AFTER.webp'],
+     'porcelain-muse':['Porcelain Muse','PORCELAIN MUSE.jpg'],
+     'apple-baby':['Apple Baby','APPLE BABY.jpg'],
+     'pearl-angel':['Pearl Angel','pearl-angel-after.webp'],
+     'velvet-cherry':['Velvet Cherry','velvet-cherry-after.webp'],
+     'coconut-pink-bratz-t-plus':['Coconut Pink Bratz T+','coconut-pink-bratz-t-plus-after.webp']
+    };
+    for(const o of data.orders){
+     const card=document.createElement('details');card.className='order-card';
+     const head=document.createElement('summary');head.className='order-head';
+     const first=o.items?.[0],product=first?.type==='ready'?catalog[first.id]:null;
+     const visual=document.createElement('span');visual.className='order-visual';
+     if(product){const img=document.createElement('img');img.src='/assets/images/'+encodeURIComponent(product[1]);img.alt='';img.loading='lazy';visual.append(img);}
+     else visual.textContent='LB';
+     const text=document.createElement('span');text.className='order-heading';
+     const title=document.createElement('strong');title.textContent=product?product[0]+(o.items.length>1?' + '+(o.items.length-1):''):first?.type==='custom'?first.package:'Order';
+     const date=document.createElement('small');date.textContent=new Date(o.created_at*1000).toLocaleDateString('en-GB');
+     const state=document.createElement('span');state.className='pill';state.textContent=o.state==='manual_review'?'Awaiting review':o.state==='paid'?'Paid':o.state;
+     text.append(title,date);head.append(visual,text,state);card.append(head);
+     const body=document.createElement('div');body.className='order-body';
+     const ref=document.createElement('p');ref.textContent='Reference '+o.id;body.append(ref);
+     for(const item of o.items||[]){
+      const line=document.createElement('div');line.className='row order-line';
+      const label=document.createElement('span');label.textContent=item.type==='ready'?(catalog[item.id]?.[0]||'Ready-to-Order')+(item.modified?' · Customized':''):item.package;
+      const price=document.createElement('span');price.textContent=item.estimateCents===null?'Quote required':euro(item.estimateCents);
+      line.append(label,price);body.append(line);
+     }
+     if(!o.items?.length){const note=document.createElement('p');note.textContent='Item details are unavailable for this older order.';body.append(note);}
+     const total=document.createElement('p');total.textContent=o.state==='paid'?'Verified amount: '+euro(o.amount_cents):'Request under review. Final price confirmed by the studio.';body.append(total);
+     card.append(body);list.append(card);
     }
     if(!list.children.length)list.textContent='No orders linked to this account yet.';
     cursor=data.nextCursor;$('more').hidden=!cursor;
@@ -71,7 +102,10 @@
   $('level').textContent=c.level;$('level-text').textContent=c.nextLevel?euro(c.qualifyingSpendCents)+' of '+euro(c.nextLevelCents)+' toward '+c.nextLevel:'Diamond reached · '+euro(c.qualifyingSpendCents)+' spent';
   $('level-bar').value=c.nextLevel?Math.min(100,c.qualifyingSpendCents/c.nextLevelCents*100):100;
   const p=c.unexpiredEarnedPoints;$('points-total').textContent=p+' available points';
-  $('points-bar').value=p%100;$('points-text').textContent=Math.floor(p/100)+' reward(s) of €5 · '+(100-p%100)+' points to the next reward';
+  $('points-bar').value=p>=100?100:p;
+  $('points-text').textContent=p>=100?Math.floor(p/100)+' reward(s) of €5 available · '+(p%100?'Next reward in '+(100-p%100)+' points':'Reward ready'):(100-p)+' points to your first €5 reward';
+  const tiers=[['Pearl',0],['Gold',10000],['Diamond',30000]],wrap=$('tier-milestones');wrap.replaceChildren();
+  for(const [name,threshold] of tiers){const tag=document.createElement('span');tag.className='tier'+(c.qualifyingSpendCents>=threshold?' reached':'');tag.textContent=name+(threshold?' · '+euro(threshold):'');wrap.append(tag);}
   $('expiry').textContent=c.nextPointsExpiry?'Next expiry: '+new Date(c.nextPointsExpiry*1000).toLocaleDateString('en-GB'):'No points expiring yet.';
  }
  (async()=>{try{
