@@ -101,6 +101,8 @@
       if(msg.type==="laasiaa-checkout-back"){close(msg.tiktok);return;}
       if(msg.type!=="laasiaa-checkout-confirm"||busy||finished||uncertain)return;
       if(typeof msg.captcha!=="string"||!msg.captcha||msg.captcha.length>2048||typeof msg.tiktok!=="string"||msg.tiktok.length>100||typeof msg.usePoints!=="boolean"||(msg.useBirthday!==undefined&&typeof msg.useBirthday!=="boolean")||(msg.usePoints&&msg.useBirthday)){tell("laasiaa-checkout-error",{message:"Please check the optional TikTok username."});return;}
+      const attachmentBytes=[...data.values()].filter(v=>typeof v!=="string").reduce((n,f)=>n+f.size,0);
+      if(attachmentBytes>28*1024*1024){tell("laasiaa-checkout-error",{message:"Attachments must total 28 MB or less. Return to your selections and reduce the image sizes before sending."});return;}
       busy=true;
       tell("laasiaa-checkout-busy");
       data.set(tiktokKey,msg.tiktok.trim());
