@@ -156,6 +156,10 @@
         data=null;summary=null;
         tell("laasiaa-checkout-success",{notifications:receipt.notifications});
         try{onSuccess?.();}catch(e){console.error("Could not reset the source form",e);}
+        // Return home only after both notifications are accepted. Keep errors visible.
+        if(receipt.received===true&&receipt.notifications?.studio===true&&receipt.notifications?.customer===true){
+          setTimeout(()=>window.location.replace(SITE+"/"),2500);
+        }
       }catch(e){
         // A network failure can occur after acceptance. Never auto-retry.
         uncertain=true;
