@@ -27,7 +27,7 @@
   return c;
  }
  async function profile(){
-  const p=await api('profile');$('country').value=p.country;$('city').value=p.city;
+  const p=await api('profile');
   $('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';
   $('profile-mail').textContent=p.email;
   const membership=await api('me');$('profile-level').textContent=(membership.club?.level||'Pearl')+' member';
@@ -63,9 +63,15 @@
   $('crop-x').oninput=$('crop-y').oninput=crop;
   $('remove-photo').onclick=()=>{bitmap?.close();bitmap=null;avatar=null;$('photo').value='';$('crop-controls').hidden=true;preview();status('Photo removed from preview. Save profile to confirm.');};
   $('profile-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{
-   await api('profile',{country:$('country').value,city:$('city').value,avatar});$('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';status('Profile saved.');
+   await api('profile',{avatar});$('profile-name').textContent=[p.firstName,p.lastName].filter(Boolean).join(' ')||'Your profile';status('Profile saved.');
   }catch(err){status(err.message);}finally{button.disabled=false;}};
 
+  $('delete-start').onclick=()=>{$('delete-form').hidden=false;$('delete-start').hidden=true;$('delete-password').focus();};
+  $('delete-cancel').onclick=()=>{$('delete-form').reset();$('delete-form').hidden=true;$('delete-start').hidden=false;};
+  $('delete-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;
+   const password=$('delete-password').value;$('delete-password').value='';
+   try{await api('delete',{password});location.replace('/');}catch(err){status(err.message);}finally{button.disabled=false;}
+  };
   if(token)status('Email changes require support.');
  }
  async function orders(){
