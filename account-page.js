@@ -25,7 +25,7 @@
  const sitekey=document.querySelector('meta[name=lb-turnstile-sitekey]').content;
  if(location.origin!==SITE||document.querySelector('meta[name=lb-accounts]').content!=='enabled'||!sitekey)return;
  let token=new URLSearchParams(location.hash.slice(1)).get('verify');
- if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ if(location.hash && !['#profile','#orders','#club-details'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
  const goodToken=typeof token==='string'&&/^[a-f0-9]{64}$/.test(token);
  if(!goodToken)token=null;
  let busy=false,widget=null,captchaToken=null,turnstileReady=false;
@@ -64,6 +64,9 @@
    row.append(a,b);rows.append(row);
   }
   if(!rows.childElementCount)rows.textContent='No orders or requests yet.';
+  if(['#profile','#orders','#club-details'].includes(location.hash)){
+   const target=$(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView());
+  }
   setStatus('Your account is signed in.');return true;
  }
  function guarded(fn){
