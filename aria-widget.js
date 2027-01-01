@@ -61,18 +61,19 @@ const PROFILE_FIELDS=Object.freeze({
   eyes:["Eyes","Occhi","Ojos","Yeux"], lashes:["Lashes","Ciglia","Pestañas","Cils"],
   freckles:["Freckles","Lentiggini","Pecas","Taches de rousseur"],
   blush:["Blush","Blush","Rubor","Blush"], skin:["Skin finish","Pelle","Piel","Peau"],
-  eyeliner:["Eyeliner","Eyeliner","Delineador","Eyeliner"]
+  eyeliner:["Eyeliner","Eyeliner","Delineador","Eyeliner"],
+  nose:["Nose","Naso","Nariz","Nez"], lips:["Lips","Labbra","Labios","Lèvres"], finish:["Visual finish","Effetto visivo","Acabado visual","Rendu visuel"]
 });
 const PROFILE_RULES="Product profiles describe publicly confirmed visual features, not exact Effect House assets. Only a value in the explicit assets field is a confirmed public asset or parameter. Never identify an exact Face Style, preset, texture, color HEX or intensity from a photo or appearance description. Missing values are unknown, not absent. Never claim access to Effect House or private project files. Use the actual named product's profile and distinguish confirmed features from creative suggestions. For comparisons, compare the same categories and note missing data.";
 function profileFocus(s){
   const q=String(s).toLowerCase();
   const a=[];
-  for(const [k,re] of Object.entries({face:/face|viso|volto|faccial|struttur|proporzion|cara|visage/,eyes:/occhi|iris|eye colou?r|eye shade|color.*eye|ojos|yeux|tonalit[àa]|iride/,lashes:/lashes|ciglia|pesta[nñ]as|cils/,freckles:/freckles|lentiggin|pecas|taches de rousseur/,blush:/blush|fard|rubor/,skin:/pelle|skin|finish|levig|smoothing|peau/,eyeliner:/eyeliner|cat eye|eye liner|delineador/})){
+  for(const [k,re] of Object.entries({face:/face|viso|volto|faccial|struttur|proporzion|cara|visage/,eyes:/occhi|iris|eye colou?r|eye shade|color.*eye|ojos|yeux|tonalit[àa]|iride/,lashes:/lashes|ciglia|pesta[nñ]as|cils/,freckles:/freckles|lentiggin|pecas|taches de rousseur/,blush:/blush|fard|rubor/,skin:/pelle|skin|finish|levig|smoothing|peau/,eyeliner:/eyeliner|cat eye|eye liner|delineador/,lips:/labbra|lips?\b|labios|lèvres/,nose:/naso|nasale|nose|nariz|nez/,finish:/dreamy|grainy|sparkles|glow|effetto visivo|visual finish|illuminant/})){
     if(re.test(q))a.push(k);
   }
   return a;
 }
-function profileQuestion(s){return profileFocus(s).length>0||/differenz|different|compar|confront|versus|\x08vs\x08|asset|modello|preset|model|texture|parametr|esatt|exact|intensit|composizion|caratteristic|component|effetti utilizzati|come (?:è |e )?(?:fatto|creato)|what.*(?:used|made)|which.*(?:used|made)/i.test(s);}
+function profileQuestion(s){return profileFocus(s).length>0||/differenz|different|compar|confront|versus|\bvs\b|asset|modello|preset|model|texture|parametr|esatt|exact|intensit|composizion|caratteristic|component|effetti utilizzati|come (?:è |e )?(?:fatto|creato)|what.*(?:used|made)|which.*(?:used|made)/i.test(s);}
 function profileAnswer(products,question,l){
   if(!profileQuestion(question)||!products.length)return null;
   const fields=profileFocus(question);
@@ -82,7 +83,7 @@ function profileAnswer(products,question,l){
   const exact=ix===1?"asset/parametro confermato":ix===2?"recurso/parámetro confirmado":ix===3?"ressource/paramètre confirmé":"confirmed asset/parameter";
   const lines=products.filter(p=>p.status==="listed").map(p=>{
     const v=p.profile?.visual||{}, a=p.profile?.assets||{};
-    return p.name+": "+names.map(k=>{
+    return p.name+": "+names.filter(k=>fields.length||v[k]||a[k]).map(k=>{
       const value=v[k]?.[l]||v[k]?.en;
       const asset=a[k];
       return PROFILE_FIELDS[k][ix]+": "+(value||unknown)+(asset?" ("+exact+": "+asset+")":"");
@@ -525,6 +526,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   }
   const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
   const productsNamed=(list,question)=>{const h=" "+norm(question)+" ";return list.filter(p=>norm(p.name).length>=3&&h.includes(" "+norm(p.name)+" "));};
+  function catalogueRecommendation(list,s){
+    if(!/(?:consigli|sugger|raccomand|recommend|suggest|which.*(?:filter|effect)|quale.*(?:filtro|effetto)|busco|cerco|looking for)/i.test(s)||productsNamed(list,s).length)return null;
+    if(/senza|without|avoid|exclude|esclud|non voglio|don't want/i.test(s))return null;
+    const patterns=[
+      [/lill[aa]|lilac|lavender|lavanda/i,"eyes",/purple|lilac|lavender|lilla|viola/i],
+      [/verde mela|apple.green/i,"eyes",/apple.green|verde mela/i],
+      [/nocciola|honey hazel/i,"eyes",/honey hazel|nocciola/i],
+      [/azzurr|blue.grey|blue.gray/i,"eyes",/blue.grey|blue.gray|azzurro/i],
+      [/volume lashes|ciglia volume/i,"lashes",/volume lashes/i],
+      [/naso (?:pi[uù] )?(?:piccolo|delicato)|small(?:er)? nose/i,"nose",/small(?:er)?|delicate|piccolo|delicato/i],
+      [/labbra (?:pi[uù] )?(?:piene|voluminose)|fuller lips/i,"lips",/full|pien|voluminos/i],
+      [/natural face|viso naturale/i,"face",/natural/i],
+      [/cute face/i,"face",/cute face/i],
+      [/doll face/i,"face",/doll face/i],
+      [/babe face/i,"face",/babe face/i],
+      [/lentiggini|freckles/i,"freckles",/freckles|lentiggin/i],
+      [/rosy blush|blush rosat/i,"blush",/rosy|rosa/i]
+    ];
+    const wanted=patterns.filter(([q])=>q.test(s));if(!wanted.length)return null;
+    const candidates=list.filter(p=>p.status==="listed"&&wanted.every(([,field,re])=>re.test(p.profile?.visual?.[field]?.en||"")||re.test(p.profile?.visual?.[field]?.it||"")));
+    if(!candidates.length)return {reply:t("I cannot confirm a matching ready-made effect from the recorded features. Explore the collection or describe your preferences for a custom effect.","Non trovo un effetto pronto che corrisponda alle caratteristiche registrate. Esplora la collezione o descrivi le tue preferenze per un effetto personalizzato."),link:CATALOG};
+    return {reply:t("These listed effects match the recorded features you mentioned.","Questi effetti in catalogo corrispondono alle caratteristiche che hai indicato."),catalog:{verified:true,products:candidates.slice(0,4)},link:CATALOG};
+  }
   const priceIntent=s=>/prezz\w*|quanto (?:costa|viene)|price|\bcost\b|pacchett\w*|package|revision|\bmini\b|\bbasic\b|multi.style|triple set|premium/i.test(s);
   const collectionIntent=s=>/ready.to.order|porcelain muse|apple baby|pearl angel|catalog|collezion|collection|disponibil|coming soon|novit[àa]|filtri pronti|available filters/i.test(s);
   // Reasoning is reserved for custom advice, multi-part requests and meaningful follow-ups.
@@ -615,6 +639,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const k=await publicKnowledge(controller.signal);
     if(controller.signal.aborted)throw Error("Cancelled");
     const list=k?.catalog?.verified?k.catalog.products:[];
+    const recommendation=catalogueRecommendation(list,s);if(recommendation)return wrap(recommendation);
     const current=productsNamed(list,s);
     const past=history.filter(m=>m.role==="user").reverse().map(m=>productsNamed(list,m.content)).find(p=>p.length)||[];
     const variantOnly=/^(?:e\s+|and\s+)?(?:personalizzat[oa]|customized|customised|customization|personalizzazione|originale|original|buy original)[?!.\s]*$/i.test(s.trim());
