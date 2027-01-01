@@ -26,7 +26,7 @@
   const href=a.getAttribute('href');link(explore,a.textContent.trim(),href.startsWith('#')?'/'+href:href);
  }
  const cta=group();link(cta,'Custom Effect','/#order',null,'lb-menu-cta');
- function guest(){personal.replaceChildren();heading(personal,'Your space');link(personal,'Sign in / Create account','/account.html','person');link(personal,'Shopping Bag','/cart.html','bag');}
+ function guest(){personal.replaceChildren();heading(personal,'Your space');link(personal,'Sign in / Create account','/account.html','person');link(personal,'My favorites','/favorites.html','star');link(personal,'Shopping Bag','/cart.html','bag');}
  function member(a,p){
   personal.replaceChildren();heading(personal,'Your space');
   const identity=document.createElement('div');identity.className='lb-menu-identity';
@@ -38,7 +38,7 @@
   const info=document.createElement('span');info.className='lb-menu-personal';const name=document.createElement('strong');name.textContent=p?.firstName||'My account';
   const sub=document.createElement('small');sub.textContent=(a.club?.level||'Beauty Club')+' · '+a.email;info.append(name,sub);identity.append(avatar,info);personal.append(identity);
   link(personal,'My account','/my-account.html','person');link(personal,'My orders','/my-orders.html','bag');
-  link(personal,'Beauty Points','/beauty-points.html','star');link(personal,'Shopping Bag','/cart.html','bag');
+  link(personal,'My favorites','/favorites.html','star');link(personal,'Beauty Points','/beauty-points.html','star');link(personal,'Shopping Bag','/cart.html','bag');
   const out=document.createElement('button');out.type='button';out.className='lb-menu-button';out.textContent='Sign out';personal.append(out);
   out.onclick=async()=>{out.disabled=true;try{
    const r=await fetch('https://api.laasiaabeauty.com/account/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(15000)});
